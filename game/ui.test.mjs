@@ -20,7 +20,7 @@ function harness(hash='',saved=new Map(),blocked=false){
  }
  for(const [,id] of html.matchAll(/ id="([^"]+)"/g))elements.set(id,new El(id));
  const n=id=>elements.get(id);n('settings-panel').hidden=true;
- const document={getElementById:n,documentElement:new El(),querySelector:()=>new El(),title:''};
+ const document={getElementById:n,documentElement:new El(),querySelector:()=>new El(),querySelectorAll:()=>[],title:''};
  const location={hash},window={location,history:{replaceState(_a,_b,h){location.hash=h;}},scrollTo(){scrolls++;},addEventListener(k,fn){events[k]=fn;},get localStorage(){if(blocked)throw Error('blocked');return {getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)};}};
  vm.runInNewContext(source,{document,window,console});
  return {n,document,window,saved,scrolls:()=>scrolls,go:h=>{location.hash=h;events.hashchange();}};
@@ -47,12 +47,12 @@ test('storage blocked: navigation and session preferences still work',()=>{
  const {n,go,document}=harness('#harbor',new Map(),true);n('dismiss-guide').fire();assert.equal(n('guide').hidden,true);assert.match(n('pref-status').textContent,/visit only/);
  n('motion-pref').checked=true;n('motion-pref').fire('change');assert.equal(document.documentElement.dataset.reduceMotion,'true');go('#workshop');go('#harbor');assert.equal(n('guide').hidden,true);
 });
-test('Pip opens a location-specific tutorial with reversible steps, finish and focus return',()=>{
- const {n,go}=harness('#harbor');assert.match(n('scene').innerHTML,/Pip/);n('scene-help').fire();
+test('Goma opens a location-specific tutorial with reversible steps, finish and focus return',()=>{
+ const {n,go}=harness('#harbor');assert.match(n('scene').innerHTML,/Goma/);n('scene-help').fire();
  assert.equal(n('tutorial-dialog').open,true);assert.equal(n('tutorial-back').disabled,true);assert.match(n('tutorial-title').textContent,/harbor/);assert.match(n('tutorial-progress').textContent,/Step 1 of 4/);
  n('tutorial-next').fire();assert.match(n('tutorial-step-title').textContent,/dock/);n('tutorial-back').fire();assert.match(n('tutorial-progress').textContent,/Step 1/);
  for(let i=0;i<3;i++)n('tutorial-next').fire();assert.equal(n('tutorial-next').textContent,'Got it!');n('tutorial-next').fire();assert.equal(n('tutorial-dialog').open,false);assert.ok(n('scene-help').focused);
- for(const key of ['dock','workshop','archive','atelier']){go('#'+key);assert.match(n('scene').innerHTML,/Pip/);n('help-button').fire();assert.equal(n('tutorial-dialog').open,true);assert.equal(n('tutorial-progress').textContent,'Step 1 of 4');n('tutorial-skip').fire();assert.equal(n('tutorial-dialog').open,false);}
+ for(const key of ['dock','workshop','archive','atelier']){go('#'+key);assert.match(n('scene').innerHTML,/Goma/);n('help-button').fire();assert.equal(n('tutorial-dialog').open,true);assert.equal(n('tutorial-progress').textContent,'Step 1 of 4');n('tutorial-skip').fire();assert.equal(n('tutorial-dialog').open,false);}
  go('#dock');n('help-button').fire();go('#workshop');assert.equal(n('tutorial-dialog').open,false);assert.ok(n('scene-title').focused);
 });
 test('dismissed guide bubbles leave persistent Help available; guide setting restores them',()=>{

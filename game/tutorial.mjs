@@ -1,7 +1,7 @@
 // Editable guide dialogue. Future gameplay milestones replace preview copy here.
-export const GUIDE_NAME='Pip';
+export const GUIDE_NAME='Goma';
 export const TUTORIALS=Object.freeze({
- harbor:{greeting:'Hi! I’m Pip. Welcome to our little harbor. Want me to show you around?',title:'Let’s explore the harbor!',intro:'I’ll be here whenever you need a little help.',steps:[
+ harbor:{greeting:'Hi! I’m Goma. Welcome to our little harbor. Want me to show you around?',title:'Let’s explore the harbor!',intro:'I’ll be here whenever you need a little help.',steps:[
   ['Choose a place','Tap a building’s marker on the harbor map, a destination card, or the navigation bar.'],
   ['Start at the dock','The Diving Dock is where the pearl adventure begins. The separate diving preview is available while the integrated lagoon is being built.'],
   ['Follow your treasures','The Shell Workshop opens shells, the Archive keeps discoveries, and the Atelier is where jewelry will be made from them.'],
@@ -34,5 +34,19 @@ export const TUTORIALS=Object.freeze({
 });
 export function getTutorial(route){return Object.hasOwn(TUTORIALS,route)?TUTORIALS[route]:TUTORIALS.harbor;}
 export function stepAt(route,index){const steps=getTutorial(route).steps;const i=Number.isInteger(index)?Math.max(0,Math.min(index,steps.length-1)):0;return {index:i,total:steps.length,title:steps[i][0],body:steps[i][1],last:i===steps.length-1};}
-// Original local otter illustration; no third-party artwork or network resources.
-export function mascot(){return '<svg class="pip-mascot" viewBox="0 0 150 145" aria-hidden="true"><ellipse cx="76" cy="133" rx="47" ry="8" fill="#6e8c80" opacity=".17"/><path d="M99 102q37-21 40 7-1 19-36 13" fill="#a9866d" stroke="#86634f" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="74" cy="95" rx="38" ry="41" fill="#b68d72" stroke="#8e6c55" stroke-width="2.7"/><ellipse cx="74" cy="100" rx="26" ry="29" fill="#f2d8b7"/><ellipse cx="48" cy="129" rx="18" ry="10" fill="#a88067" stroke="#8e6c55" stroke-width="2.3"/><ellipse cx="100" cy="129" rx="18" ry="10" fill="#a88067" stroke="#8e6c55" stroke-width="2.3"/><g class="guide-wave"><path d="M105 78q12-4 21-21 4-8 10-3 8 5 0 20-9 18-26 24" fill="#b68d72" stroke="#8e6c55" stroke-width="2.7" stroke-linecap="round"/><path d="M131 60l5 3m-8 3 5 4" stroke="#8e6c55" stroke-width="1.6" stroke-linecap="round"/></g><path d="M39 86q-13 8-7 21 5 7 18 1l15-12" fill="#b68d72" stroke="#8e6c55" stroke-width="2.7" stroke-linecap="round"/><circle cx="43" cy="27" r="13" fill="#b68d72" stroke="#8e6c55" stroke-width="2.7"/><circle cx="105" cy="27" r="13" fill="#b68d72" stroke="#8e6c55" stroke-width="2.7"/><circle cx="43" cy="27" r="7" fill="#e7b6a8"/><circle cx="105" cy="27" r="7" fill="#e7b6a8"/><path d="M30 49q0-36 44-36t44 36q0 31-44 33T30 49Z" fill="#bd9778" stroke="#8e6c55" stroke-width="2.7"/><ellipse cx="55" cy="57" rx="20" ry="17" fill="#f4debe"/><ellipse cx="93" cy="57" rx="20" ry="17" fill="#f4debe"/><ellipse cx="74" cy="64" rx="24" ry="14" fill="#f4debe"/><circle cx="52" cy="44" r="4.5" fill="#443d37"/><circle cx="96" cy="44" r="4.5" fill="#443d37"/><circle cx="50.7" cy="42.5" r="1.4" fill="white"/><circle cx="94.7" cy="42.5" r="1.4" fill="white"/><path d="M67 54q7-4 14 0 1 6-7 9-8-3-7-9Z" fill="#5d4940"/><path d="M74 62v4m-10 1q5 6 10 0 5 6 10 0" fill="none" stroke="#765348" stroke-width="2" stroke-linecap="round"/><ellipse cx="42" cy="58" rx="7" ry="4" fill="#dfa9a4" opacity=".75"/><ellipse cx="106" cy="58" rx="7" ry="4" fill="#dfa9a4" opacity=".75"/><path d="M74 112q-14 1-22-7-9-10 1-17 7-5 12 0 9-12 17 0 7-5 13 0 9 9 0 17-8 8-21 7Z" fill="#eac1ca" stroke="#b78c9b" stroke-width="2"/><path d="M74 112 58 92m16 20V89m0 23 16-20" stroke="#b78c9b" stroke-width="1.6" fill="none"/><circle cx="75" cy="96" r="7" fill="#fff5df" stroke="#d8c3aa" stroke-width="1.3"/><circle cx="73" cy="94" r="2" fill="white"/></svg>';}
+// Published sticker reference only; no GIF bytes copied into the repository.
+export const GOMA_GIF='https://media.tenor.com/eXLVq-pnRHIAAAAj/peach-goma-peach-and-goma.gif';
+export const GOMA_SOURCE='https://tenor.com/view/peach-goma-peach-and-goma-peach-cat-goma-ok-gif-26865012';
+export function mascot(){return '<span class="guide-mascot-fallback" aria-hidden="true">✧</span><img class="guide-sticker" data-guide-gif width="498" height="462" alt="" decoding="async" referrerpolicy="no-referrer" hidden>';}
+export function syncSticker(img,enabled){
+ const fallback=img.parentElement.querySelector('.guide-mascot-fallback');
+ const hide=()=>{img.hidden=true;if(fallback)fallback.hidden=false;};
+ if(!img.dataset.bound){
+  img.dataset.bound='true';
+  img.addEventListener('load',()=>{if(img.getAttribute('src')!==GOMA_GIF)return;img.dataset.state='loaded';img.hidden=false;if(fallback)fallback.hidden=true;});
+  img.addEventListener('error',()=>{if(img.getAttribute('src')!==GOMA_GIF)return;img.dataset.state='failed';hide();});
+ }
+ if(!enabled){img.removeAttribute('src');img.dataset.state='idle';hide();return;}
+ if(img.dataset.state==='loading'||img.dataset.state==='loaded'||img.dataset.state==='failed')return;
+ hide();img.dataset.state='loading';img.setAttribute('src',GOMA_GIF);
+}

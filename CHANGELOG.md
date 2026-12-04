@@ -43,3 +43,7 @@
 ## v1.0.1 — Pip's contextual tutorials (2026-12-04)
 - Adapted the flower project's character-led speech bubble and optional help dialog, with original local waving sea otter Pip, five location-specific tutorials, four steps each, replay, dismissal, focus restoration and reduced-motion support. Dialogue is editable in `game/tutorial.mjs`.
 - 49 automated tests passed; mascot rasterized and inspected. Browser and phone modal testing pending. No gameplay integration or changes to previous prototypes.
+
+## v1.0.2 — Goma tutorial guide (2026-12-04)
+- Owner requested Goma in place of Pip. All five existing tutorials and controls remain intact. References the published [Goma OK sticker](https://tenor.com/view/peach-goma-peach-and-goma-peach-cat-goma-ok-gif-26865012) on Tenor without copying the GIF. The source page and linked media URL were located; binary playback is not verified.
+- Reduced motion and hidden guide state suppress requests; an unavailable GIF leaves dialogue and navigation functional. 50 automated tests passed; real-device rendering pending. No gameplay or prior lab changes.

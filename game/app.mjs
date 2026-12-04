@@ -1,12 +1,15 @@
 import {LOCATIONS,DESTINATIONS,ROUTES,MAP_PINS,GUIDE,resolveRoute,routeHash,loadPreferences,savePreferences,validatePreferences} from './world.mjs';
 import {icon} from './icons.mjs';
-import {GUIDE_NAME,getTutorial,stepAt,mascot} from './tutorial.mjs';
+import {GUIDE_NAME,getTutorial,stepAt,mascot,syncSticker} from './tutorial.mjs';
 const $=id=>document.getElementById(id);
 const storage=()=>{try{return window.localStorage;}catch{return null;}};
 let pref=loadPreferences(storage()),current=null,tutorialRoute='harbor',tutorialIndex=0,tutorialOrigin=null;
+const systemMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+function updateGuideImages(){for(const img of document.querySelectorAll('[data-guide-gif]')){const dialog=img.closest('dialog'),visible=!img.parentElement.closest('[hidden]')&&(!dialog||dialog.open);syncSticker(img,visible&&!pref.reduceMotion&&!systemMotion?.matches);}}
+if(systemMotion?.addEventListener)systemMotion.addEventListener('change',updateGuideImages);else systemMotion?.addListener?.(updateGuideImages);
 const link=(key,label,cls='')=>'<a class="'+cls+'" href="'+routeHash(key)+'">'+label+'</a>';
 function save(){pref=validatePreferences(pref);const ok=savePreferences(storage(),pref);$('pref-status').textContent=ok?'Preferences saved on this browser.':'Preferences apply for this visit only.';applyPrefs();}
-function applyPrefs(){document.documentElement.dataset.reduceMotion=String(pref.reduceMotion);$('motion-pref').checked=pref.reduceMotion;$('guide-pref').checked=!pref.guideDismissed;const guide=$('guide');if(guide)guide.hidden=pref.guideDismissed;const bubble=$('location-guide');if(bubble)bubble.hidden=pref.guideDismissed;}
+function applyPrefs(){document.documentElement.dataset.reduceMotion=String(pref.reduceMotion);$('motion-pref').checked=pref.reduceMotion;$('guide-pref').checked=!pref.guideDismissed;const guide=$('guide');if(guide)guide.hidden=pref.guideDismissed;const bubble=$('location-guide');if(bubble)bubble.hidden=pref.guideDismissed;updateGuideImages();}
 function navigation(){
  $('world-nav').innerHTML=ROUTES.map(key=>link(key,icon(LOCATIONS[key].icon)+'<span>'+LOCATIONS[key].short+'</span>','nav-item')).join('');
 }
@@ -48,14 +51,14 @@ function renderTutorial(){
 function openTutorial(route,origin){
  const dialog=$('tutorial-dialog');if(dialog.open)return;
  tutorialRoute=route;tutorialIndex=0;tutorialOrigin=origin;renderTutorial();
- dialog.showModal();$('tutorial-next').focus();
+ dialog.showModal();updateGuideImages();$('tutorial-next').focus();
 }
 $('tutorial-mascot').innerHTML=mascot();
 $('help-button').addEventListener('click',()=>openTutorial(current||'harbor',$('help-button')));
 $('tutorial-back').addEventListener('click',()=>{tutorialIndex--;renderTutorial();});
 $('tutorial-next').addEventListener('click',()=>{if(stepAt(tutorialRoute,tutorialIndex).last)$('tutorial-dialog').close();else{tutorialIndex++;renderTutorial();}});
 $('tutorial-skip').addEventListener('click',()=>$('tutorial-dialog').close());
-$('tutorial-dialog').addEventListener('close',()=>{const origin=tutorialOrigin;tutorialOrigin=null;if(origin&&origin.isConnected!==false)origin.focus();});
+$('tutorial-dialog').addEventListener('close',()=>{updateGuideImages();const origin=tutorialOrigin;tutorialOrigin=null;if(origin&&origin.isConnected!==false)origin.focus();});
 function syncRoute(initial=false){
  const next=resolveRoute(window.location.hash);
  if(window.location.hash!==routeHash(next))window.history.replaceState(null,'',routeHash(next));

@@ -33,3 +33,8 @@ The source root also serves the harbor directly but use the assembly to follow p
 - Five contextual four-step tutorials; replay from the header Help control even after hiding guide bubbles. Back, Next, Got it and close; native dialog, focus return, reduced-motion settings.
 - All tutorial greetings and steps live in `game/tutorial.mjs`. Replace the preview-specific instruction text at each integrated gameplay milestone. It does not claim features are implemented before they are.
 - 49 automated tests passed (45 previous regressions + four new guide/model/DOM-event tests). Mascot independently rasterized and inspected. Browser modal, real-device rendering and touch remain unverified; no gameplay or prototype data changes.
+
+## v1.0.2 — Goma guide
+- Owner requested Goma instead of Pip, consistent with Peach in the flower garden. Replaced the active original otter illustration with an existing published [Goma OK / You Got This sticker on Tenor](https://tenor.com/view/peach-goma-peach-and-goma-peach-cat-goma-ok-gif-26865012) (uploader toxickolache; source page lists 1.5 sec and 498 × 462).
+- References the linked media URL only, no GIF bytes redistributed and no claim of artwork ownership or redistribution license. No-referrer image request; optional decorative animation is suppressed for OS/app reduced motion and hidden when the guide is not displayed. Text and controls remain functional when the CDN fails; generic pearl fallback.
+- Dialogue and all five tutorials unchanged except the guide's identity. 50 automated tests passed, including mocked image success/error and reduced-motion request gating. The source page and linked CDN URL were identified; actual GIF binary playback and phone layout are not independently verified.
