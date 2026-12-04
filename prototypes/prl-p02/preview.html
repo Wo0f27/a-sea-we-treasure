@@ -1,22 +1,87 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9f1ed"><title>Jewelry Laboratory · A Sea We Treasure</title><style>
-:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2c4749;background:#e7f0eb;color-scheme:light;--accent:#326f70;--muted:#5b7777;--border:#cddfd9}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0,#fcf2e6,transparent 55%),linear-gradient(150deg,#edf5ef,#dbeae8)}header,main{max-width:1150px;margin:auto;padding:20px 24px}header{display:flex;align-items:center;gap:12px;justify-content:space-between;padding-bottom:0}header h1{margin:0;font-size:17px}header a{color:#386b68;font-size:13px;font-weight:700}.eyebrow{margin:0 0 6px;color:#557674;font-size:10px;letter-spacing:.14em;font-weight:800}.tag{border-radius:99px;border:1px solid #bcd6ca;background:#edf5ea;padding:7px 10px;font-size:11px;white-space:nowrap}.intro{margin:18px 0 24px;max-width:680px}.intro h2{font:400 clamp(31px,5vw,46px)/1.05 Georgia,serif;margin:0 0 12px}.intro p:last-child,.help{color:var(--muted);line-height:1.5;font-size:14px}.layout{display:grid;grid-template-columns:1.12fr .88fr;gap:18px;align-items:start}.card{background:#fffdf8;padding:20px;border:1px solid white;border-radius:22px;box-shadow:0 14px 35px #335d5d13}.heading{display:flex;justify-content:space-between;align-items:center;gap:8px}h3{font:400 25px Georgia,serif;margin:0 0 13px}#stage{height:350px;display:grid;place-items:center;background:radial-gradient(ellipse at 40% 20%,#fff9ef,#e7ddd2 60%,#d1e1db);border-radius:18px;overflow:hidden;padding:14px}#stage>svg{width:100%;height:100%;display:block;max-height:350px}#stage [data-component]{cursor:pointer}.status{min-height:48px;padding:10px 0;font-size:13px;color:var(--muted);line-height:1.45}.status.invalid{color:#9d443c;font-weight:650}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{flex:1;min-width:80px}button{background:#eef4ed;color:#365d59;border:1px solid var(--border);border-radius:10px;min-height:44px;padding:9px 10px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}button[aria-pressed=true]{color:#fff;background:var(--accent);border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c08464;outline-offset:2px}.secondary{background:#edf4ed}.danger{color:#96524e;background:#f8eae5;border-color:#ebd7d0}.selected{margin-top:14px;padding:11px;border-radius:12px;background:#f4f5ee}.selected p{font-size:13px;margin:0 0 8px}.sequence{display:flex;gap:6px;overflow:auto;padding:12px 0 3px}.sequence button{flex:0 0 58px;display:grid;place-items:center;gap:1px;padding:4px;font-size:10px}.sequence svg{width:34px;height:34px}.controls h3{margin-bottom:18px}fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-size:13px;font-weight:750;margin-bottom:8px}.slider{margin:15px 0}.slider label{display:flex;justify-content:space-between;font-size:13px;font-weight:750}.slider output{color:var(--muted);font-weight:500}input[type=range]{width:100%;height:44px;accent-color:var(--accent);margin:0}#pendant{width:100%}hr{border:0;border-top:1px solid var(--border);margin:22px 0}.tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}.tray button{display:grid;justify-items:center;gap:2px;padding:5px 3px;min-width:0;font-size:10px;line-height:1.2}.tray svg{width:46px;height:46px}.tray small{color:#6b7770;font-weight:400}footer{font-size:12px;color:var(--muted);text-align:center;padding:24px 0}@media(max-width:770px){header,main{padding:15px 14px}header{flex-wrap:wrap;padding-bottom:0}.layout{grid-template-columns:1fr;gap:14px}.card{padding:15px;border-radius:18px}#stage{height:300px}.intro{margin:10px 0 20px}.row button{min-width:75px}.tray{grid-template-columns:repeat(4,minmax(0,1fr))}.tag{white-space:normal}.sequence{max-width:100%}}@media(max-width:360px){.tray{grid-template-columns:repeat(3,minmax(0,1fr))}#stage{height:255px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e9f1ed">
+<title>Jewelry Laboratory · A Sea We Treasure</title><style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2c4749;background:#e7f0eb;color-scheme:light;--accent:#326f70;--muted:#5b7777;--border:#cddfd9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0,#fcf2e6,transparent 55%),linear-gradient(150deg,#edf5ef,#dbeae8)}
+header,main{max-width:1150px;width:100%;margin:auto;padding:20px 24px;min-width:0}header{display:flex;align-items:center;gap:12px;justify-content:space-between;padding-bottom:0}header h1{margin:0;font-size:17px}header a{color:#386b68;font-size:13px;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.eyebrow{margin:0 0 6px;color:#557674;font-size:10px;letter-spacing:.14em;font-weight:800}.tag{border-radius:99px;border:1px solid #bcd6ca;background:#edf5ea;padding:7px 10px;font-size:11px;white-space:nowrap}
+.intro{margin:18px 0 24px;max-width:680px}.intro h2{font:400 clamp(31px,5vw,46px)/1.05 Georgia,serif;margin:0 0 12px}.intro p:last-child,.help{color:var(--muted);line-height:1.5;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:18px;align-items:start;min-width:0}
+.card{background:#fffdf8;padding:20px;border:1px solid white;border-radius:22px;box-shadow:0 14px 35px #335d5d13;min-width:0}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.heading>div{min-width:0}h3{font:400 25px Georgia,serif;margin:0 0 13px}
+#stage{height:350px;display:grid;place-items:center;background:radial-gradient(ellipse at 40% 20%,#fff9ef,#e7ddd2 60%,#d1e1db);border-radius:18px;overflow:hidden;padding:14px;min-width:0}#stage>svg{width:100%;height:100%;display:block;max-height:350px;min-width:0}#stage [data-component]{cursor:pointer}
+.status{min-height:48px;padding:10px 0;font-size:13px;color:var(--muted);line-height:1.45}.status.invalid{color:#9d443c;font-weight:650}
+.row{display:flex;gap:6px;flex-wrap:wrap;min-width:0}.row button{flex:1;min-width:80px}
+button{background:#eef4ed;color:#365d59;border:1px solid var(--border);border-radius:10px;min-height:44px;min-width:44px;padding:9px 10px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;touch-action:manipulation}button[aria-pressed=true],button[aria-selected=true]{color:#fff;background:var(--accent);border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c08464;outline-offset:2px}.secondary{background:#edf4ed}.danger{color:#96524e;background:#f8eae5;border-color:#ebd7d0}
+.selected{padding:11px;border-radius:12px;background:#f4f5ee;min-width:0}.selected p{font-size:13px;margin:0 0 6px}.selected-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.selected-tools button{min-width:0;padding:5px 3px;font-size:12px;line-height:1.15}
+.sequence{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 10px;min-width:0;width:100%;max-width:100%;scrollbar-width:thin;overscroll-behavior-inline:contain}.sequence button{flex:0 0 58px;display:grid;place-items:center;gap:1px;padding:4px;font-size:10px}.sequence svg{width:34px;height:34px}.controls h3{margin-bottom:18px}
+.tool-tabs{display:flex;gap:6px;margin:0 0 16px}.tool-tabs button{flex:1;min-width:0}.tool-panel{min-width:0}.tool-panel[hidden]{display:none!important}
+fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-size:13px;font-weight:750;margin-bottom:8px}.slider{margin:15px 0}.slider label{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:750}.slider output{color:var(--muted);font-weight:500}input[type=range]{display:block;width:100%;height:44px;accent-color:var(--accent);margin:0}#pendant{width:100%}
+.tray-heading{margin:15px 0 4px}.help{margin:4px 0 10px}.tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}.tray button{display:grid;justify-items:center;gap:2px;padding:5px 3px;min-width:0;font-size:11px;line-height:1.2;overflow-wrap:anywhere}.tray svg{width:min(46px,100%);height:auto;aspect-ratio:1}.tray small{color:#6b7770;font-weight:400}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:24px 0}
+@media(min-width:771px){.preview{position:sticky;top:14px}.controls .tool-panel{padding-bottom:4px}}
+@media(max-width:770px){
+ header,main{padding:12px 10px}header{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:0;gap:6px}header h1{font-size:15px}header .eyebrow{font-size:9px;margin-bottom:2px}.version{display:none}header a{font-size:12px;white-space:nowrap}
+ .layout{grid-template-columns:minmax(0,1fr);gap:9px}.card{padding:10px;border-radius:16px}.intro{display:none}.heading h3{font-size:20px;margin:0}.heading .eyebrow{font-size:9px;margin:0 0 3px}.heading{margin-bottom:7px}.tag{white-space:normal;padding:5px 7px;text-align:center}
+ #stage{height:clamp(150px,30vh,260px);height:clamp(150px,30svh,260px);padding:6px;border-radius:12px}
+ .status{min-height:0;padding:7px 2px;font-size:11px;line-height:1.35}.history button{padding:5px 6px;min-width:0}.history{flex-wrap:nowrap}
+ .workbench-heading{display:none}.tool-tabs{margin-bottom:9px}.tool-tabs button{padding:7px 4px}.row button{min-width:0}.selected{padding:8px}.selected-tools button{font-size:11px}
+ .sequence button{flex-basis:52px}.sequence svg{width:30px;height:30px}.sequence{padding-bottom:7px}.tray{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tray button{min-height:70px}.tray svg{width:38px}.tray-heading{margin-top:11px}.help{font-size:12px}.controls{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ footer{padding:10px 0}
+}
+/* The portrait editor is a real two-part viewport: fixed preview + independently
+   scrollable tools. Short/landscape viewports use ordinary page scroll instead. */
+@media(max-width:770px) and (min-height:520px) and (orientation:portrait){
+ body{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+ header{flex:none;margin:0 auto}
+ main{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:7px;padding-bottom:max(6px,env(safe-area-inset-bottom));margin:0 auto}
+ .layout{display:flex;flex-direction:column;flex:1;min-height:0;align-items:stretch;gap:8px}
+ .preview{flex:none}.controls{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;padding-bottom:4px}
+ .tool-tabs{flex:none}.tool-panel:not([hidden]){flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;padding:0 2px 8px;scrollbar-width:thin}
+ footer{display:none}
+}
+@media(max-width:360px){#stage{height:clamp(135px,28svh,230px)}.tray{grid-template-columns:repeat(3,minmax(0,1fr))}.selected-tools button{font-size:10px}.tag{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:1000px) and (max-height:500px) and (orientation:landscape){
+ header,main{padding:10px 12px}header{padding-bottom:0}.intro{display:none}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.card{padding:10px}.preview{position:sticky;top:8px}#stage{height:clamp(120px,42vh,210px)}.workbench-heading{display:none}.tray{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 
-</style></head><body>
-<header><div><p class="eyebrow">A SEA WE TREASURE</p><h1>Jewelry laboratory</h1></div><a href="../prl-p01/preview.html">Pearl lab ↗</a><span class="tag">PRL-P02 · prototype</span></header>
+</style>
+</head>
+<body>
+<header><div><p class="eyebrow">A SEA WE TREASURE</p><h1>Jewelry laboratory</h1></div><a href="../prl-p01/preview.html">Pearl lab ↗</a><span class="tag version">PRL-P02 · v0.7.2.1</span></header>
 <main><section class="intro"><p class="eyebrow">THE ATELIER</p><h2>Little treasures, made yours.</h2><p>Arrange pearls on a bracelet or necklace, choose a metal, and experiment with spacing. Each pearl keeps its own physical dimensions.</p></section>
-<div class="layout"><section class="card preview"><div class="heading"><div><p class="eyebrow">LIVE JEWELRY PREVIEW</p><h3 id="design-name">Your bracelet</h3></div><span class="tag" id="count"></span></div>
+<div class="layout">
+<section class="card preview" aria-label="Jewelry preview"><div class="heading"><div><p class="eyebrow">LIVE JEWELRY PREVIEW</p><h3 id="design-name">Your bracelet</h3></div><span class="tag" id="count"></span></div>
 <div id="stage"></div><div class="status" id="status" aria-live="polite"></div>
-<div class="row"><button id="undo" class="secondary" aria-label="Undo last edit">Undo</button><button id="redo" class="secondary" aria-label="Redo last edit">Redo</button><button id="reset" class="secondary">Reset</button></div>
-<div class="selected"><p id="selected-label">Choose a pearl below.</p><div class="row"><button id="left" class="secondary">← Move</button><button id="right" class="secondary">Move →</button><button id="rotate" class="secondary">Rotate 45°</button><button id="remove" class="danger">Remove</button></div></div><div id="sequence" class="sequence" aria-label="Pearl arrangement"></div></section>
-<section class="card controls"><p class="eyebrow">DESIGN YOUR PIECE</p><h3>Workbench</h3>
+<div class="row history"><button id="undo" class="secondary" aria-label="Undo last edit">Undo</button><button id="redo" class="secondary" aria-label="Redo last edit">Redo</button><button id="reset" class="secondary">Reset</button></div></section>
+<section class="card controls" aria-label="Jewelry workbench">
+<div class="workbench-heading"><p class="eyebrow">DESIGN YOUR PIECE</p><h3>Workbench</h3></div>
+<div class="tool-tabs" role="tablist" aria-label="Customization tools">
+<button id="tab-pearls" type="button" role="tab" aria-selected="true" aria-controls="panel-pearls" data-tab="pearls">Pearls</button>
+<button id="tab-base" type="button" role="tab" aria-selected="false" aria-controls="panel-base" data-tab="base" tabindex="-1">Base</button>
+<button id="tab-arrange" type="button" role="tab" aria-selected="false" aria-controls="panel-arrange" data-tab="arrange" tabindex="-1">Arrange</button>
+</div>
+<div class="tool-panel" id="panel-pearls" role="tabpanel" aria-labelledby="tab-pearls">
+<div class="selected"><p id="selected-label">Choose a pearl below.</p><div class="sequence" id="sequence" aria-label="Pearl arrangement"></div><div class="row selected-tools"><button id="left" class="secondary" aria-label="Move pearl left">← Move</button><button id="right" class="secondary" aria-label="Move pearl right">Move →</button><button id="rotate" class="secondary">Rotate 45°</button><button id="remove" class="danger">Remove</button></div></div>
+<p class="eyebrow tray-heading">SYNTHETIC PEARL TRAY</p><p class="help">Tap to add a pearl, or select one and replace it.</p>
+<div class="row"><button id="add-mode" aria-pressed="true">Add pearl</button><button id="replace-mode" class="secondary" aria-pressed="false">Replace selected</button></div>
+<div id="tray" class="tray"></div>
+</div>
+<div class="tool-panel" id="panel-base" role="tabpanel" aria-labelledby="tab-base">
 <fieldset><legend>Jewelry type</legend><div id="types" class="row"><button data-type="bracelet">Bracelet</button><button data-type="necklace">Necklace</button></div></fieldset>
 <fieldset><legend>Metal finish</legend><div id="metals" class="row"><button data-metal="gold">Gold</button><button data-metal="silver">Silver</button><button data-metal="rose">Rose gold</button></div></fieldset>
+<button id="pendant" class="secondary">Add pearl pendant</button>
+</div>
+<div class="tool-panel" id="panel-arrange" role="tabpanel" aria-labelledby="tab-arrange">
 <fieldset><legend>Arrangement</legend><div class="row" id="arrangements"><button data-arrangement="spread">Spread evenly</button><button data-arrangement="cluster">Clustered</button></div></fieldset>
 <div class="slider"><label for="length">Base path length <output id="length-value"></output></label><input id="length" type="range" min="100" max="480" step="5"></div>
 <div class="slider"><label for="gap">Minimum gap <output id="gap-value"></output></label><input id="gap" type="range" min="0" max="5" step=".25"></div>
-<button id="pendant" class="secondary">Add pearl pendant</button>
-<hr><p class="eyebrow">SYNTHETIC PEARL TRAY</p><p class="help">Tap a pearl to add it. Select an existing pearl in the arrangement, then use Replace.</p><div class="row"><button id="add-mode" aria-pressed="true">Add</button><button id="replace-mode" class="secondary" aria-pressed="false">Replace selected</button></div>
-<div id="tray" class="tray"></div></section></div>
+<p class="help">The editor keeps the previous valid arrangement if there is not enough space.</p>
+</div>
+</section></div>
 <footer>Geometry prototype · Synthetic specimens · No inventory or persistence yet · No production gameplay</footer></main><script>
 const COLORS = Object.freeze({
   snow_white:['Snow White','#f2efeb'], ivory:['Ivory','#e5d7bd'], cream:['Cream','#e7d5a7'], silver:['Silver','#b6c1cc'],
@@ -202,6 +267,14 @@ function jewelrySvg(result,metal,selected=null){
 
 const $=id=>document.getElementById(id);
 let serial=0, selection=null, editMode='add', past=[], future=[];
+const tabs=[...document.querySelectorAll('[data-tab]')];
+let activeTab='pearls';
+function activateTab(name,focus=false){
+ activeTab=name;
+ tabs.forEach(t=>{const active=t.dataset.tab===name;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;$('panel-'+t.dataset.tab).hidden=!active;if(active&&focus)t.focus();});
+}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>activateTab(t.dataset.tab));t.addEventListener('keydown',e=>{const keys={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1};if(Object.hasOwn(keys,e.key)){e.preventDefault();activateTab(tabs[keys[e.key]].dataset.tab,true);}})});
+activateTab(activeTab);
 const clone=x=>structuredClone(x), sample=(i,id)=>({id:id??'pearl-'+(++serial),name:SAMPLES[i].name,spec:clone(SAMPLES[i].spec),rotation:0});
 function initial(){return {...DEFAULT_DESIGN,beads:[0,2,0,1,0,3,4,3,0,1,0,2].map(i=>sample(i))};}
 let design=initial();
@@ -211,21 +284,23 @@ function change(next){
  if(!result.ok){render(result.reason);return false;}
  past.push(clone(design));if(past.length>80)past.shift();future=[];design=next;render();return true;
 }
-function select(id){selection=id;render();}
+function select(id,fromPreview=false){selection=id;if(fromPreview)activateTab('pearls');render();}
 function render(error=''){
  const result=calculate(design);const ids=design.beads.map(b=>b.id);if(selection==='pendant'&&!design.pendant||selection!=='pendant'&&!ids.includes(selection))selection=null;
  $('stage').innerHTML=jewelrySvg(result,design.metal,selection);
  const displayed=result.attachment?[...result.placed,result.attachment]:result.placed;
- $('stage').querySelectorAll('[data-component]').forEach((g,i)=>g.addEventListener('click',()=>select(displayed[i].id)));
+ $('stage').querySelectorAll('[data-component]').forEach((g,i)=>g.addEventListener('click',()=>select(displayed[i].id,true)));
  $('design-name').textContent='Your '+design.type;$('count').textContent=design.beads.length+' pearls'+(design.pendant?' + pendant':'');
- $('status').classList.toggle('invalid',!!error);$('status').textContent=error||'Fit verified · '+design.length+' mm path · '+design.gap+' mm minimum clearance. Synthetic specimens.';
+ $('status').classList.toggle('invalid',!!error);$('status').textContent=error||'Fits · '+design.length+' mm path · '+design.gap+' mm gap';
  $('length').value=design.length;$('length-value').textContent=design.length+' mm';$('gap').value=design.gap;$('gap-value').textContent=design.gap+' mm';
  $('pendant').textContent=design.pendant?'Remove pearl pendant':'Add pearl pendant';$('pendant').setAttribute('aria-pressed',String(design.pendant));
  for(const [selector,field] of [['[data-type]','type'],['[data-metal]','metal'],['[data-arrangement]','arrangement']])document.querySelectorAll(selector).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[field]===design[field])));
  const index=design.beads.findIndex(b=>b.id===selection),b=design.beads[index];$('selected-label').textContent=b?b.name+' · '+b.spec.sizeMm+' mm · '+b.rotation+'°':selection==='pendant'?'Pendant selected':'Choose a pearl in the strip or preview.';
  $('left').disabled=index<=0;$('right').disabled=index<0||index>=design.beads.length-1;$('rotate').disabled=index<0;$('remove').disabled=index<0&&selection!=='pendant';$('undo').disabled=!past.length;$('redo').disabled=!future.length;
+ const previousScroll=$('sequence').scrollLeft;
  $('sequence').replaceChildren();
  design.beads.forEach((b,i)=>{const el=document.createElement('button');el.type='button';el.setAttribute('aria-pressed',String(b.id===selection));el.setAttribute('aria-label','Select pearl '+(i+1)+', '+b.name);el.innerHTML=pearlSvg(b.spec,'strip-'+i)+'<span>'+ (i+1) +' · '+b.spec.sizeMm+'mm</span>';el.onclick=()=>select(b.id);$('sequence').append(el);});
+ $('sequence').scrollLeft=previousScroll;
  $('add-mode').setAttribute('aria-pressed',String(editMode==='add'));$('replace-mode').setAttribute('aria-pressed',String(editMode==='replace'));
 }
 for(const [id,field] of [['types','type'],['metals','metal'],['arrangements','arrangement']])$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{const val=b.dataset[field];const next={...design,[field]:val};if(field==='type'&&val!==design.type)next.length=val==='bracelet'?180:300;change(next);});

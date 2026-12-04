@@ -18,3 +18,10 @@ Open the GitHub Pages test build (gh-pages branch) once enabled, or download pre
 - Standalone script parsed successfully.
 - Desktop browser and mobile interactions remain unverified because local browser executable is not present; real-device review pending. No claim of mobile acceptance. Gesture/keyboard checks pending; selection strip provides button alternative to SVG targeting.
 - Full editor, advanced attachment types, inventory/persistence and save/export remain later milestones.
+
+## v0.7.2.1 — Mobile layout correction
+- Portrait phones use a viewport-height editor with a permanently visible preview, undo/redo/reset, and independently scrolling workbench. Short landscape screens retain ordinary scroll.
+- Pearls/Base/Arrange tabs, accessible keyboard traversal, preview tap jumps to Pearls. The arrangement strip scrolls horizontally within its own container and preserves its scroll position when editing; grid tracks and cards explicitly allow shrinking.
+- Mobile controls use 44 CSS px minimum height; tray changes to three columns. Compact phone header, responsive preview height and safe-area padding.
+- All prior geometry and renderer tests (11) passed; two DOM-event harness tests passed (tab navigation, selection, add/undo/redo, scroll retention and rotation). HTML has unique IDs and valid tab-panel references; standalone script parses.
+- Real-browser mobile layout and touch testing remain pending: browser executable unavailable. DOM harness checks behavior, not viewport rendering. No change to geometry, renderer, data, or inventory scope.

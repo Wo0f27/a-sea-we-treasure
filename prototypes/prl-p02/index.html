@@ -1,17 +1,39 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9f1ed"><title>Jewelry Laboratory · A Sea We Treasure</title><link rel="stylesheet" href="./style.css"></head><body>
-<header><div><p class="eyebrow">A SEA WE TREASURE</p><h1>Jewelry laboratory</h1></div><a href="../prl-p01/preview.html">Pearl lab ↗</a><span class="tag">PRL-P02 · prototype</span></header>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e9f1ed">
+<title>Jewelry Laboratory · A Sea We Treasure</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><div><p class="eyebrow">A SEA WE TREASURE</p><h1>Jewelry laboratory</h1></div><a href="../prl-p01/preview.html">Pearl lab ↗</a><span class="tag version">PRL-P02 · v0.7.2.1</span></header>
 <main><section class="intro"><p class="eyebrow">THE ATELIER</p><h2>Little treasures, made yours.</h2><p>Arrange pearls on a bracelet or necklace, choose a metal, and experiment with spacing. Each pearl keeps its own physical dimensions.</p></section>
-<div class="layout"><section class="card preview"><div class="heading"><div><p class="eyebrow">LIVE JEWELRY PREVIEW</p><h3 id="design-name">Your bracelet</h3></div><span class="tag" id="count"></span></div>
+<div class="layout">
+<section class="card preview" aria-label="Jewelry preview"><div class="heading"><div><p class="eyebrow">LIVE JEWELRY PREVIEW</p><h3 id="design-name">Your bracelet</h3></div><span class="tag" id="count"></span></div>
 <div id="stage"></div><div class="status" id="status" aria-live="polite"></div>
-<div class="row"><button id="undo" class="secondary" aria-label="Undo last edit">Undo</button><button id="redo" class="secondary" aria-label="Redo last edit">Redo</button><button id="reset" class="secondary">Reset</button></div>
-<div class="selected"><p id="selected-label">Choose a pearl below.</p><div class="row"><button id="left" class="secondary">← Move</button><button id="right" class="secondary">Move →</button><button id="rotate" class="secondary">Rotate 45°</button><button id="remove" class="danger">Remove</button></div></div><div id="sequence" class="sequence" aria-label="Pearl arrangement"></div></section>
-<section class="card controls"><p class="eyebrow">DESIGN YOUR PIECE</p><h3>Workbench</h3>
+<div class="row history"><button id="undo" class="secondary" aria-label="Undo last edit">Undo</button><button id="redo" class="secondary" aria-label="Redo last edit">Redo</button><button id="reset" class="secondary">Reset</button></div></section>
+<section class="card controls" aria-label="Jewelry workbench">
+<div class="workbench-heading"><p class="eyebrow">DESIGN YOUR PIECE</p><h3>Workbench</h3></div>
+<div class="tool-tabs" role="tablist" aria-label="Customization tools">
+<button id="tab-pearls" type="button" role="tab" aria-selected="true" aria-controls="panel-pearls" data-tab="pearls">Pearls</button>
+<button id="tab-base" type="button" role="tab" aria-selected="false" aria-controls="panel-base" data-tab="base" tabindex="-1">Base</button>
+<button id="tab-arrange" type="button" role="tab" aria-selected="false" aria-controls="panel-arrange" data-tab="arrange" tabindex="-1">Arrange</button>
+</div>
+<div class="tool-panel" id="panel-pearls" role="tabpanel" aria-labelledby="tab-pearls">
+<div class="selected"><p id="selected-label">Choose a pearl below.</p><div class="sequence" id="sequence" aria-label="Pearl arrangement"></div><div class="row selected-tools"><button id="left" class="secondary" aria-label="Move pearl left">← Move</button><button id="right" class="secondary" aria-label="Move pearl right">Move →</button><button id="rotate" class="secondary">Rotate 45°</button><button id="remove" class="danger">Remove</button></div></div>
+<p class="eyebrow tray-heading">SYNTHETIC PEARL TRAY</p><p class="help">Tap to add a pearl, or select one and replace it.</p>
+<div class="row"><button id="add-mode" aria-pressed="true">Add pearl</button><button id="replace-mode" class="secondary" aria-pressed="false">Replace selected</button></div>
+<div id="tray" class="tray"></div>
+</div>
+<div class="tool-panel" id="panel-base" role="tabpanel" aria-labelledby="tab-base">
 <fieldset><legend>Jewelry type</legend><div id="types" class="row"><button data-type="bracelet">Bracelet</button><button data-type="necklace">Necklace</button></div></fieldset>
 <fieldset><legend>Metal finish</legend><div id="metals" class="row"><button data-metal="gold">Gold</button><button data-metal="silver">Silver</button><button data-metal="rose">Rose gold</button></div></fieldset>
+<button id="pendant" class="secondary">Add pearl pendant</button>
+</div>
+<div class="tool-panel" id="panel-arrange" role="tabpanel" aria-labelledby="tab-arrange">
 <fieldset><legend>Arrangement</legend><div class="row" id="arrangements"><button data-arrangement="spread">Spread evenly</button><button data-arrangement="cluster">Clustered</button></div></fieldset>
 <div class="slider"><label for="length">Base path length <output id="length-value"></output></label><input id="length" type="range" min="100" max="480" step="5"></div>
 <div class="slider"><label for="gap">Minimum gap <output id="gap-value"></output></label><input id="gap" type="range" min="0" max="5" step=".25"></div>
-<button id="pendant" class="secondary">Add pearl pendant</button>
-<hr><p class="eyebrow">SYNTHETIC PEARL TRAY</p><p class="help">Tap a pearl to add it. Select an existing pearl in the arrangement, then use Replace.</p><div class="row"><button id="add-mode" aria-pressed="true">Add</button><button id="replace-mode" class="secondary" aria-pressed="false">Replace selected</button></div>
-<div id="tray" class="tray"></div></section></div>
+<p class="help">The editor keeps the previous valid arrangement if there is not enough space.</p>
+</div>
+</section></div>
 <footer>Geometry prototype · Synthetic specimens · No inventory or persistence yet · No production gameplay</footer></main><script type="module" src="./app.mjs"></script></body></html>

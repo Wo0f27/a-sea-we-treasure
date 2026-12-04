@@ -15,3 +15,7 @@
 - Added isolated bracelet and necklace geometry laboratory using the unchanged P01 renderer; multiple metals, spacing, reversible editing, clasp and pendant.
 - Six P02 tests and five P01 regression tests passed; 840 layout cases (659 valid, 181 safely rejected), four rendered compositions inspected.
 - Browser/device acceptance pending. Preview publication uses a separate gh-pages branch, not main.
+
+## v0.7.2.1 — Mobile layout correction (2026-12-04)
+- Persistent portrait preview, independently scrolling tools, contextual tabs and contained pearl strip. Mobile safe-area and landscape fallback.
+- 13 automated tests passed (11 geometry/renderer regressions and 2 DOM event harness tests). Real-browser/device acceptance pending.
