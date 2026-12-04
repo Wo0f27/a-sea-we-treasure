@@ -1,0 +1,20 @@
+# Design baseline — Phases 0.1–0.5
+
+## Objective and player experience
+A gift-oriented cozy coastal world: explore → collect shells → open → discover/inspect pearls → craft jewelry → save/display → explore again. Sessions can be short or long, entirely optional. No lives, oxygen, combat, strict reaction windows, daily energy or mandatory waiting. No initial currency economy.
+
+First visit: enter harbor, brief optional/skippable tutorial, collect and open useful starter shells, visit atelier, make first jewelry, then free exploration. Returning players skip the tutorial. All meaningful taps provide immediate feedback, even if animation continues.
+
+## World and interaction
+Harbor hub with Diving Dock, Shell Workshop, Jewelry Atelier as core locations. Archive (catalog), gallery/personal cottage and fishing pier follow their system milestones; lighthouse optional. Shallow Lagoon first; later Coral Gardens, Kelp Forest, Sunken Cove, Twilight Depths, Crystal Grotto and a suitable freshwater region are conceptual. Each scene is a layered illustrated environment with water, rays, vegetation, marine life, interactive discoveries, foreground and minimal navigation. Tap visible oysters, sand mounds, bubbles, seaweed or other clues; creatures may react without reward. Scene navigation by tap/swipe; fresh expeditions, no time gates. Fishing is later, with relaxed cast/wait/retrieve and no narrow timing window.
+
+Open shells with two or three gentle taps, reveal and collect; optional cosmetic polishing and later batch opening. Standard/cluster/treasure shells generate guaranteed pearl rewards, with correlated matched or mixed sets for jewelry. Ordinary pearls remain attractive. Discovery milestones can expand regions/base styles/decor without requiring rare collectibles for essential tools.
+
+## Visual direction
+Coastal storybook illustrations, rounded controls, semi-realistic lustrous pearls, refined metal and jewelry rendering. Primary colors: Pearl Ivory #F7F0E5, Seafoam #B9DED5, Lagoon Blue #79BCCB, Shell Pink #EAC0C9, Wisteria #B9ADD9, Champagne Gold #C5A36B. Deep-water colors: Ocean Teal #367E8C, Deep Lagoon #254B68, Midnight Sea #18283F, Moonlight #C5E2EB, Bioluminescence #82E4D4, Dark Lavender #857CB7. Gentle movement and feedback; reduced motion; separate optional ambience/music and effects volume. Original marine companions (otter, hermit crab, jellyfish, seal) are provisional. Returning mascots only if suitable authorized assets are available. Dialogue independently editable. Sentimental discoveries are optional; no personal messages committed publicly. Future town dashboard link remains independent.
+
+## Jewelry shop
+Workbench, materials cabinet, display gallery. Develop bracelet first, necklace next; earrings and rings core expansion. Full strands, spaced station designs, pendants first; charm, graduated and eventual multi-strand designs. Yellow gold, silver, rose gold, white gold, antique gold and dark metal; initial small tested base catalog, expandable cable/box/rope/paperclip chains, silk thread, ribbon. Threaded, wire-wrapped, capped and mounted attachment types. Charms (heart, star, moon, shell, butterfly, flower, bow, initial), spacer beads, stones, clasps. Basic components available without grinding. Contextual Pearls/Base/Extras/Arrange panels and persistent large preview; visual swatches rather than color dropdowns. Tap-select/place, manual reorder, optional drag, zoom, undo/redo, symmetry, matching, autofill. Never silently remove or resize physical pearls. Presentation modes: clean, velvet/display, gift box and coastal backgrounds. Save Jewelry (editable gallery), Save Image (PNG), Save SVG distinct, Share if supported.
+
+## Inventory
+Collection mode uses physical specimens with reversible assignment; editing or dismantling returns them. Creative mode uses unlimited discovered appearances without consuming physical inventory and can adjust virtual properties. Discovery catalog separate from ownership. Favorites, filters and grouped thumbnails, useful starter discoveries, no permanent loss during normal editing. Preserve recoverable drafts and offer validated backup/restore.
