@@ -24,3 +24,8 @@
 - Owner approved the P02 mobile iteration before advancement.
 - Added isolated tap-to-explore lagoon, shell basket, three-stage opening, single/cluster rewards and a session tray using the existing pearl renderer.
 - 21 automated tests passed; original lagoon and four shell-stage SVGs rasterized and inspected. Browser/device review pending; no persistence or jewelry integration yet.
+
+## v0.7.4 — PRL-P04 Pearl Collection (2026-12-04)
+- Owner authorized advancement from P03 to the isolated P04 prototype.
+- Seeded standard/cluster/treasure shells, matched starter batch, discovery catalog, reversible allocation test and versioned IndexedDB snapshots with revision check and validated JSON backup/restore archive.
+- 31 automated tests passed (21 regressions, 10 P04); 6,000 generated shells, 15 dive/backup cycles, simulated rollback/conflict and UI event checks. Native IndexedDB and phone review remain pending; no production migration or editor integration.
