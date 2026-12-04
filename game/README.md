@@ -38,3 +38,8 @@ The source root also serves the harbor directly but use the assembly to follow p
 - Owner requested Goma instead of Pip, consistent with Peach in the flower garden. Replaced the active original otter illustration with an existing published [Goma OK / You Got This sticker on Tenor](https://tenor.com/view/peach-goma-peach-and-goma-peach-cat-goma-ok-gif-26865012) (uploader toxickolache; source page lists 1.5 sec and 498 × 462).
 - References the linked media URL only, no GIF bytes redistributed and no claim of artwork ownership or redistribution license. No-referrer image request; optional decorative animation is suppressed for OS/app reduced motion and hidden when the guide is not displayed. Text and controls remain functional when the CDN fails; generic pearl fallback.
 - Dialogue and all five tutorials unchanged except the guide's identity. 50 automated tests passed, including mocked image success/error and reduced-motion request gating. The source page and linked CDN URL were identified; actual GIF binary playback and phone layout are not independently verified.
+
+## v1.0.3 — Fresh guide release
+- Versioned stylesheet, entry module and transitive module imports together to prevent mixed browser-cached releases. The HTML identifies its release in the footer and app-version meta tag; a fresh query on the root page bypasses the earlier HTML cache.
+- Public Pages v1.0.2 already served the Goma module with a 600-second cache lifetime. Independently fetched its GIF: a transparent 200 × 186 GIF, 15 frames at 100 ms each, and visually confirmed Goma in the first frame.
+- Regression checks verify the versioned entry assets, all imported runtime modules and the active Goma name. Gameplay and review labs unchanged.

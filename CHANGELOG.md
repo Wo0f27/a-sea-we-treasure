@@ -47,3 +47,7 @@
 ## v1.0.2 — Goma tutorial guide (2026-12-04)
 - Owner requested Goma in place of Pip. All five existing tutorials and controls remain intact. References the published [Goma OK sticker](https://tenor.com/view/peach-goma-peach-and-goma-peach-cat-goma-ok-gif-26865012) on Tenor without copying the GIF. The source page and linked media URL were located; binary playback is not verified.
 - Reduced motion and hidden guide state suppress requests; an unavailable GIF leaves dialogue and navigation functional. 50 automated tests passed; real-device rendering pending. No gameplay or prior lab changes.
+
+## v1.0.3 — Guide cache correction (2026-12-04)
+- Versioned stylesheet, entry module and all app module imports together; app version shown in the page metadata and footer. Public Pages previously verified serving Goma in v1.0.2 with ten-minute cache lifetime.
+- Independently fetched and visually confirmed the actual Goma GIF (15 frames). 51 automated tests passed, including release version consistency. No gameplay or lab changes.
