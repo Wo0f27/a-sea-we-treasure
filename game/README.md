@@ -27,3 +27,9 @@ The source root also serves the harbor directly but use the assembly to follow p
 - Native browser viewport/focus/touch rendering remains unverified because local Chromium is missing. Owner real-device review pending. Do not describe placeholders as integrated gameplay.
 - Review on phone: tap all four map pins and bottom-nav destinations, travel back/forward, try the bell, dismiss/re-enable guide, toggle reduced motion, follow preview links and return to harbor.
 - Next v2: integrate the Shallow Lagoon as a playable production-path underwater scene with calm tap feedback and renewable shell collection. v3 integrates opening/generation; v4 inventory/persistence; v5 the atelier.
+
+## v1.0.1 — Pip's optional tutorials
+- Adapts the garden project's character/speech-bubble and optional Help dialog pattern, using an original waving sea otter rendered inline (no external GIF or copied asset).
+- Five contextual four-step tutorials; replay from the header Help control even after hiding guide bubbles. Back, Next, Got it and close; native dialog, focus return, reduced-motion settings.
+- All tutorial greetings and steps live in `game/tutorial.mjs`. Replace the preview-specific instruction text at each integrated gameplay milestone. It does not claim features are implemented before they are.
+- 49 automated tests passed (45 previous regressions + four new guide/model/DOM-event tests). Mascot independently rasterized and inspected. Browser modal, real-device rendering and touch remain unverified; no gameplay or prototype data changes.

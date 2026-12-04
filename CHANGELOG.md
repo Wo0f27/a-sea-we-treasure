@@ -39,3 +39,7 @@
 - Owner authorized advancement beyond Phase 0.7 to application foundation. All five labs retained on the review site; no claim of native browser/phone approval.
 - Added original illustrated harbor and four destination screens, hash/deep-link navigation, mobile bottom nav, optional guide, bell feedback, independently saved local preferences and reduced motion. Separate laboratory preview links; no production reward/inventory state yet.
 - 45 automated tests passed (37 regressions and 8 foundation tests), five SVG scenes rasterized and inspected, static relative URL assembly validated. Native browser layout and device acceptance pending. v2 diving integration next.
+
+## v1.0.1 — Pip's contextual tutorials (2026-12-04)
+- Adapted the flower project's character-led speech bubble and optional help dialog, with original local waving sea otter Pip, five location-specific tutorials, four steps each, replay, dismissal, focus restoration and reduced-motion support. Dialogue is editable in `game/tutorial.mjs`.
+- 49 automated tests passed; mascot rasterized and inspected. Browser and phone modal testing pending. No gameplay integration or changes to previous prototypes.
