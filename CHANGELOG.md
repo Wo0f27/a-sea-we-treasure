@@ -19,3 +19,8 @@
 ## v0.7.2.1 — Mobile layout correction (2026-12-04)
 - Persistent portrait preview, independently scrolling tools, contextual tabs and contained pearl strip. Mobile safe-area and landscape fallback.
 - 13 automated tests passed (11 geometry/renderer regressions and 2 DOM event harness tests). Real-browser/device acceptance pending.
+
+## v0.7.3 — PRL-P03 Shallow Lagoon (2026-12-04)
+- Owner approved the P02 mobile iteration before advancement.
+- Added isolated tap-to-explore lagoon, shell basket, three-stage opening, single/cluster rewards and a session tray using the existing pearl renderer.
+- 21 automated tests passed; original lagoon and four shell-stage SVGs rasterized and inspected. Browser/device review pending; no persistence or jewelry integration yet.
