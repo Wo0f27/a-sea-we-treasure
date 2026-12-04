@@ -1,0 +1,247 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9f1ed"><title>Jewelry Laboratory · A Sea We Treasure</title><style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2c4749;background:#e7f0eb;color-scheme:light;--accent:#326f70;--muted:#5b7777;--border:#cddfd9}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0,#fcf2e6,transparent 55%),linear-gradient(150deg,#edf5ef,#dbeae8)}header,main{max-width:1150px;margin:auto;padding:20px 24px}header{display:flex;align-items:center;gap:12px;justify-content:space-between;padding-bottom:0}header h1{margin:0;font-size:17px}header a{color:#386b68;font-size:13px;font-weight:700}.eyebrow{margin:0 0 6px;color:#557674;font-size:10px;letter-spacing:.14em;font-weight:800}.tag{border-radius:99px;border:1px solid #bcd6ca;background:#edf5ea;padding:7px 10px;font-size:11px;white-space:nowrap}.intro{margin:18px 0 24px;max-width:680px}.intro h2{font:400 clamp(31px,5vw,46px)/1.05 Georgia,serif;margin:0 0 12px}.intro p:last-child,.help{color:var(--muted);line-height:1.5;font-size:14px}.layout{display:grid;grid-template-columns:1.12fr .88fr;gap:18px;align-items:start}.card{background:#fffdf8;padding:20px;border:1px solid white;border-radius:22px;box-shadow:0 14px 35px #335d5d13}.heading{display:flex;justify-content:space-between;align-items:center;gap:8px}h3{font:400 25px Georgia,serif;margin:0 0 13px}#stage{height:350px;display:grid;place-items:center;background:radial-gradient(ellipse at 40% 20%,#fff9ef,#e7ddd2 60%,#d1e1db);border-radius:18px;overflow:hidden;padding:14px}#stage>svg{width:100%;height:100%;display:block;max-height:350px}#stage [data-component]{cursor:pointer}.status{min-height:48px;padding:10px 0;font-size:13px;color:var(--muted);line-height:1.45}.status.invalid{color:#9d443c;font-weight:650}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{flex:1;min-width:80px}button{background:#eef4ed;color:#365d59;border:1px solid var(--border);border-radius:10px;min-height:44px;padding:9px 10px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}button[aria-pressed=true]{color:#fff;background:var(--accent);border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c08464;outline-offset:2px}.secondary{background:#edf4ed}.danger{color:#96524e;background:#f8eae5;border-color:#ebd7d0}.selected{margin-top:14px;padding:11px;border-radius:12px;background:#f4f5ee}.selected p{font-size:13px;margin:0 0 8px}.sequence{display:flex;gap:6px;overflow:auto;padding:12px 0 3px}.sequence button{flex:0 0 58px;display:grid;place-items:center;gap:1px;padding:4px;font-size:10px}.sequence svg{width:34px;height:34px}.controls h3{margin-bottom:18px}fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-size:13px;font-weight:750;margin-bottom:8px}.slider{margin:15px 0}.slider label{display:flex;justify-content:space-between;font-size:13px;font-weight:750}.slider output{color:var(--muted);font-weight:500}input[type=range]{width:100%;height:44px;accent-color:var(--accent);margin:0}#pendant{width:100%}hr{border:0;border-top:1px solid var(--border);margin:22px 0}.tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}.tray button{display:grid;justify-items:center;gap:2px;padding:5px 3px;min-width:0;font-size:10px;line-height:1.2}.tray svg{width:46px;height:46px}.tray small{color:#6b7770;font-weight:400}footer{font-size:12px;color:var(--muted);text-align:center;padding:24px 0}@media(max-width:770px){header,main{padding:15px 14px}header{flex-wrap:wrap;padding-bottom:0}.layout{grid-template-columns:1fr;gap:14px}.card{padding:15px;border-radius:18px}#stage{height:300px}.intro{margin:10px 0 20px}.row button{min-width:75px}.tray{grid-template-columns:repeat(4,minmax(0,1fr))}.tag{white-space:normal}.sequence{max-width:100%}}@media(max-width:360px){.tray{grid-template-columns:repeat(3,minmax(0,1fr))}#stage{height:255px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style></head><body>
+<header><div><p class="eyebrow">A SEA WE TREASURE</p><h1>Jewelry laboratory</h1></div><a href="../prl-p01/preview.html">Pearl lab ↗</a><span class="tag">PRL-P02 · prototype</span></header>
+<main><section class="intro"><p class="eyebrow">THE ATELIER</p><h2>Little treasures, made yours.</h2><p>Arrange pearls on a bracelet or necklace, choose a metal, and experiment with spacing. Each pearl keeps its own physical dimensions.</p></section>
+<div class="layout"><section class="card preview"><div class="heading"><div><p class="eyebrow">LIVE JEWELRY PREVIEW</p><h3 id="design-name">Your bracelet</h3></div><span class="tag" id="count"></span></div>
+<div id="stage"></div><div class="status" id="status" aria-live="polite"></div>
+<div class="row"><button id="undo" class="secondary" aria-label="Undo last edit">Undo</button><button id="redo" class="secondary" aria-label="Redo last edit">Redo</button><button id="reset" class="secondary">Reset</button></div>
+<div class="selected"><p id="selected-label">Choose a pearl below.</p><div class="row"><button id="left" class="secondary">← Move</button><button id="right" class="secondary">Move →</button><button id="rotate" class="secondary">Rotate 45°</button><button id="remove" class="danger">Remove</button></div></div><div id="sequence" class="sequence" aria-label="Pearl arrangement"></div></section>
+<section class="card controls"><p class="eyebrow">DESIGN YOUR PIECE</p><h3>Workbench</h3>
+<fieldset><legend>Jewelry type</legend><div id="types" class="row"><button data-type="bracelet">Bracelet</button><button data-type="necklace">Necklace</button></div></fieldset>
+<fieldset><legend>Metal finish</legend><div id="metals" class="row"><button data-metal="gold">Gold</button><button data-metal="silver">Silver</button><button data-metal="rose">Rose gold</button></div></fieldset>
+<fieldset><legend>Arrangement</legend><div class="row" id="arrangements"><button data-arrangement="spread">Spread evenly</button><button data-arrangement="cluster">Clustered</button></div></fieldset>
+<div class="slider"><label for="length">Base path length <output id="length-value"></output></label><input id="length" type="range" min="100" max="480" step="5"></div>
+<div class="slider"><label for="gap">Minimum gap <output id="gap-value"></output></label><input id="gap" type="range" min="0" max="5" step=".25"></div>
+<button id="pendant" class="secondary">Add pearl pendant</button>
+<hr><p class="eyebrow">SYNTHETIC PEARL TRAY</p><p class="help">Tap a pearl to add it. Select an existing pearl in the arrangement, then use Replace.</p><div class="row"><button id="add-mode" aria-pressed="true">Add</button><button id="replace-mode" class="secondary" aria-pressed="false">Replace selected</button></div>
+<div id="tray" class="tray"></div></section></div>
+<footer>Geometry prototype · Synthetic specimens · No inventory or persistence yet · No production gameplay</footer></main><script>
+const COLORS = Object.freeze({
+  snow_white:['Snow White','#f2efeb'], ivory:['Ivory','#e5d7bd'], cream:['Cream','#e7d5a7'], silver:['Silver','#b6c1cc'],
+  blush:['Blush','#edbbc7'], peach:['Peach','#edbea8'], lavender:['Lavender','#bdafdf'], seafoam:['Seafoam','#a9d2ce'],
+  champagne:['Champagne','#e4d0a0'], honey:['Honey','#dbb36a'], golden:['Golden','#c79c46'], rose_gold:['Rose Gold','#caa08f'],
+  charcoal:['Charcoal','#505461'], peacock:['Peacock','#527f78'], midnight_blue:['Midnight Blue','#465e85'], deep_plum:['Deep Plum','#725571']
+});
+const OVERTONES = Object.freeze({none:['None',null],rose:['Rose','#eaa1b7'],silver:['Silver','#b5d7e2'],golden:['Golden','#e5ce81'],violet:['Violet','#a893db'],green:['Green','#83baad'],rainbow:['Rainbow','#d4b6e2']});
+const SHAPES = Object.freeze({round:'Round',semi_round:'Semi-round',oval:'Oval',button:'Button',drop:'Drop',pear:'Pear',baroque:'Baroque',circled:'Circled'});
+const SURFACES = Object.freeze({smooth:'Smooth',fine:'Fine texture',rippled:'Rippled',circled:'Circled',organic:'Organic'});
+const DEFAULT = Object.freeze({bodyColor:'blush',overtone:'silver',shape:'round',sizeMm:8,luster:.82,surface:'smooth',visualSeed:718492});
+const SIZE_RANGE = [2,18];
+
+
+const own=(obj,key)=>Object.hasOwn(obj,key);
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const fmt=n=>Number(n.toFixed(3));
+function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));}
+function mix(hex,other,t){const a=rgb(hex),b=rgb(other);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+function rng(seed){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let z=x;z=Math.imul(z^z>>>15,z|1);z^=z+Math.imul(z^z>>>7,z|61);return ((z^z>>>14)>>>0)/4294967296;};}
+function validateSpec(s){
+  if(!s||typeof s!=='object') throw new TypeError('Specimen required');
+  for(const [k,options] of [['bodyColor',COLORS],['overtone',OVERTONES],['shape',SHAPES],['surface',SURFACES]])
+    if(!own(options,s[k])) throw new RangeError('Invalid '+k);
+  if(!Number.isFinite(s.sizeMm)||s.sizeMm<SIZE_RANGE[0]||s.sizeMm>SIZE_RANGE[1]) throw new RangeError('Invalid size');
+  if(!Number.isFinite(s.luster)||s.luster<0||s.luster>1) throw new RangeError('Invalid luster');
+  if(!Number.isInteger(s.visualSeed)||s.visualSeed<0||s.visualSeed>0xffffffff) throw new RangeError('Invalid seed');
+  return {...s};
+}
+const outline={
+  round:'M50 4 A46 46 0 1 1 49.999 4Z',
+  semi_round:'M50 5 C77 3 95 23 96 49 C98 78 77 94 51 95 C25 96 5 78 4 50 C4 23 23 6 50 5Z',
+  oval:'M50 3 C73 3 84 25 84 50 C84 76 73 97 50 97 C27 97 16 76 16 50 C16 24 27 3 50 3Z',
+  button:'M50 18 C75 18 97 31 97 50 C97 69 75 82 50 82 C25 82 3 69 3 50 C3 31 25 18 50 18Z',
+  drop:'M50 3 C57 21 91 44 91 65 C91 86 73 98 50 98 C27 98 9 86 9 65 C9 44 43 21 50 3Z',
+  pear:'M50 5 C65 6 71 24 80 39 C91 56 90 79 75 90 C59 102 35 98 19 84 C7 70 15 48 25 35 C35 20 35 7 50 5Z',
+  circled:'M50 4 C77 4 87 22 88 48 C90 75 75 96 49 97 C24 97 11 76 12 49 C13 24 26 4 50 4Z'
+};
+function geometry(spec){
+  const s=validateSpec(spec);
+  const ratio={round:1,semi_round:1,oval:.74,button:1.47,drop:.86,pear:.82,baroque:.91,circled:.81}[s.shape];
+  return {widthMm:fmt(s.sizeMm*Math.min(1,ratio)),heightMm:fmt(s.sizeMm*Math.min(1,1/ratio))};
+}
+function baroque(seed){
+  const r=rng(seed^0xBA70),points=Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,rad=36+r()*12;return [50+Math.cos(a)*rad,50+Math.sin(a)*rad]});
+  const midpoint=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2].map(fmt).join(' ');
+  return 'M'+midpoint(points.at(-1),points[0])+' '+points.map((p,i)=>'Q'+p.map(fmt).join(' ')+' '+midpoint(p,points[(i+1)%points.length])).join(' ')+'Z';
+}
+function pearlSvg(input,instance='pearl'){
+  const s=validateSpec(input);
+  if(typeof instance!=='string'||!/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(instance))throw new RangeError('Invalid instance ID');
+  const id=k=>instance+'-'+k, url=k=>'url(#'+id(k)+')';
+  const body=COLORS[s.bodyColor][1], tone=OVERTONES[s.overtone][1];
+  const lit=mix(body,'#ffffff',.55),mid=mix(body,'#ffffff',.11),shade=mix(body,'#343448',.56),edge=mix(body,'#ffffff',.17);
+  const r=rng(s.visualSeed), path=s.shape==='baroque'?baroque(s.visualSeed):outline[s.shape];
+  const glintX=30+r()*8,glintY=24+r()*7, highlight=fmt(.2+.68*s.luster);
+  const texture=[];
+  if(s.surface==='fine'||s.surface==='organic'){
+    const count=s.surface==='organic'?24:16;
+    for(let i=0;i<count;i++){
+      const x=10+r()*80,y=10+r()*80,rad=(s.surface==='organic'?1.4:.4)+r()*(s.surface==='organic'?2.4:.7);
+      texture.push('<ellipse cx="'+fmt(x)+'" cy="'+fmt(y)+'" rx="'+fmt(rad)+'" ry="'+fmt(rad*.57)+'" fill="'+(i%2?'#fff':shade)+'" opacity="'+fmt(.035+r()*.09)+'"/>');
+    }
+  }
+  if(s.surface==='rippled'||s.surface==='circled'||s.shape==='circled'){
+    const count=s.surface==='rippled'?4:3;
+    for(let i=0;i<count;i++){
+      const y=30+i*14+r()*3;
+      texture.push('<path d="M2 '+fmt(y)+' Q50 '+fmt(y+9+r()*4)+' 98 '+fmt(y-1)+'" fill="none" stroke="'+shade+'" stroke-width="'+(s.surface==='rippled'?.75:1.3)+'" opacity=".18"/><path d="M2 '+fmt(y+1.6)+' Q50 '+fmt(y+11)+' 98 '+fmt(y+.6)+'" stroke="#fff" fill="none" stroke-width=".65" opacity=".20"/>');
+    }
+  }
+  const over=tone?'<path d="'+path+'" fill="'+url('tone')+'" opacity=".48"/>':'';
+  const rainbow=s.overtone==='rainbow'?'<path d="'+path+'" fill="'+url('rainbow')+'" opacity=".35"/>':'';
+  const title=COLORS[s.bodyColor][0]+' '+SHAPES[s.shape]+' pearl';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="'+title+'"><defs>'+
+    '<radialGradient id="'+id('base')+'" cx=".32" cy=".27" r=".76"><stop stop-color="'+lit+'"/><stop offset=".32" stop-color="'+mid+'"/><stop offset=".65" stop-color="'+body+'"/><stop offset=".91" stop-color="'+shade+'"/><stop offset="1" stop-color="'+edge+'"/></radialGradient>'+
+    '<radialGradient id="'+id('tone')+'" cx=".78" cy=".72" r=".65"><stop stop-color="'+(tone||body)+'"/><stop offset=".7" stop-color="'+(tone||body)+'" stop-opacity=".3"/><stop offset="1" stop-color="'+(tone||body)+'" stop-opacity="0"/></radialGradient>'+
+    '<linearGradient id="'+id('rainbow')+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ec5dc" stop-opacity="0"/><stop offset=".35" stop-color="#b4dccc"/><stop offset=".62" stop-color="#dcacd5"/><stop offset="1" stop-color="#ebcc8b" stop-opacity=".1"/></linearGradient>'+
+    '<radialGradient id="'+id('shine')+'" cx=".5" cy=".5" r=".5"><stop stop-color="#fff" stop-opacity="'+highlight+'"/><stop offset=".53" stop-color="#fff" stop-opacity="'+fmt(highlight*.55)+'"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+    '<clipPath id="'+id('clip')+'"><path d="'+path+'"/></clipPath></defs>'+
+    '<path d="'+path+'" fill="'+url('base')+'"/>'+over+rainbow+
+    '<g clip-path="'+url('clip')+'">'+texture.join('')+
+    '<ellipse cx="'+fmt(glintX)+'" cy="'+fmt(glintY)+'" rx="'+fmt(27-12*s.luster)+'" ry="'+fmt(17-9*s.luster)+'" transform="rotate(-28 '+fmt(glintX)+' '+fmt(glintY)+')" fill="'+url('shine')+'"/>'+
+    '<ellipse cx="'+fmt(glintX-1)+'" cy="'+fmt(glintY-1)+'" rx="'+fmt(5+4*s.luster)+'" ry="'+fmt(2+2*s.luster)+'" fill="#fff" opacity="'+fmt(.04+.68*s.luster*s.luster)+'" transform="rotate(-26 '+fmt(glintX)+' '+fmt(glintY)+')"/>'+
+    '<path d="M19 70 Q44 94 75 73" stroke="#fff" fill="none" stroke-width="1.1" opacity="'+fmt(.08+.15*s.luster)+'" stroke-linecap="round"/></g></svg>';
+}
+
+const MATERIALS={gold:['Yellow gold','#bc995d','#fff1b8','#8a6a37'],silver:['Silver','#a9b8c2','#f6f8fa','#75838e'],rose:['Rose gold','#c48e82','#ffe1d5','#8b625a']};
+const SAMPLES=[
+ ['Ivory round','ivory','round',7,'rose'],['Rose drop','blush','drop',10,'silver'],
+ ['Lavender oval','lavender','oval',8,'violet'],['Golden round','golden','round',9,'golden'],
+ ['Peacock baroque','peacock','baroque',11,'green'],['Snow seed','snow_white','round',4,'none'],
+ ['Silver button','silver','button',9,'silver'],['Midnight pearl','midnight_blue','circled',8,'rainbow']
+].map(([name,bodyColor,shape,sizeMm,overtone],i)=>({name,spec:{...DEFAULT,bodyColor,shape,sizeMm,overtone,visualSeed:9021+i*418}}));
+const DEFAULT_DESIGN={type:'bracelet',length:180,gap:1,arrangement:'spread',metal:'gold',pendant:false};
+
+
+// All model-space measurements are in mm. Radius includes the conservative
+// control-point hull of the source SVG silhouette at any rotation.
+const bounds={round:.46,semi_round:.56,oval:.53,button:.51,drop:.56,pear:.60,baroque:.48,circled:.56};
+const radius=spec=>{validateSpec(spec);return bounds[spec.shape]*spec.sizeMm;};
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function makePath(type,length){
+  if(!['bracelet','necklace'].includes(type)||!Number.isFinite(length)||length<80||length>600)throw new RangeError('Invalid base');
+  const closed=type==='bracelet', n=1024, raw=[];
+  for(let i=0;i<=n;i++){
+    const t=i/n, a=closed?-Math.PI/2+2*Math.PI*t:Math.PI*1.17-Math.PI*1.34*t;
+    raw.push({x:Math.cos(a),y:Math.sin(a)*(closed?1:1.15)});
+  }
+  let total=0; const cumulative=[0];for(let i=1;i<raw.length;i++){total+=distance(raw[i-1],raw[i]);cumulative.push(total)}
+  const scale=length/total, points=raw.map(p=>({x:p.x*scale,y:p.y*scale}));const d=cumulative.map(x=>x*scale);
+  function at(s){
+    s=Math.max(0,Math.min(length,s));let lo=0,hi=n;
+    while(hi-lo>1){const mid=(lo+hi)>>1;if(d[mid]<s)lo=mid;else hi=mid;}
+    const q=(s-d[lo])/(d[hi]-d[lo]),a=points[lo],b=points[hi];
+    return {x:a.x+(b.x-a.x)*q,y:a.y+(b.y-a.y)*q,angle:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI};
+  }
+  return {type,length,closed,points,at};
+}
+function collisions(placed,gap){
+ const conflicts=[];for(let i=0;i<placed.length;i++)for(let j=i+1;j<placed.length;j++){
+   const a=placed[i],b=placed[j];if(distance(a,b)+.00001<a.radius+b.radius+gap)conflicts.push([a.id,b.id]);
+ }return conflicts;
+}
+function layoutJewelry({type,length,gap=1,arrangement='spread',beads,pendant=null}){
+ if(!Array.isArray(beads)||beads.length>80||!['spread','cluster'].includes(arrangement)||!Number.isFinite(gap)||gap<0||gap>8)throw new RangeError('Invalid arrangement');
+ const path=makePath(type,length), ids=new Set();
+ const rs=beads.map(b=>{if(typeof b.id!=='string'||ids.has(b.id))throw new Error('Duplicate or missing component');ids.add(b.id);if(!Number.isFinite(b.rotation??0))throw new RangeError('Invalid rotation');return radius(b.spec);});
+ if(pendant){if(ids.has(pendant.id)||typeof pendant.id!=='string')throw new Error('Duplicate pendant');radius(pendant.spec);}
+ const margin=path.closed?5:4, n=beads.length, maxR=Math.max(0,...rs);
+ const fail=()=>({ok:false,reason:'This base is too short for the selected pearls and spacing. Increase length, reduce the gap, or remove a pearl.',path,placed:[]});
+ let placed=[];
+ if(n){
+  const first=margin+rs[0],last=length-margin-rs[n-1];
+  if(last<first)return fail();
+  // Arc-length candidates, validated against all Euclidean pairs including
+  // the closed-loop seam. Increase separation only if curvature requires it.
+  let fit=false;
+  for(let f=1;f<=1.401;f+=.02){
+   const steps=rs.slice(1).map((r,i)=>(rs[i]+r+gap)*f);
+   const needed=steps.reduce((a,b)=>a+b,0),slack=last-first-needed;
+   if(slack<-.00001)break;
+   let s=n===1?length/2:first+(arrangement==='cluster'?slack/2:0);
+   const extra=arrangement==='spread'&&n>1?slack/(n-1):0;
+   placed=beads.map((b,i)=>{if(i)s+=steps[i-1]+extra;return {...b,...path.at(s),s,radius:rs[i]};});
+   if(!collisions(placed,gap).length){fit=true;break;}
+  }
+  if(!fit)return fail();
+ }
+ let attachment=null;
+ if(pendant){
+  const p=path.at(length/2),r=radius(pendant.spec);
+  // Set the pendant below the bottommost neighboring pearl or base; extra gap
+  // accounts for the jump ring. Check all specimens, not just nearest neighbor.
+  const y=Math.max(p.y+2,...placed.map(b=>b.y+b.radius))+r+Math.max(3,gap);
+  attachment={...pendant,anchor:p,x:p.x,y,radius:r,angle:0};
+  if(collisions([...placed,attachment],gap).length)return fail();
+ }
+ return {ok:true,path,placed,attachment,closure:path.closed?path.at(0):null,maxRadius:maxR};
+}
+
+const num=x=>Number(x.toFixed(3));
+const coords=p=>num(p.x)+' '+num(p.y);
+function jewelrySvg(result,metal,selected=null){
+ if(!result.ok)throw Error('Cannot render infeasible design');
+ const {path,placed,attachment,closure}=result, m=MATERIALS[metal];
+ if(!m)throw new Error('Invalid metal');
+ const all=attachment?[...placed,attachment]:placed;
+ const xs=[...path.points.map(p=>p.x),...all.flatMap(p=>[p.x-p.radius,p.x+p.radius])],ys=[...path.points.map(p=>p.y),...all.flatMap(p=>[p.y-p.radius,p.y+p.radius])];
+ const minX=Math.min(...xs)-8,maxX=Math.max(...xs)+8,minY=Math.min(...ys)-9,maxY=Math.max(...ys)+9;
+ const bounds=[minX,minY,maxX-minX,maxY-minY].map(num).join(' ');
+ const chain='M'+path.points.filter((_,i)=>i%4===0).map(coords).join(' L');
+ const parts=[];
+ if(attachment){const p=attachment;parts.push('<path d="M'+coords(p.anchor)+' L'+num(p.x)+' '+num(p.y-p.spec.sizeMm*.47)+'" stroke="'+m[1]+'" stroke-width="1.25" stroke-linecap="round"/>','<circle cx="'+num(p.anchor.x)+'" cy="'+num(p.anchor.y+1.1)+'" r="1.6" fill="none" stroke="'+m[3]+'" stroke-width=".7"/>');}
+ if(closure)parts.push('<rect x="'+num(closure.x-3)+'" y="'+num(closure.y-1.7)+'" width="6" height="3.4" rx="1.7" fill="url(#metal-p02)" stroke="'+m[3]+'" stroke-width=".35"/>');
+ for(let i=0;i<all.length;i++){
+   const p=all[i],size=p.spec.sizeMm,svg=pearlSvg(p.spec,'jewel-'+i).replace('<svg ','<svg x="'+num(-size/2)+'" y="'+num(-size/2)+'" width="'+num(size)+'" height="'+num(size)+'" ');
+   const rotation=p.rotation??0,active=p.id===selected;
+   parts.push('<g transform="translate('+coords(p)+')" data-component="'+i+'" role="img" aria-label="Pearl '+(i+1)+'">'+(active?'<circle r="'+num(p.radius+1.15)+'" fill="none" stroke="#408b82" stroke-width=".5" stroke-dasharray="1.5 1.1"/>':'')+'<ellipse cy="'+num(size*.14)+'" rx="'+num(size*.45)+'" ry="'+num(size*.40)+'" fill="#554c46" opacity=".12"/><g transform="rotate('+num(rotation)+')">'+svg+'</g><circle r="'+num(Math.max(p.radius,2.5))+'" fill="transparent"/></g>');
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+bounds+'" role="img" aria-label="'+path.type+' preview"><defs><linearGradient id="metal-p02" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+m[3]+'"/><stop offset=".36" stop-color="'+m[2]+'"/><stop offset=".64" stop-color="'+m[1]+'"/><stop offset="1" stop-color="'+m[3]+'"/></linearGradient></defs><path d="'+chain+'" stroke="url(#metal-p02)" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="'+chain+'" stroke="'+m[2]+'" stroke-width=".3" fill="none" stroke-dasharray="1.2 1.2" opacity=".8"/>'+parts.join('')+'</svg>';
+}
+
+const $=id=>document.getElementById(id);
+let serial=0, selection=null, editMode='add', past=[], future=[];
+const clone=x=>structuredClone(x), sample=(i,id)=>({id:id??'pearl-'+(++serial),name:SAMPLES[i].name,spec:clone(SAMPLES[i].spec),rotation:0});
+function initial(){return {...DEFAULT_DESIGN,beads:[0,2,0,1,0,3,4,3,0,1,0,2].map(i=>sample(i))};}
+let design=initial();
+function calculate(d){return layoutJewelry({...d,pendant:d.pendant?{...sample(1,'pendant'),id:'pendant'}:null});}
+function change(next){
+ const result=calculate(next);
+ if(!result.ok){render(result.reason);return false;}
+ past.push(clone(design));if(past.length>80)past.shift();future=[];design=next;render();return true;
+}
+function select(id){selection=id;render();}
+function render(error=''){
+ const result=calculate(design);const ids=design.beads.map(b=>b.id);if(selection==='pendant'&&!design.pendant||selection!=='pendant'&&!ids.includes(selection))selection=null;
+ $('stage').innerHTML=jewelrySvg(result,design.metal,selection);
+ const displayed=result.attachment?[...result.placed,result.attachment]:result.placed;
+ $('stage').querySelectorAll('[data-component]').forEach((g,i)=>g.addEventListener('click',()=>select(displayed[i].id)));
+ $('design-name').textContent='Your '+design.type;$('count').textContent=design.beads.length+' pearls'+(design.pendant?' + pendant':'');
+ $('status').classList.toggle('invalid',!!error);$('status').textContent=error||'Fit verified · '+design.length+' mm path · '+design.gap+' mm minimum clearance. Synthetic specimens.';
+ $('length').value=design.length;$('length-value').textContent=design.length+' mm';$('gap').value=design.gap;$('gap-value').textContent=design.gap+' mm';
+ $('pendant').textContent=design.pendant?'Remove pearl pendant':'Add pearl pendant';$('pendant').setAttribute('aria-pressed',String(design.pendant));
+ for(const [selector,field] of [['[data-type]','type'],['[data-metal]','metal'],['[data-arrangement]','arrangement']])document.querySelectorAll(selector).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[field]===design[field])));
+ const index=design.beads.findIndex(b=>b.id===selection),b=design.beads[index];$('selected-label').textContent=b?b.name+' · '+b.spec.sizeMm+' mm · '+b.rotation+'°':selection==='pendant'?'Pendant selected':'Choose a pearl in the strip or preview.';
+ $('left').disabled=index<=0;$('right').disabled=index<0||index>=design.beads.length-1;$('rotate').disabled=index<0;$('remove').disabled=index<0&&selection!=='pendant';$('undo').disabled=!past.length;$('redo').disabled=!future.length;
+ $('sequence').replaceChildren();
+ design.beads.forEach((b,i)=>{const el=document.createElement('button');el.type='button';el.setAttribute('aria-pressed',String(b.id===selection));el.setAttribute('aria-label','Select pearl '+(i+1)+', '+b.name);el.innerHTML=pearlSvg(b.spec,'strip-'+i)+'<span>'+ (i+1) +' · '+b.spec.sizeMm+'mm</span>';el.onclick=()=>select(b.id);$('sequence').append(el);});
+ $('add-mode').setAttribute('aria-pressed',String(editMode==='add'));$('replace-mode').setAttribute('aria-pressed',String(editMode==='replace'));
+}
+for(const [id,field] of [['types','type'],['metals','metal'],['arrangements','arrangement']])$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{const val=b.dataset[field];const next={...design,[field]:val};if(field==='type'&&val!==design.type)next.length=val==='bracelet'?180:300;change(next);});
+$('length').addEventListener('change',e=>change({...design,length:Number(e.target.value)}));
+$('gap').addEventListener('change',e=>change({...design,gap:Number(e.target.value)}));
+for(const id of ['length','gap'])$(id).addEventListener('input',e=>{$(id+'-value').textContent=e.target.value+' mm';});
+$('pendant').onclick=()=>change({...design,pendant:!design.pendant});
+$('add-mode').onclick=()=>{editMode='add';render()};$('replace-mode').onclick=()=>{editMode='replace';render()};
+SAMPLES.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',s.name+', '+s.spec.sizeMm+' millimeters');b.innerHTML=pearlSvg(s.spec,'tray-'+i)+'<span>'+s.name+'</span><small>'+s.spec.sizeMm+' mm</small>';b.onclick=()=>{const beads=clone(design.beads),index=beads.findIndex(p=>p.id===selection);if(editMode==='replace'){if(index<0){render('Select a strand pearl before replacing it.');return;}beads[index]=sample(i,beads[index].id);}else beads.splice(index>=0?index+1:beads.length,0,sample(i));const target=editMode==='replace'?beads[index].id:beads[index>=0?index+1:beads.length-1].id;if(change({...design,beads})){selection=target;render();}};$('tray').append(b);});
+function shift(offset){const beads=clone(design.beads),i=beads.findIndex(b=>b.id===selection),j=i+offset;if(i<0||j<0||j>=beads.length)return;[beads[i],beads[j]]=[beads[j],beads[i]];change({...design,beads});}
+$('left').onclick=()=>shift(-1);$('right').onclick=()=>shift(1);
+$('rotate').onclick=()=>change({...design,beads:design.beads.map(b=>b.id===selection?{...b,rotation:(b.rotation+45)%360}:b)});
+$('remove').onclick=()=>{if(selection==='pendant')change({...design,pendant:false});else change({...design,beads:design.beads.filter(b=>b.id!==selection)});};
+$('undo').onclick=()=>{if(!past.length)return;future.push(clone(design));design=past.pop();render();};
+$('redo').onclick=()=>{if(!future.length)return;past.push(clone(design));design=future.pop();render();};
+$('reset').onclick=()=>{selection=null;editMode='add';change(initial());};
+render();
+
+</script></body></html>

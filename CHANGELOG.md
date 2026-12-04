@@ -10,3 +10,8 @@
 - Added isolated procedural pearl renderer and self-contained review laboratory in `prototypes/prl-p01/`.
 - Five Node tests and 4,480 XML parses passed; 24 SVGs rasterized and visually inspected.
 - Browser execution blocked by missing Chromium binary; mobile/visual acceptance pending. No production deployment.
+
+## Phase 0.7 — PRL-P02 prototype branch (2026-12-04)
+- Added isolated bracelet and necklace geometry laboratory using the unchanged P01 renderer; multiple metals, spacing, reversible editing, clasp and pendant.
+- Six P02 tests and five P01 regression tests passed; 840 layout cases (659 valid, 181 safely rejected), four rendered compositions inspected.
+- Browser/device acceptance pending. Preview publication uses a separate gh-pages branch, not main.

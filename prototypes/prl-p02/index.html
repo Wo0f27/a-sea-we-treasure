@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9f1ed"><title>Jewelry Laboratory · A Sea We Treasure</title><link rel="stylesheet" href="./style.css"></head><body>
+<header><div><p class="eyebrow">A SEA WE TREASURE</p><h1>Jewelry laboratory</h1></div><a href="../prl-p01/preview.html">Pearl lab ↗</a><span class="tag">PRL-P02 · prototype</span></header>
+<main><section class="intro"><p class="eyebrow">THE ATELIER</p><h2>Little treasures, made yours.</h2><p>Arrange pearls on a bracelet or necklace, choose a metal, and experiment with spacing. Each pearl keeps its own physical dimensions.</p></section>
+<div class="layout"><section class="card preview"><div class="heading"><div><p class="eyebrow">LIVE JEWELRY PREVIEW</p><h3 id="design-name">Your bracelet</h3></div><span class="tag" id="count"></span></div>
+<div id="stage"></div><div class="status" id="status" aria-live="polite"></div>
+<div class="row"><button id="undo" class="secondary" aria-label="Undo last edit">Undo</button><button id="redo" class="secondary" aria-label="Redo last edit">Redo</button><button id="reset" class="secondary">Reset</button></div>
+<div class="selected"><p id="selected-label">Choose a pearl below.</p><div class="row"><button id="left" class="secondary">← Move</button><button id="right" class="secondary">Move →</button><button id="rotate" class="secondary">Rotate 45°</button><button id="remove" class="danger">Remove</button></div></div><div id="sequence" class="sequence" aria-label="Pearl arrangement"></div></section>
+<section class="card controls"><p class="eyebrow">DESIGN YOUR PIECE</p><h3>Workbench</h3>
+<fieldset><legend>Jewelry type</legend><div id="types" class="row"><button data-type="bracelet">Bracelet</button><button data-type="necklace">Necklace</button></div></fieldset>
+<fieldset><legend>Metal finish</legend><div id="metals" class="row"><button data-metal="gold">Gold</button><button data-metal="silver">Silver</button><button data-metal="rose">Rose gold</button></div></fieldset>
+<fieldset><legend>Arrangement</legend><div class="row" id="arrangements"><button data-arrangement="spread">Spread evenly</button><button data-arrangement="cluster">Clustered</button></div></fieldset>
+<div class="slider"><label for="length">Base path length <output id="length-value"></output></label><input id="length" type="range" min="100" max="480" step="5"></div>
+<div class="slider"><label for="gap">Minimum gap <output id="gap-value"></output></label><input id="gap" type="range" min="0" max="5" step=".25"></div>
+<button id="pendant" class="secondary">Add pearl pendant</button>
+<hr><p class="eyebrow">SYNTHETIC PEARL TRAY</p><p class="help">Tap a pearl to add it. Select an existing pearl in the arrangement, then use Replace.</p><div class="row"><button id="add-mode" aria-pressed="true">Add</button><button id="replace-mode" class="secondary" aria-pressed="false">Replace selected</button></div>
+<div id="tray" class="tray"></div></section></div>
+<footer>Geometry prototype · Synthetic specimens · No inventory or persistence yet · No production gameplay</footer></main><script type="module" src="./app.mjs"></script></body></html>
