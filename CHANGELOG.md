@@ -29,3 +29,8 @@
 - Owner authorized advancement from P03 to the isolated P04 prototype.
 - Seeded standard/cluster/treasure shells, matched starter batch, discovery catalog, reversible allocation test and versioned IndexedDB snapshots with revision check and validated JSON backup/restore archive.
 - 31 automated tests passed (21 regressions, 10 P04); 6,000 generated shells, 15 dive/backup cycles, simulated rollback/conflict and UI event checks. Native IndexedDB and phone review remain pending; no production migration or editor integration.
+
+## v0.7.5 — PRL-P05 Jewelry Atelier and Export (2026-12-04)
+- Owner authorized advancement from P04 to the final isolated Phase 0.7 prototype.
+- Shared jewelry renderer and geometry, persistent mobile preview, contextual export tab, clean fitted/square SVG and PNG preparation, explicit download/open/share paths, undoable versioned editable-design file import/export.
+- 37 automated tests passed (31 prior, 6 P05), 72 export configurations, four independent PNG rasterizations inspected and pixel-checked. Native browser Canvas, phone downloads/sharing and viewport testing pending; no inventory or production integration. Final prototype review before v1.

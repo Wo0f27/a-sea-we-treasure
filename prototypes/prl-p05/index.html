@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e9f1ed">
+<title>Jewelry Atelier · A Sea We Treasure</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><div><p class="eyebrow">A SEA WE TREASURE</p><h1>Jewelry atelier</h1></div><nav aria-label="Earlier prototypes"><a href="./collection-lab.html">Collection</a><a href="./jewelry-lab.html">P02</a></nav><span class="tag version">PRL-P05 · v0.7.5</span></header>
+<main><section class="intro"><p class="eyebrow">THE ATELIER</p><h2>Little treasures, made yours.</h2><p>Arrange pearls on a bracelet or necklace, choose a metal, and experiment with spacing. Each pearl keeps its own physical dimensions.</p></section>
+<div class="layout">
+<section class="card preview" aria-label="Jewelry preview"><div class="heading"><div><p class="eyebrow">LIVE JEWELRY PREVIEW</p><h3 id="design-name">Your bracelet</h3></div><span class="tag" id="count"></span></div>
+<div id="stage"></div><div class="status" id="status" aria-live="polite"></div>
+<div class="row history"><button id="undo" class="secondary" aria-label="Undo last edit">Undo</button><button id="redo" class="secondary" aria-label="Redo last edit">Redo</button><button id="reset" class="secondary">Reset</button></div></section>
+<section class="card controls" aria-label="Jewelry workbench">
+<div class="workbench-heading"><p class="eyebrow">DESIGN YOUR PIECE</p><h3>Workbench</h3></div>
+<div class="tool-tabs" role="tablist" aria-label="Customization tools">
+<button id="tab-pearls" type="button" role="tab" aria-selected="true" aria-controls="panel-pearls" data-tab="pearls">Pearls</button>
+<button id="tab-base" type="button" role="tab" aria-selected="false" aria-controls="panel-base" data-tab="base" tabindex="-1">Base</button>
+<button id="tab-arrange" type="button" role="tab" aria-selected="false" aria-controls="panel-arrange" data-tab="arrange" tabindex="-1">Arrange</button>
+<button id="tab-export" type="button" role="tab" aria-selected="false" aria-controls="panel-export" data-tab="export" tabindex="-1">Export</button>
+</div>
+<div class="tool-panel" id="panel-pearls" role="tabpanel" aria-labelledby="tab-pearls">
+<div class="selected"><p id="selected-label">Choose a pearl below.</p><div class="sequence" id="sequence" aria-label="Pearl arrangement"></div><div class="row selected-tools"><button id="left" class="secondary" aria-label="Move pearl left">← Move</button><button id="right" class="secondary" aria-label="Move pearl right">Move →</button><button id="rotate" class="secondary">Rotate 45°</button><button id="remove" class="danger">Remove</button></div></div>
+<p class="eyebrow tray-heading">SYNTHETIC PEARL TRAY</p><p class="help">Tap to add a pearl, or select one and replace it.</p>
+<div class="row"><button id="add-mode" aria-pressed="true">Add pearl</button><button id="replace-mode" class="secondary" aria-pressed="false">Replace selected</button></div>
+<div id="tray" class="tray"></div>
+</div>
+<div class="tool-panel" id="panel-base" role="tabpanel" aria-labelledby="tab-base">
+<fieldset><legend>Jewelry type</legend><div id="types" class="row"><button data-type="bracelet">Bracelet</button><button data-type="necklace">Necklace</button></div></fieldset>
+<fieldset><legend>Metal finish</legend><div id="metals" class="row"><button data-metal="gold">Gold</button><button data-metal="silver">Silver</button><button data-metal="rose">Rose gold</button></div></fieldset>
+<button id="pendant" class="secondary">Add pearl pendant</button>
+</div>
+<div class="tool-panel" id="panel-arrange" role="tabpanel" aria-labelledby="tab-arrange">
+<fieldset><legend>Arrangement</legend><div class="row" id="arrangements"><button data-arrangement="spread">Spread evenly</button><button data-arrangement="cluster">Clustered</button></div></fieldset>
+<div class="slider"><label for="length">Base path length <output id="length-value"></output></label><input id="length" type="range" min="100" max="480" step="5"></div>
+<div class="slider"><label for="gap">Minimum gap <output id="gap-value"></output></label><input id="gap" type="range" min="0" max="5" step=".25"></div>
+<p class="help">The editor keeps the previous valid arrangement if there is not enough space.</p>
+</div>
+<div class="tool-panel" id="panel-export" role="tabpanel" aria-labelledby="tab-export" hidden>
+<h4>Save your jewelry image</h4><p class="help">Prepare a clean image of your current piece, without editor controls or selection outlines. PNG is usually best for photos and sharing; SVG preserves vector quality.</p>
+<div class="export-options"><label>Background<select id="background"><option value="transparent">Transparent</option><option value="ivory">Warm ivory</option><option value="white">White</option></select></label><label>Frame<select id="frame"><option value="fitted">Fit to jewelry</option><option value="square">Square</option></select></label><label>Long edge<select id="resolution"><option value="1024">1024 px</option><option value="1600" selected>1600 px</option><option value="2048">2048 px</option></select></label></div>
+<div class="row"><button id="prepare-png" class="primary">Prepare PNG</button><button id="prepare-svg">Prepare SVG</button></div>
+<p id="export-status" class="export-status" role="status">Choose a format to prepare your image.</p>
+<div id="export-result" class="export-result" hidden><img id="export-image" alt="Prepared jewelry image"><div class="row output-actions"><a id="download-image" class="primary" download>Download image</a><a id="open-image" target="_blank" rel="noopener noreferrer">Open image</a><button id="share-image" hidden>Share image</button></div><p class="help">If downloading doesn't work on your phone, open the image and use your browser's image-save or share options.</p></div>
+<div class="design-backup"><h4>Keep an editable copy</h4><p class="help">The design file is separate from a picture. It restores a synthetic piece here, not your collected pearls.</p><div class="row"><button id="save-design" class="secondary">Download design</button><button id="show-design" class="secondary">Show design text</button></div><label for="design-input" class="help">Paste design JSON or select a file</label><textarea id="design-input" rows="4" placeholder="Editable design JSON"></textarea><input id="design-file" type="file" accept=".json,application/json"><button id="load-design">Load editable design</button><p id="design-status" role="status" class="export-status"></p></div>
+</div>
+</section></div>
+<footer>PRL-P05 prototype · Synthetic specimens only · Export tests, not production inventory</footer></main><script type="module" src="./app.mjs"></script></body></html>
