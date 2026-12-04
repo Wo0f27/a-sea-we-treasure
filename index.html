@@ -1,32 +1,23 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9f1ed"><title>Pearl Laboratory · A Sea We Treasure</title><style>
-:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#29454b;background:#e9f1ed;color-scheme:light;--muted:#587177;--border:#d6e3df;--accent:#316d70;--card:#fffdf8;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0,#fdf3e9 0,transparent 55%),linear-gradient(140deg,#edf5f0,#d8e9e7);min-height:100vh}
-header{max-width:1160px;margin:auto;padding:24px 24px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border:1px solid #b6d1c9;border-radius:50%;display:grid;place-items:center;background:#fdf9ed;font-size:26px;color:#927249}.eyebrow{font-size:10px;letter-spacing:.15em;font-weight:800;color:#577a79;margin:0 0 6px}.brand h1{font-size:16px;margin:0}.tag,.small-tag{border:1px solid #bcd2cb;padding:7px 10px;border-radius:99px;font-size:11px;white-space:nowrap;color:#426a68;background:#eef8f0}
-main{max-width:1160px;margin:auto;padding:24px}.intro{max-width:680px;margin:22px 0 28px}.intro h2{font-family:Georgia,serif;font-size:clamp(29px,5vw,46px);line-height:1.05;margin:0 0 12px;color:#29494b;font-weight:400}.intro p:last-child,.gallery p{line-height:1.6;color:var(--muted);margin:0}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.card{background:var(--card);padding:22px;border:1px solid #fff;border-radius:24px;box-shadow:0 12px 36px #3b666515}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.section-head h3{font:400 26px Georgia,serif;margin:0}.stage{height:340px;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 38% 29%,#fbf3e9,#e1d8d4 55%,#c9d9d6 100%)}.ripple{position:absolute;width:270px;height:270px;border:1px solid #ffffff74;border-radius:50%}.r2{width:320px;height:320px}.shadow{position:absolute;top:79%;width:42%;height:18px;background:#44352e40;filter:blur(10px);border-radius:50%}#hero-pearl{position:relative;z-index:1;width:min(80%,280px);aspect-ratio:1;display:grid;place-items:center;transition:transform .18s ease}#hero-pearl svg{width:100%;height:100%;display:block}.preview-caption{text-align:center;min-height:36px;color:var(--muted);font-size:13px;margin:12px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.seed{text-align:center;color:var(--muted);font:12px monospace;margin:16px 0 8px}
-button{border:1px solid transparent;border-radius:12px;background:var(--accent);color:white;font:inherit;font-weight:650;cursor:pointer;min-height:44px;padding:10px 14px;transition:background .16s,transform .16s}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible{outline:3px solid #b67b64;outline-offset:3px}.secondary{color:#426965;background:#edf4ed;border-color:#cbded6}#new-seed{width:100%}
-fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;font-size:13px;width:100%;margin-bottom:9px}legend span{float:right;font-weight:500;color:var(--muted)}.swatches{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.swatch{height:46px;min-width:0;padding:5px;background:#f4f5ef;border:1px solid #dbe3dc;display:grid;place-items:center}.swatch span{width:29px;height:29px;border-radius:50%;box-shadow:inset 0 -4px 8px #4e425738;background:radial-gradient(circle at 29% 24%,#fff,var(--swatch) 35%,var(--swatch) 70%,#63585e 120%)}button[aria-pressed=true]{border-color:#417c78;background:#dcece2;color:#285851;box-shadow:0 0 0 1px #417c78}.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.option{background:#f3f4ee;color:#385b5a;border-color:#dce5dc;font-size:12px;padding:6px 5px}.slider-wrap{margin:0 0 15px}.slider-wrap label{display:flex;justify-content:space-between;font-size:13px;font-weight:700}output{font-weight:500;color:var(--muted)}input[type=range]{display:block;accent-color:#417c78;width:100%;height:44px;margin:0}.gallery{margin-top:20px}.gallery-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:16px}.sample{background:#f0e9e1;color:#36595a;border-color:#e5ddd1;padding:8px;font-size:11px;display:grid;gap:8px;justify-items:center;min-width:0}.sample svg{max-width:90px;width:100%;aspect-ratio:1}footer{text-align:center;font-size:12px;color:var(--muted);margin:26px 0 10px}
-@media(max-width:770px){header{padding:16px 16px 0}main{padding:16px}.intro{margin:21px 0}.layout{grid-template-columns:1fr;gap:14px}.card{padding:16px;border-radius:20px}.stage{height:270px}.gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.swatches{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.swatch{padding:3px;height:44px}.swatch span{width:26px;height:26px}.tag{font-size:10px}.brand h1{font-size:15px}}
-@media(max-width:390px){.swatches{grid-template-columns:repeat(4,minmax(0,1fr))}.tag{white-space:normal;text-align:center}.stage{height:245px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-@media(max-width:770px){.swatches{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9f1ed"><title>Jewelry Laboratory · A Sea We Treasure</title><style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2c4749;background:#e7f0eb;color-scheme:light;--accent:#326f70;--muted:#5b7777;--border:#cddfd9}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0,#fcf2e6,transparent 55%),linear-gradient(150deg,#edf5ef,#dbeae8)}header,main{max-width:1150px;margin:auto;padding:20px 24px}header{display:flex;align-items:center;gap:12px;justify-content:space-between;padding-bottom:0}header h1{margin:0;font-size:17px}header a{color:#386b68;font-size:13px;font-weight:700}.eyebrow{margin:0 0 6px;color:#557674;font-size:10px;letter-spacing:.14em;font-weight:800}.tag{border-radius:99px;border:1px solid #bcd6ca;background:#edf5ea;padding:7px 10px;font-size:11px;white-space:nowrap}.intro{margin:18px 0 24px;max-width:680px}.intro h2{font:400 clamp(31px,5vw,46px)/1.05 Georgia,serif;margin:0 0 12px}.intro p:last-child,.help{color:var(--muted);line-height:1.5;font-size:14px}.layout{display:grid;grid-template-columns:1.12fr .88fr;gap:18px;align-items:start}.card{background:#fffdf8;padding:20px;border:1px solid white;border-radius:22px;box-shadow:0 14px 35px #335d5d13}.heading{display:flex;justify-content:space-between;align-items:center;gap:8px}h3{font:400 25px Georgia,serif;margin:0 0 13px}#stage{height:350px;display:grid;place-items:center;background:radial-gradient(ellipse at 40% 20%,#fff9ef,#e7ddd2 60%,#d1e1db);border-radius:18px;overflow:hidden;padding:14px}#stage>svg{width:100%;height:100%;display:block;max-height:350px}#stage [data-component]{cursor:pointer}.status{min-height:48px;padding:10px 0;font-size:13px;color:var(--muted);line-height:1.45}.status.invalid{color:#9d443c;font-weight:650}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{flex:1;min-width:80px}button{background:#eef4ed;color:#365d59;border:1px solid var(--border);border-radius:10px;min-height:44px;padding:9px 10px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}button[aria-pressed=true]{color:#fff;background:var(--accent);border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c08464;outline-offset:2px}.secondary{background:#edf4ed}.danger{color:#96524e;background:#f8eae5;border-color:#ebd7d0}.selected{margin-top:14px;padding:11px;border-radius:12px;background:#f4f5ee}.selected p{font-size:13px;margin:0 0 8px}.sequence{display:flex;gap:6px;overflow:auto;padding:12px 0 3px}.sequence button{flex:0 0 58px;display:grid;place-items:center;gap:1px;padding:4px;font-size:10px}.sequence svg{width:34px;height:34px}.controls h3{margin-bottom:18px}fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-size:13px;font-weight:750;margin-bottom:8px}.slider{margin:15px 0}.slider label{display:flex;justify-content:space-between;font-size:13px;font-weight:750}.slider output{color:var(--muted);font-weight:500}input[type=range]{width:100%;height:44px;accent-color:var(--accent);margin:0}#pendant{width:100%}hr{border:0;border-top:1px solid var(--border);margin:22px 0}.tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}.tray button{display:grid;justify-items:center;gap:2px;padding:5px 3px;min-width:0;font-size:10px;line-height:1.2}.tray svg{width:46px;height:46px}.tray small{color:#6b7770;font-weight:400}footer{font-size:12px;color:var(--muted);text-align:center;padding:24px 0}@media(max-width:770px){header,main{padding:15px 14px}header{flex-wrap:wrap;padding-bottom:0}.layout{grid-template-columns:1fr;gap:14px}.card{padding:15px;border-radius:18px}#stage{height:300px}.intro{margin:10px 0 20px}.row button{min-width:75px}.tray{grid-template-columns:repeat(4,minmax(0,1fr))}.tag{white-space:normal}.sequence{max-width:100%}}@media(max-width:360px){.tray{grid-template-columns:repeat(3,minmax(0,1fr))}#stage{height:255px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-</style></head>
-<body>
-<header><div class="brand"><span class="mark" aria-hidden="true">✧</span><div><p class="eyebrow">A SEA WE TREASURE</p><h1>Pearl laboratory</h1></div></div><span class="tag">PRL-P01 · prototype</span></header>
-<main>
-<section class="intro"><p class="eyebrow">THE FIRST DISCOVERY</p><h2>Every pearl is a little different.</h2><p>Explore the first rendering prototype. Change the pearl's color, shape and finish to see how it might look in your future collection.</p></section>
-<div class="layout">
-<section class="preview card" aria-labelledby="preview-title"><div class="section-head"><div><p class="eyebrow">SPECIMEN VIEW</p><h3 id="preview-title">Blush pearl</h3></div><span class="small-tag" id="size-label">8 mm</span></div><div class="stage"><div class="ripple r1"></div><div class="ripple r2"></div><div id="hero-pearl"></div><div class="shadow"></div></div><p class="preview-caption" id="description" aria-live="polite"></p><div class="actions"><button id="random">Surprise me <span aria-hidden="true">✧</span></button><button id="reset" class="secondary">Reset</button></div><p class="seed" id="seed-label"></p><button class="secondary" id="new-seed">New natural variation</button></section>
-<section class="controls card" aria-label="Pearl controls"><div class="section-head"><div><p class="eyebrow">THE WORKBENCH</p><h3>Make it yours</h3></div></div><fieldset><legend>Body color <span id="color-label"></span></legend><div id="colors" class="swatches"></div></fieldset>
-<fieldset><legend>Shape</legend><div id="shapes" class="options"></div></fieldset>
-<fieldset><legend>Overtone</legend><div id="overtones" class="options"></div></fieldset>
-<fieldset><legend>Surface</legend><div id="surfaces" class="options"></div></fieldset>
-<div class="slider-wrap"><label for="size">Size <output id="size-output"></output></label><input type="range" id="size" min="2" max="18" step=".5"></div>
-<div class="slider-wrap"><label for="luster">Luster <output id="luster-output"></output></label><input type="range" id="luster" min="0" max="100" step="1"></div>
-</section></div>
-<section class="card gallery"><div class="section-head"><div><p class="eyebrow">SAME MATERIAL, DIFFERENT SILHOUETTES</p><h3>Shape study</h3></div></div><p>Tap a specimen to select its shape. All eight share the current material and seed.</p><div id="gallery" class="gallery-grid"></div></section>
-<footer>Isolated technical prototype · No gameplay, saves, or fantasy pearls · Not a live release</footer></main><script>
+</style></head><body>
+<header><div><p class="eyebrow">A SEA WE TREASURE</p><h1>Jewelry laboratory</h1></div><a href="./pearl-lab.html">Pearl lab ↗</a><span class="tag">PRL-P02 · prototype</span></header>
+<main><section class="intro"><p class="eyebrow">THE ATELIER</p><h2>Little treasures, made yours.</h2><p>Arrange pearls on a bracelet or necklace, choose a metal, and experiment with spacing. Each pearl keeps its own physical dimensions.</p></section>
+<div class="layout"><section class="card preview"><div class="heading"><div><p class="eyebrow">LIVE JEWELRY PREVIEW</p><h3 id="design-name">Your bracelet</h3></div><span class="tag" id="count"></span></div>
+<div id="stage"></div><div class="status" id="status" aria-live="polite"></div>
+<div class="row"><button id="undo" class="secondary" aria-label="Undo last edit">Undo</button><button id="redo" class="secondary" aria-label="Redo last edit">Redo</button><button id="reset" class="secondary">Reset</button></div>
+<div class="selected"><p id="selected-label">Choose a pearl below.</p><div class="row"><button id="left" class="secondary">← Move</button><button id="right" class="secondary">Move →</button><button id="rotate" class="secondary">Rotate 45°</button><button id="remove" class="danger">Remove</button></div></div><div id="sequence" class="sequence" aria-label="Pearl arrangement"></div></section>
+<section class="card controls"><p class="eyebrow">DESIGN YOUR PIECE</p><h3>Workbench</h3>
+<fieldset><legend>Jewelry type</legend><div id="types" class="row"><button data-type="bracelet">Bracelet</button><button data-type="necklace">Necklace</button></div></fieldset>
+<fieldset><legend>Metal finish</legend><div id="metals" class="row"><button data-metal="gold">Gold</button><button data-metal="silver">Silver</button><button data-metal="rose">Rose gold</button></div></fieldset>
+<fieldset><legend>Arrangement</legend><div class="row" id="arrangements"><button data-arrangement="spread">Spread evenly</button><button data-arrangement="cluster">Clustered</button></div></fieldset>
+<div class="slider"><label for="length">Base path length <output id="length-value"></output></label><input id="length" type="range" min="100" max="480" step="5"></div>
+<div class="slider"><label for="gap">Minimum gap <output id="gap-value"></output></label><input id="gap" type="range" min="0" max="5" step=".25"></div>
+<button id="pendant" class="secondary">Add pearl pendant</button>
+<hr><p class="eyebrow">SYNTHETIC PEARL TRAY</p><p class="help">Tap a pearl to add it. Select an existing pearl in the arrangement, then use Replace.</p><div class="row"><button id="add-mode" aria-pressed="true">Add</button><button id="replace-mode" class="secondary" aria-pressed="false">Replace selected</button></div>
+<div id="tray" class="tray"></div></section></div>
+<footer>Geometry prototype · Synthetic specimens · No inventory or persistence yet · No production gameplay</footer></main><script>
 const COLORS = Object.freeze({
   snow_white:['Snow White','#f2efeb'], ivory:['Ivory','#e5d7bd'], cream:['Cream','#e7d5a7'], silver:['Silver','#b6c1cc'],
   blush:['Blush','#edbbc7'], peach:['Peach','#edbea8'], lavender:['Lavender','#bdafdf'], seafoam:['Seafoam','#a9d2ce'],
@@ -113,38 +104,144 @@ function pearlSvg(input,instance='pearl'){
     '<path d="M19 70 Q44 94 75 73" stroke="#fff" fill="none" stroke-width="1.1" opacity="'+fmt(.08+.15*s.luster)+'" stroke-linecap="round"/></g></svg>';
 }
 
+const MATERIALS={gold:['Yellow gold','#bc995d','#fff1b8','#8a6a37'],silver:['Silver','#a9b8c2','#f6f8fa','#75838e'],rose:['Rose gold','#c48e82','#ffe1d5','#8b625a']};
+const SAMPLES=[
+ ['Ivory round','ivory','round',7,'rose'],['Rose drop','blush','drop',10,'silver'],
+ ['Lavender oval','lavender','oval',8,'violet'],['Golden round','golden','round',9,'golden'],
+ ['Peacock baroque','peacock','baroque',11,'green'],['Snow seed','snow_white','round',4,'none'],
+ ['Silver button','silver','button',9,'silver'],['Midnight pearl','midnight_blue','circled',8,'rainbow']
+].map(([name,bodyColor,shape,sizeMm,overtone],i)=>({name,spec:{...DEFAULT,bodyColor,shape,sizeMm,overtone,visualSeed:9021+i*418}}));
+const DEFAULT_DESIGN={type:'bracelet',length:180,gap:1,arrangement:'spread',metal:'gold',pendant:false};
+
+
+// All model-space measurements are in mm. Radius includes the conservative
+// control-point hull of the source SVG silhouette at any rotation.
+const bounds={round:.46,semi_round:.56,oval:.53,button:.51,drop:.56,pear:.60,baroque:.48,circled:.56};
+const radius=spec=>{validateSpec(spec);return bounds[spec.shape]*spec.sizeMm;};
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function makePath(type,length){
+  if(!['bracelet','necklace'].includes(type)||!Number.isFinite(length)||length<80||length>600)throw new RangeError('Invalid base');
+  const closed=type==='bracelet', n=1024, raw=[];
+  for(let i=0;i<=n;i++){
+    const t=i/n, a=closed?-Math.PI/2+2*Math.PI*t:Math.PI*1.17-Math.PI*1.34*t;
+    raw.push({x:Math.cos(a),y:Math.sin(a)*(closed?1:1.15)});
+  }
+  let total=0; const cumulative=[0];for(let i=1;i<raw.length;i++){total+=distance(raw[i-1],raw[i]);cumulative.push(total)}
+  const scale=length/total, points=raw.map(p=>({x:p.x*scale,y:p.y*scale}));const d=cumulative.map(x=>x*scale);
+  function at(s){
+    s=Math.max(0,Math.min(length,s));let lo=0,hi=n;
+    while(hi-lo>1){const mid=(lo+hi)>>1;if(d[mid]<s)lo=mid;else hi=mid;}
+    const q=(s-d[lo])/(d[hi]-d[lo]),a=points[lo],b=points[hi];
+    return {x:a.x+(b.x-a.x)*q,y:a.y+(b.y-a.y)*q,angle:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI};
+  }
+  return {type,length,closed,points,at};
+}
+function collisions(placed,gap){
+ const conflicts=[];for(let i=0;i<placed.length;i++)for(let j=i+1;j<placed.length;j++){
+   const a=placed[i],b=placed[j];if(distance(a,b)+.00001<a.radius+b.radius+gap)conflicts.push([a.id,b.id]);
+ }return conflicts;
+}
+function layoutJewelry({type,length,gap=1,arrangement='spread',beads,pendant=null}){
+ if(!Array.isArray(beads)||beads.length>80||!['spread','cluster'].includes(arrangement)||!Number.isFinite(gap)||gap<0||gap>8)throw new RangeError('Invalid arrangement');
+ const path=makePath(type,length), ids=new Set();
+ const rs=beads.map(b=>{if(typeof b.id!=='string'||ids.has(b.id))throw new Error('Duplicate or missing component');ids.add(b.id);if(!Number.isFinite(b.rotation??0))throw new RangeError('Invalid rotation');return radius(b.spec);});
+ if(pendant){if(ids.has(pendant.id)||typeof pendant.id!=='string')throw new Error('Duplicate pendant');radius(pendant.spec);}
+ const margin=path.closed?5:4, n=beads.length, maxR=Math.max(0,...rs);
+ const fail=()=>({ok:false,reason:'This base is too short for the selected pearls and spacing. Increase length, reduce the gap, or remove a pearl.',path,placed:[]});
+ let placed=[];
+ if(n){
+  const first=margin+rs[0],last=length-margin-rs[n-1];
+  if(last<first)return fail();
+  // Arc-length candidates, validated against all Euclidean pairs including
+  // the closed-loop seam. Increase separation only if curvature requires it.
+  let fit=false;
+  for(let f=1;f<=1.401;f+=.02){
+   const steps=rs.slice(1).map((r,i)=>(rs[i]+r+gap)*f);
+   const needed=steps.reduce((a,b)=>a+b,0),slack=last-first-needed;
+   if(slack<-.00001)break;
+   let s=n===1?length/2:first+(arrangement==='cluster'?slack/2:0);
+   const extra=arrangement==='spread'&&n>1?slack/(n-1):0;
+   placed=beads.map((b,i)=>{if(i)s+=steps[i-1]+extra;return {...b,...path.at(s),s,radius:rs[i]};});
+   if(!collisions(placed,gap).length){fit=true;break;}
+  }
+  if(!fit)return fail();
+ }
+ let attachment=null;
+ if(pendant){
+  const p=path.at(length/2),r=radius(pendant.spec);
+  // Set the pendant below the bottommost neighboring pearl or base; extra gap
+  // accounts for the jump ring. Check all specimens, not just nearest neighbor.
+  const y=Math.max(p.y+2,...placed.map(b=>b.y+b.radius))+r+Math.max(3,gap);
+  attachment={...pendant,anchor:p,x:p.x,y,radius:r,angle:0};
+  if(collisions([...placed,attachment],gap).length)return fail();
+ }
+ return {ok:true,path,placed,attachment,closure:path.closed?path.at(0):null,maxRadius:maxR};
+}
+
+const num=x=>Number(x.toFixed(3));
+const coords=p=>num(p.x)+' '+num(p.y);
+function jewelrySvg(result,metal,selected=null){
+ if(!result.ok)throw Error('Cannot render infeasible design');
+ const {path,placed,attachment,closure}=result, m=MATERIALS[metal];
+ if(!m)throw new Error('Invalid metal');
+ const all=attachment?[...placed,attachment]:placed;
+ const xs=[...path.points.map(p=>p.x),...all.flatMap(p=>[p.x-p.radius,p.x+p.radius])],ys=[...path.points.map(p=>p.y),...all.flatMap(p=>[p.y-p.radius,p.y+p.radius])];
+ const minX=Math.min(...xs)-8,maxX=Math.max(...xs)+8,minY=Math.min(...ys)-9,maxY=Math.max(...ys)+9;
+ const bounds=[minX,minY,maxX-minX,maxY-minY].map(num).join(' ');
+ const chain='M'+path.points.filter((_,i)=>i%4===0).map(coords).join(' L');
+ const parts=[];
+ if(attachment){const p=attachment;parts.push('<path d="M'+coords(p.anchor)+' L'+num(p.x)+' '+num(p.y-p.spec.sizeMm*.47)+'" stroke="'+m[1]+'" stroke-width="1.25" stroke-linecap="round"/>','<circle cx="'+num(p.anchor.x)+'" cy="'+num(p.anchor.y+1.1)+'" r="1.6" fill="none" stroke="'+m[3]+'" stroke-width=".7"/>');}
+ if(closure)parts.push('<rect x="'+num(closure.x-3)+'" y="'+num(closure.y-1.7)+'" width="6" height="3.4" rx="1.7" fill="url(#metal-p02)" stroke="'+m[3]+'" stroke-width=".35"/>');
+ for(let i=0;i<all.length;i++){
+   const p=all[i],size=p.spec.sizeMm,svg=pearlSvg(p.spec,'jewel-'+i).replace('<svg ','<svg x="'+num(-size/2)+'" y="'+num(-size/2)+'" width="'+num(size)+'" height="'+num(size)+'" ');
+   const rotation=p.rotation??0,active=p.id===selected;
+   parts.push('<g transform="translate('+coords(p)+')" data-component="'+i+'" role="img" aria-label="Pearl '+(i+1)+'">'+(active?'<circle r="'+num(p.radius+1.15)+'" fill="none" stroke="#408b82" stroke-width=".5" stroke-dasharray="1.5 1.1"/>':'')+'<ellipse cy="'+num(size*.14)+'" rx="'+num(size*.45)+'" ry="'+num(size*.40)+'" fill="#554c46" opacity=".12"/><g transform="rotate('+num(rotation)+')">'+svg+'</g><circle r="'+num(Math.max(p.radius,2.5))+'" fill="transparent"/></g>');
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+bounds+'" role="img" aria-label="'+path.type+' preview"><defs><linearGradient id="metal-p02" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+m[3]+'"/><stop offset=".36" stop-color="'+m[2]+'"/><stop offset=".64" stop-color="'+m[1]+'"/><stop offset="1" stop-color="'+m[3]+'"/></linearGradient></defs><path d="'+chain+'" stroke="url(#metal-p02)" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="'+chain+'" stroke="'+m[2]+'" stroke-width=".3" fill="none" stroke-dasharray="1.2 1.2" opacity=".8"/>'+parts.join('')+'</svg>';
+}
+
 const $=id=>document.getElementById(id);
-let spec={...DEFAULT};
-const groups=[['colors',COLORS,'bodyColor'],['shapes',SHAPES,'shape'],['overtones',OVERTONES,'overtone'],['surfaces',SURFACES,'surface']];
-function button(label,key,field,color){
- const b=document.createElement('button');b.type='button';b.dataset.value=key;b.dataset.field=field;b.className=color?'swatch':'option';b.setAttribute('aria-label',label);b.title=label;
- if(color){const dot=document.createElement('span');dot.style.setProperty('--swatch',color);dot.setAttribute('aria-hidden','true');b.append(dot);}else b.textContent=label;
- b.addEventListener('click',()=>{spec={...spec,[field]:key};render();});return b;
+let serial=0, selection=null, editMode='add', past=[], future=[];
+const clone=x=>structuredClone(x), sample=(i,id)=>({id:id??'pearl-'+(++serial),name:SAMPLES[i].name,spec:clone(SAMPLES[i].spec),rotation:0});
+function initial(){return {...DEFAULT_DESIGN,beads:[0,2,0,1,0,3,4,3,0,1,0,2].map(i=>sample(i))};}
+let design=initial();
+function calculate(d){return layoutJewelry({...d,pendant:d.pendant?{...sample(1,'pendant'),id:'pendant'}:null});}
+function change(next){
+ const result=calculate(next);
+ if(!result.ok){render(result.reason);return false;}
+ past.push(clone(design));if(past.length>80)past.shift();future=[];design=next;render();return true;
 }
-for(const [id,dict,field] of groups) for(const [k,v] of Object.entries(dict))$(id).append(button(Array.isArray(v)?v[0]:v,k,field,field==='bodyColor'?v[1]:null));
-function render(){
- $('hero-pearl').innerHTML=pearlSvg(spec,'hero');
- const scale=.53+(spec.sizeMm-2)/16*.45; $('hero-pearl').style.transform='scale('+scale+')';
- $('preview-title').textContent=COLORS[spec.bodyColor][0]+' '+SHAPES[spec.shape].toLowerCase()+' pearl';
- $('color-label').textContent=COLORS[spec.bodyColor][0];
- $('size-label').textContent=spec.sizeMm+' mm';
- $('description').textContent=OVERTONES[spec.overtone][0]+' overtone · '+SURFACES[spec.surface]+' · '+(spec.luster<.33?'Satin':spec.luster<.76?'Glossy':'Mirror')+' luster';
- $('seed-label').textContent='Natural variation seed: '+spec.visualSeed;
- $('size').value=spec.sizeMm; $('luster').value=Math.round(spec.luster*100);
- const g=geometry(spec);$('size-output').textContent=spec.sizeMm+' mm ('+g.widthMm+' × '+g.heightMm+')';$('luster-output').textContent=Math.round(spec.luster*100)+'%';
- document.querySelectorAll('[data-field]').forEach(b=>b.setAttribute('aria-pressed',String(spec[b.dataset.field]===b.dataset.value)));
- for(const b of $('gallery').children){const shape=b.dataset.value;b.querySelector('.art').innerHTML=pearlSvg({...spec,shape},'sample-'+shape);b.setAttribute('aria-pressed',String(spec.shape===shape));}
+function select(id){selection=id;render();}
+function render(error=''){
+ const result=calculate(design);const ids=design.beads.map(b=>b.id);if(selection==='pendant'&&!design.pendant||selection!=='pendant'&&!ids.includes(selection))selection=null;
+ $('stage').innerHTML=jewelrySvg(result,design.metal,selection);
+ const displayed=result.attachment?[...result.placed,result.attachment]:result.placed;
+ $('stage').querySelectorAll('[data-component]').forEach((g,i)=>g.addEventListener('click',()=>select(displayed[i].id)));
+ $('design-name').textContent='Your '+design.type;$('count').textContent=design.beads.length+' pearls'+(design.pendant?' + pendant':'');
+ $('status').classList.toggle('invalid',!!error);$('status').textContent=error||'Fit verified · '+design.length+' mm path · '+design.gap+' mm minimum clearance. Synthetic specimens.';
+ $('length').value=design.length;$('length-value').textContent=design.length+' mm';$('gap').value=design.gap;$('gap-value').textContent=design.gap+' mm';
+ $('pendant').textContent=design.pendant?'Remove pearl pendant':'Add pearl pendant';$('pendant').setAttribute('aria-pressed',String(design.pendant));
+ for(const [selector,field] of [['[data-type]','type'],['[data-metal]','metal'],['[data-arrangement]','arrangement']])document.querySelectorAll(selector).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[field]===design[field])));
+ const index=design.beads.findIndex(b=>b.id===selection),b=design.beads[index];$('selected-label').textContent=b?b.name+' · '+b.spec.sizeMm+' mm · '+b.rotation+'°':selection==='pendant'?'Pendant selected':'Choose a pearl in the strip or preview.';
+ $('left').disabled=index<=0;$('right').disabled=index<0||index>=design.beads.length-1;$('rotate').disabled=index<0;$('remove').disabled=index<0&&selection!=='pendant';$('undo').disabled=!past.length;$('redo').disabled=!future.length;
+ $('sequence').replaceChildren();
+ design.beads.forEach((b,i)=>{const el=document.createElement('button');el.type='button';el.setAttribute('aria-pressed',String(b.id===selection));el.setAttribute('aria-label','Select pearl '+(i+1)+', '+b.name);el.innerHTML=pearlSvg(b.spec,'strip-'+i)+'<span>'+ (i+1) +' · '+b.spec.sizeMm+'mm</span>';el.onclick=()=>select(b.id);$('sequence').append(el);});
+ $('add-mode').setAttribute('aria-pressed',String(editMode==='add'));$('replace-mode').setAttribute('aria-pressed',String(editMode==='replace'));
 }
-for(const [key,label] of Object.entries(SHAPES)){
- const b=document.createElement('button');b.className='sample';b.type='button';b.dataset.value=key;b.setAttribute('aria-label','Select '+label+' shape');
- const art=document.createElement('span');art.className='art';art.style.width='100%';b.append(art,document.createTextNode(label));b.addEventListener('click',()=>{spec={...spec,shape:key};render();});$('gallery').append(b);
-}
-$('size').addEventListener('input',e=>{spec={...spec,sizeMm:Number(e.target.value)};render();});$('luster').addEventListener('input',e=>{spec={...spec,luster:Number(e.target.value)/100};render();});
-const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
-const pick=d=>{const keys=Object.keys(d);return keys[seed()%keys.length]};
-$('new-seed').addEventListener('click',()=>{spec={...spec,visualSeed:seed()};render();});
-$('reset').addEventListener('click',()=>{spec={...DEFAULT};render();});
-$('random').addEventListener('click',()=>{spec={bodyColor:pick(COLORS),overtone:pick(OVERTONES),shape:pick(SHAPES),surface:pick(SURFACES),sizeMm:2+(seed()%33)/2,luster:(seed()%101)/100,visualSeed:seed()};render();});
+for(const [id,field] of [['types','type'],['metals','metal'],['arrangements','arrangement']])$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{const val=b.dataset[field];const next={...design,[field]:val};if(field==='type'&&val!==design.type)next.length=val==='bracelet'?180:300;change(next);});
+$('length').addEventListener('change',e=>change({...design,length:Number(e.target.value)}));
+$('gap').addEventListener('change',e=>change({...design,gap:Number(e.target.value)}));
+for(const id of ['length','gap'])$(id).addEventListener('input',e=>{$(id+'-value').textContent=e.target.value+' mm';});
+$('pendant').onclick=()=>change({...design,pendant:!design.pendant});
+$('add-mode').onclick=()=>{editMode='add';render()};$('replace-mode').onclick=()=>{editMode='replace';render()};
+SAMPLES.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',s.name+', '+s.spec.sizeMm+' millimeters');b.innerHTML=pearlSvg(s.spec,'tray-'+i)+'<span>'+s.name+'</span><small>'+s.spec.sizeMm+' mm</small>';b.onclick=()=>{const beads=clone(design.beads),index=beads.findIndex(p=>p.id===selection);if(editMode==='replace'){if(index<0){render('Select a strand pearl before replacing it.');return;}beads[index]=sample(i,beads[index].id);}else beads.splice(index>=0?index+1:beads.length,0,sample(i));const target=editMode==='replace'?beads[index].id:beads[index>=0?index+1:beads.length-1].id;if(change({...design,beads})){selection=target;render();}};$('tray').append(b);});
+function shift(offset){const beads=clone(design.beads),i=beads.findIndex(b=>b.id===selection),j=i+offset;if(i<0||j<0||j>=beads.length)return;[beads[i],beads[j]]=[beads[j],beads[i]];change({...design,beads});}
+$('left').onclick=()=>shift(-1);$('right').onclick=()=>shift(1);
+$('rotate').onclick=()=>change({...design,beads:design.beads.map(b=>b.id===selection?{...b,rotation:(b.rotation+45)%360}:b)});
+$('remove').onclick=()=>{if(selection==='pendant')change({...design,pendant:false});else change({...design,beads:design.beads.filter(b=>b.id!==selection)});};
+$('undo').onclick=()=>{if(!past.length)return;future.push(clone(design));design=past.pop();render();};
+$('redo').onclick=()=>{if(!future.length)return;past.push(clone(design));design=future.pop();render();};
+$('reset').onclick=()=>{selection=null;editMode='add';change(initial());};
 render();
 
 </script></body></html>
