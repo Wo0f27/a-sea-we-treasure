@@ -8,8 +8,8 @@
 | 0.4 | Pearl catalog and generation | Drafted |
 | 0.5 | Jewelry engine specification | Drafted |
 | 0.6 | Repository + documentation | Baseline established |
-| 0.7 | Isolated technical experiments | Next; no production deployment |
-| v1 | Application foundation + world navigation | Pending |
+| 0.7 | Isolated technical experiments | P01–P05 implemented; real-device checks pending |
+| v1 | Application foundation + world navigation | v1.0 implemented; owner review pending |
 | v2 | Interactive diving environment | Pending |
 | v3 | Shell opening and pearl generation | Pending |
 | v4 | Inventory, discovery catalog, persistence + backups | Pending |

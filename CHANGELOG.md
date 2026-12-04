@@ -34,3 +34,8 @@
 - Owner authorized advancement from P04 to the final isolated Phase 0.7 prototype.
 - Shared jewelry renderer and geometry, persistent mobile preview, contextual export tab, clean fitted/square SVG and PNG preparation, explicit download/open/share paths, undoable versioned editable-design file import/export.
 - 37 automated tests passed (31 prior, 6 P05), 72 export configurations, four independent PNG rasterizations inspected and pixel-checked. Native browser Canvas, phone downloads/sharing and viewport testing pending; no inventory or production integration. Final prototype review before v1.
+
+## v1.0 — Seaglass Harbor foundation (2026-12-04)
+- Owner authorized advancement beyond Phase 0.7 to application foundation. All five labs retained on the review site; no claim of native browser/phone approval.
+- Added original illustrated harbor and four destination screens, hash/deep-link navigation, mobile bottom nav, optional guide, bell feedback, independently saved local preferences and reduced motion. Separate laboratory preview links; no production reward/inventory state yet.
+- 45 automated tests passed (37 regressions and 8 foundation tests), five SVG scenes rasterized and inspected, static relative URL assembly validated. Native browser layout and device acceptance pending. v2 diving integration next.
