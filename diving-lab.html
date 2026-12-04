@@ -1,0 +1,242 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#d9ece8"><title>Shallow Lagoon · A Sea We Treasure</title><style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#294b52;background:#e6efea;color-scheme:light;--accent:#367a7b;--muted:#567779;--border:#cbded7}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 0,#fff4e6,transparent 60%),linear-gradient(150deg,#e9f3ed,#d4e9e8)}header,main{width:100%;max-width:720px;margin:auto;padding:16px 18px;min-width:0}header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:4px}header h1{font-size:18px;margin:0}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;color:#58817e;margin:0 0 5px}nav{display:flex;gap:4px}nav a{min-height:44px;display:flex;align-items:center;padding:0 8px;color:#426c6b;font-size:12px;font-weight:700}.version{font-size:11px;color:var(--muted)}.intro{margin:12px 0 18px}.intro h2{font:400 clamp(28px,5vw,40px)/1.1 Georgia,serif;margin:0 0 8px}.intro p:last-child{font-size:14px;color:var(--muted);line-height:1.5;margin:0}.nav-tabs,.actions{display:flex;gap:8px}.nav-tabs button,.actions button{flex:1;min-width:0}button{min-height:44px;min-width:44px;border-radius:12px;border:1px solid transparent;background:var(--accent);color:#fff;padding:9px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #da9d7d;outline-offset:2px}.nav-tabs button{background:#f6f8f1;border-color:var(--border);color:#477571}.nav-tabs button[aria-selected=true]{background:var(--accent);color:white}.secondary{background:#eff5ed;border-color:var(--border);color:#477571}button:disabled{opacity:.5;cursor:default}.stats{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 4px;color:#4c7071;font-size:13px}.stats span{white-space:nowrap}.card{border:1px solid white;background:#fffdf7;border-radius:20px;padding:12px;box-shadow:0 12px 35px #3b66651a;min-width:0}.card[hidden]{display:none!important}
+.scene{position:relative;isolation:isolate;width:100%;aspect-ratio:480/460;max-height:510px;border-radius:16px;overflow:hidden;background:#76bcc3;touch-action:manipulation}.scene-art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.scene-badge{position:absolute;z-index:1;top:10px;left:10px;font-size:10px;letter-spacing:.07em;color:#2d646b;background:#e8f7eddf;padding:8px 10px;border-radius:12px;font-weight:800;pointer-events:none}.scene-badge span{font-weight:500;letter-spacing:0}.spot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(48px,15%,82px);height:clamp(48px,15%,82px);border:0;background:transparent;padding:0;display:grid;place-items:center;z-index:2;filter:drop-shadow(0 3px 2px #244e5840);border-radius:50%}.spot svg{display:block;width:100%;height:100%;overflow:visible}.spot:focus-visible{outline:3px solid #fff4d5;background:#ffffff20;outline-offset:1px}.spot.shell{filter:drop-shadow(0 3px 2px #5a6d6b55)}.spot.shell::after{content:'✧';position:absolute;right:2px;top:0;font-size:17px;color:#fff8df;text-shadow:0 0 4px #f7f4cc;animation:twinkle 2.6s ease-in-out infinite}.spot.fish svg{animation:bob 3.4s ease-in-out infinite}.spot.bubble svg{animation:bob 2.8s ease-in-out infinite}.spot.react.fish svg{animation:dart .65s ease-out}.spot.react.bubble svg{animation:pop .55s ease-out}.spot.react.star svg,.spot.react.weed svg{animation:wiggle .48s ease-out}.spot.uncover svg{animation:wiggle .4s ease-out}.spot.collect{animation:collect .45s forwards;pointer-events:none}
+@keyframes twinkle{50%{opacity:.3;transform:scale(.8)}}@keyframes bob{50%{transform:translateY(-5px)}}@keyframes dart{50%{transform:translateX(35px) scale(.82);opacity:.35}}@keyframes pop{45%{transform:scale(1.35);opacity:0}100%{transform:scale(1);opacity:1}}@keyframes wiggle{25%{transform:rotate(-12deg)}65%{transform:rotate(12deg)}}@keyframes collect{75%{opacity:.4;transform:translate(-50%,-60%) scale(.55)}100%{opacity:0;transform:translate(-50%,-60%) scale(.2)}}
+.message{min-height:42px;color:var(--muted);font-size:13px;line-height:1.45;text-align:center;padding:10px 3px}.actions button{font-size:13px}.workshop-head{display:flex;justify-content:space-between;align-items:center;padding:7px 4px 12px;gap:8px}.workshop-head h2{font:400 26px Georgia,serif;margin:0}.pill{border:1px solid #e2d8cf;border-radius:99px;padding:7px 10px;background:#f8efe6;font-size:11px;color:#8b6c6f}.shell-stage{width:100%;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at top,#fff8e9,#e9dce0 65%,#cfdcd7);color:#6e5c6a;padding:0 14px 12px;overflow:hidden;border-radius:16px}.shell-stage:disabled{opacity:1}.shell-stage #shell-art{width:100%;max-width:420px;aspect-ratio:400/270}.shell-stage svg{width:100%;height:100%;display:block}.shell-stage.bump #shell-art{animation:wiggle .35s ease-out}.shell-stage.revealed #shell-art{animation:glow .6s ease-out}@keyframes glow{30%{filter:drop-shadow(0 0 12px #fff1bd);transform:scale(1.03)}}.tap-label{font-size:13px;font-weight:800;border:1px solid #e1d2d0;background:#fff9eee8;padding:8px 14px;border-radius:20px}.tray-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#527271;margin:18px 0 8px;font-size:13px}.tray-head span{font-size:12px}.tray{display:flex;gap:6px;overflow:auto;width:100%;min-width:0;overscroll-behavior-inline:contain;padding-bottom:5px}.tray-item{flex:0 0 62px;padding:4px;background:#f5f0e8;border-radius:9px;text-align:center;font-size:9px;color:#5b6866}.tray-item svg{display:block;width:46px;height:46px;margin:auto}.empty{font-size:12px;color:var(--muted);padding:12px}.tray-item span{display:block}footer{text-align:center;font-size:11px;color:var(--muted);padding:15px 0}
+@media(max-width:600px){header,main{padding:10px 10px}header{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:0}.version{display:none}header h1{font-size:16px}.intro{margin:6px 0 10px}.intro .eyebrow{display:none}.intro h2{font-size:22px;margin-bottom:4px}.intro p:last-child{font-size:12px;line-height:1.35}.card{padding:8px;border-radius:16px}.scene{aspect-ratio:480/460;max-height:clamp(250px,55svh,460px)}.spot{min-width:44px;min-height:44px}.scene-badge{font-size:9px;padding:7px 8px}.message{min-height:34px;padding:7px;font-size:12px}.shell-stage{min-height:190px}.shell-stage #shell-art{max-width:340px}.workshop-head h2{font-size:22px}.tray-head{margin-top:12px}footer{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+@media(max-width:360px){.scene-badge span{display:none}.intro p:last-child{display:none}.spot{width:48px;height:48px}.stats{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.spot.collect{opacity:0}}
+
+</style></head>
+<body><header><div><p class="eyebrow">A SEA WE TREASURE</p><h1>Shallow Lagoon</h1></div><nav aria-label="Previous prototypes"><a href="./pearl-lab.html">Pearls</a><a href="./jewelry-lab.html">Jewelry</a></nav><span class="version">v0.7.3</span></header>
+<main>
+<div class="intro"><p class="eyebrow">DIVE INTO SOMETHING LITTLE AND LOVELY</p><h2>Find a treasure beneath the waves.</h2><p>Explore at your own pace. Tap the shells, uncover sandy spots, or just say hello to the fish.</p></div>
+<div class="nav-tabs" role="tablist" aria-label="Locations"><button id="tab-dive" data-view="dive" role="tab" aria-selected="true" aria-controls="dive-panel">Dive</button><button id="tab-workshop" data-view="workshop" role="tab" aria-selected="false" aria-controls="workshop-panel" tabindex="-1">Shell workshop</button></div>
+<div class="stats"><span>🐚 <strong id="shell-count">0</strong> unopened</span><span>✧ <strong id="pearl-count">0</strong> pearls</span><span id="trip-count">Dive 1</span></div>
+<section id="dive-panel" class="card" role="tabpanel" aria-labelledby="tab-dive">
+<div class="scene" id="scene">
+<svg class="scene-art" viewBox="0 0 480 460" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#9cddd8"/><stop offset=".55" stop-color="#5faebc"/><stop offset="1" stop-color="#337d98"/></linearGradient><linearGradient id="sand" x2=".1" y2="1"><stop stop-color="#f1dec0"/><stop offset="1" stop-color="#d1b995"/></linearGradient></defs><rect width="480" height="460" fill="url(#water)"/>
+<path d="M0 6Q70 28 140 5T280 10T480 9V0H0Z" fill="#e5f7ee" opacity=".72"/><path d="M30 0L145 342L208 342L76 0ZM216 0L150 327L193 327L259 0ZM360 0L275 375L334 375L409 0Z" fill="#e9fff2" opacity=".13"/>
+<path d="M0 278Q62 212 116 277T240 264T360 265T480 235V460H0Z" fill="#428b97" opacity=".57"/><path d="M0 333Q71 280 134 325T270 312T480 317V460H0Z" fill="#82afa4" opacity=".64"/>
+<path d="M0 358Q67 332 146 360T313 344T480 352V460H0Z" fill="url(#sand)"/><path d="M0 402Q101 376 206 417T480 397M40 445Q135 425 219 448" stroke="#beaa87" stroke-width="2" fill="none" opacity=".45"/>
+<g fill="#f0d5c9" opacity=".94"><path d="M8 365Q12 305 32 296Q45 295 33 321Q20 345 27 364Q26 322 52 315Q68 317 55 333L43 366Z"/><path d="M449 356Q428 312 442 301Q457 300 458 331Q466 288 478 291Q490 315 474 357Z"/></g>
+<g fill="#c59ea7" opacity=".85"><path d="M15 350Q6 322 15 316Q31 312 30 354Z"/><path d="M433 356Q407 319 420 308Q435 303 449 353Z"/></g>
+<g fill="none" stroke="#5f9e87" stroke-width="7" stroke-linecap="round"><path d="M12 440Q-8 403 12 370M23 444Q48 405 35 372M466 438Q439 399 451 368M477 442Q491 396 474 386"/></g>
+<g fill="#bbab91" opacity=".8"><ellipse cx="103" cy="391" rx="10" ry="4"/><ellipse cx="359" cy="415" rx="14" ry="5"/><ellipse cx="214" cy="438" rx="8" ry="3"/><ellipse cx="421" cy="385" rx="8" ry="3"/></g>
+<g fill="#eafff5" opacity=".38"><circle cx="26" cy="84" r="2"/><circle cx="128" cy="132" r="3"/><circle cx="222" cy="62" r="2"/><circle cx="348" cy="126" r="2.5"/><circle cx="426" cy="160" r="3"/><circle cx="183" cy="230" r="2"/></g></svg>
+<div class="scene-badge">SHALLOW LAGOON <span>· Tap to explore</span></div><div id="spots"></div></div>
+<div class="message" id="dive-message" aria-live="polite">Look for oysters and little hidden spots.</div>
+<div class="actions"><button id="new-dive" class="secondary">Explore again</button><button id="open-workshop">Open shells <span aria-hidden="true">→</span></button></div>
+</section>
+<section id="workshop-panel" class="card" role="tabpanel" aria-labelledby="tab-workshop" hidden>
+<div class="workshop-head"><div><p class="eyebrow">SHELL WORKSHOP</p><h2 id="workshop-title">A little surprise</h2></div><span id="shell-kind" class="pill"></span></div>
+<button id="shell-action" class="shell-stage" aria-label="Tap shell to open"><div id="shell-art"></div><span class="tap-label" id="tap-label">Tap the shell</span></button>
+<div id="workshop-message" class="message" aria-live="polite"></div><div class="actions"><button id="back-dive" class="secondary">Back to lagoon</button><button id="next-shell">Next shell</button></div>
+<div class="tray-head"><strong>Today's treasures</strong><span id="tray-summary">0 pearls</span></div><div id="pearl-tray" class="tray" aria-label="Discovered pearls"></div>
+</section><footer>PRL-P03 prototype · Session only · No timers, no losing, no persistence yet</footer></main><script>
+const COLORS = Object.freeze({
+  snow_white:['Snow White','#f2efeb'], ivory:['Ivory','#e5d7bd'], cream:['Cream','#e7d5a7'], silver:['Silver','#b6c1cc'],
+  blush:['Blush','#edbbc7'], peach:['Peach','#edbea8'], lavender:['Lavender','#bdafdf'], seafoam:['Seafoam','#a9d2ce'],
+  champagne:['Champagne','#e4d0a0'], honey:['Honey','#dbb36a'], golden:['Golden','#c79c46'], rose_gold:['Rose Gold','#caa08f'],
+  charcoal:['Charcoal','#505461'], peacock:['Peacock','#527f78'], midnight_blue:['Midnight Blue','#465e85'], deep_plum:['Deep Plum','#725571']
+});
+const OVERTONES = Object.freeze({none:['None',null],rose:['Rose','#eaa1b7'],silver:['Silver','#b5d7e2'],golden:['Golden','#e5ce81'],violet:['Violet','#a893db'],green:['Green','#83baad'],rainbow:['Rainbow','#d4b6e2']});
+const SHAPES = Object.freeze({round:'Round',semi_round:'Semi-round',oval:'Oval',button:'Button',drop:'Drop',pear:'Pear',baroque:'Baroque',circled:'Circled'});
+const SURFACES = Object.freeze({smooth:'Smooth',fine:'Fine texture',rippled:'Rippled',circled:'Circled',organic:'Organic'});
+const DEFAULT = Object.freeze({bodyColor:'blush',overtone:'silver',shape:'round',sizeMm:8,luster:.82,surface:'smooth',visualSeed:718492});
+const SIZE_RANGE = [2,18];
+
+
+const own=(obj,key)=>Object.hasOwn(obj,key);
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const fmt=n=>Number(n.toFixed(3));
+function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));}
+function mix(hex,other,t){const a=rgb(hex),b=rgb(other);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+function rng(seed){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let z=x;z=Math.imul(z^z>>>15,z|1);z^=z+Math.imul(z^z>>>7,z|61);return ((z^z>>>14)>>>0)/4294967296;};}
+function validateSpec(s){
+  if(!s||typeof s!=='object') throw new TypeError('Specimen required');
+  for(const [k,options] of [['bodyColor',COLORS],['overtone',OVERTONES],['shape',SHAPES],['surface',SURFACES]])
+    if(!own(options,s[k])) throw new RangeError('Invalid '+k);
+  if(!Number.isFinite(s.sizeMm)||s.sizeMm<SIZE_RANGE[0]||s.sizeMm>SIZE_RANGE[1]) throw new RangeError('Invalid size');
+  if(!Number.isFinite(s.luster)||s.luster<0||s.luster>1) throw new RangeError('Invalid luster');
+  if(!Number.isInteger(s.visualSeed)||s.visualSeed<0||s.visualSeed>0xffffffff) throw new RangeError('Invalid seed');
+  return {...s};
+}
+const outline={
+  round:'M50 4 A46 46 0 1 1 49.999 4Z',
+  semi_round:'M50 5 C77 3 95 23 96 49 C98 78 77 94 51 95 C25 96 5 78 4 50 C4 23 23 6 50 5Z',
+  oval:'M50 3 C73 3 84 25 84 50 C84 76 73 97 50 97 C27 97 16 76 16 50 C16 24 27 3 50 3Z',
+  button:'M50 18 C75 18 97 31 97 50 C97 69 75 82 50 82 C25 82 3 69 3 50 C3 31 25 18 50 18Z',
+  drop:'M50 3 C57 21 91 44 91 65 C91 86 73 98 50 98 C27 98 9 86 9 65 C9 44 43 21 50 3Z',
+  pear:'M50 5 C65 6 71 24 80 39 C91 56 90 79 75 90 C59 102 35 98 19 84 C7 70 15 48 25 35 C35 20 35 7 50 5Z',
+  circled:'M50 4 C77 4 87 22 88 48 C90 75 75 96 49 97 C24 97 11 76 12 49 C13 24 26 4 50 4Z'
+};
+function geometry(spec){
+  const s=validateSpec(spec);
+  const ratio={round:1,semi_round:1,oval:.74,button:1.47,drop:.86,pear:.82,baroque:.91,circled:.81}[s.shape];
+  return {widthMm:fmt(s.sizeMm*Math.min(1,ratio)),heightMm:fmt(s.sizeMm*Math.min(1,1/ratio))};
+}
+function baroque(seed){
+  const r=rng(seed^0xBA70),points=Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,rad=36+r()*12;return [50+Math.cos(a)*rad,50+Math.sin(a)*rad]});
+  const midpoint=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2].map(fmt).join(' ');
+  return 'M'+midpoint(points.at(-1),points[0])+' '+points.map((p,i)=>'Q'+p.map(fmt).join(' ')+' '+midpoint(p,points[(i+1)%points.length])).join(' ')+'Z';
+}
+function pearlSvg(input,instance='pearl'){
+  const s=validateSpec(input);
+  if(typeof instance!=='string'||!/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(instance))throw new RangeError('Invalid instance ID');
+  const id=k=>instance+'-'+k, url=k=>'url(#'+id(k)+')';
+  const body=COLORS[s.bodyColor][1], tone=OVERTONES[s.overtone][1];
+  const lit=mix(body,'#ffffff',.55),mid=mix(body,'#ffffff',.11),shade=mix(body,'#343448',.56),edge=mix(body,'#ffffff',.17);
+  const r=rng(s.visualSeed), path=s.shape==='baroque'?baroque(s.visualSeed):outline[s.shape];
+  const glintX=30+r()*8,glintY=24+r()*7, highlight=fmt(.2+.68*s.luster);
+  const texture=[];
+  if(s.surface==='fine'||s.surface==='organic'){
+    const count=s.surface==='organic'?24:16;
+    for(let i=0;i<count;i++){
+      const x=10+r()*80,y=10+r()*80,rad=(s.surface==='organic'?1.4:.4)+r()*(s.surface==='organic'?2.4:.7);
+      texture.push('<ellipse cx="'+fmt(x)+'" cy="'+fmt(y)+'" rx="'+fmt(rad)+'" ry="'+fmt(rad*.57)+'" fill="'+(i%2?'#fff':shade)+'" opacity="'+fmt(.035+r()*.09)+'"/>');
+    }
+  }
+  if(s.surface==='rippled'||s.surface==='circled'||s.shape==='circled'){
+    const count=s.surface==='rippled'?4:3;
+    for(let i=0;i<count;i++){
+      const y=30+i*14+r()*3;
+      texture.push('<path d="M2 '+fmt(y)+' Q50 '+fmt(y+9+r()*4)+' 98 '+fmt(y-1)+'" fill="none" stroke="'+shade+'" stroke-width="'+(s.surface==='rippled'?.75:1.3)+'" opacity=".18"/><path d="M2 '+fmt(y+1.6)+' Q50 '+fmt(y+11)+' 98 '+fmt(y+.6)+'" stroke="#fff" fill="none" stroke-width=".65" opacity=".20"/>');
+    }
+  }
+  const over=tone?'<path d="'+path+'" fill="'+url('tone')+'" opacity=".48"/>':'';
+  const rainbow=s.overtone==='rainbow'?'<path d="'+path+'" fill="'+url('rainbow')+'" opacity=".35"/>':'';
+  const title=COLORS[s.bodyColor][0]+' '+SHAPES[s.shape]+' pearl';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="'+title+'"><defs>'+
+    '<radialGradient id="'+id('base')+'" cx=".32" cy=".27" r=".76"><stop stop-color="'+lit+'"/><stop offset=".32" stop-color="'+mid+'"/><stop offset=".65" stop-color="'+body+'"/><stop offset=".91" stop-color="'+shade+'"/><stop offset="1" stop-color="'+edge+'"/></radialGradient>'+
+    '<radialGradient id="'+id('tone')+'" cx=".78" cy=".72" r=".65"><stop stop-color="'+(tone||body)+'"/><stop offset=".7" stop-color="'+(tone||body)+'" stop-opacity=".3"/><stop offset="1" stop-color="'+(tone||body)+'" stop-opacity="0"/></radialGradient>'+
+    '<linearGradient id="'+id('rainbow')+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ec5dc" stop-opacity="0"/><stop offset=".35" stop-color="#b4dccc"/><stop offset=".62" stop-color="#dcacd5"/><stop offset="1" stop-color="#ebcc8b" stop-opacity=".1"/></linearGradient>'+
+    '<radialGradient id="'+id('shine')+'" cx=".5" cy=".5" r=".5"><stop stop-color="#fff" stop-opacity="'+highlight+'"/><stop offset=".53" stop-color="#fff" stop-opacity="'+fmt(highlight*.55)+'"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+    '<clipPath id="'+id('clip')+'"><path d="'+path+'"/></clipPath></defs>'+
+    '<path d="'+path+'" fill="'+url('base')+'"/>'+over+rainbow+
+    '<g clip-path="'+url('clip')+'">'+texture.join('')+
+    '<ellipse cx="'+fmt(glintX)+'" cy="'+fmt(glintY)+'" rx="'+fmt(27-12*s.luster)+'" ry="'+fmt(17-9*s.luster)+'" transform="rotate(-28 '+fmt(glintX)+' '+fmt(glintY)+')" fill="'+url('shine')+'"/>'+
+    '<ellipse cx="'+fmt(glintX-1)+'" cy="'+fmt(glintY-1)+'" rx="'+fmt(5+4*s.luster)+'" ry="'+fmt(2+2*s.luster)+'" fill="#fff" opacity="'+fmt(.04+.68*s.luster*s.luster)+'" transform="rotate(-26 '+fmt(glintX)+' '+fmt(glintY)+')"/>'+
+    '<path d="M19 70 Q44 94 75 73" stroke="#fff" fill="none" stroke-width="1.1" opacity="'+fmt(.08+.15*s.luster)+'" stroke-linecap="round"/></g></svg>';
+}
+
+const examples=[
+ ['ivory','round','rose',7],['blush','drop','silver',9],['lavender','oval','violet',8],['champagne','round','golden',10],['seafoam','baroque','green',11],['snow_white','round','none',5]
+];
+const SPOTS=[
+ {id:'shell-a',kind:'shell',x:18,y:73},{id:'shell-b',kind:'shell',x:70,y:76},
+ {id:'sand-a',kind:'sand',x:44,y:83},{id:'shell-c',kind:'shell',x:86,y:57},
+ {id:'weed-a',kind:'weed',x:13,y:53},{id:'sand-b',kind:'sand',x:62,y:57},
+ {id:'fish-a',kind:'fish',x:28,y:30},{id:'fish-b',kind:'fish',x:73,y:35},
+ {id:'bubble-a',kind:'bubble',x:51,y:19},{id:'bubble-b',kind:'bubble',x:87,y:20},
+ {id:'star-a',kind:'star',x:33,y:57}
+];
+const rewards=(round,slot)=>{
+ const n=slot===2?3:slot===5?2:1;
+ return Array.from({length:n},(_,i)=>{const v=examples[(round+slot+(slot===2?0:i))%examples.length];return {id:'pearl-'+round+'-'+slot+'-'+i,spec:{...DEFAULT,bodyColor:v[0],shape:v[1],overtone:v[2],sizeMm:v[3],visualSeed:round*10000+slot*100+i},name:v[0].replace('_',' ')+' '+v[1]+' pearl'};});
+};
+function newDive(round){
+ return SPOTS.map((s,i)=>({...s,key:round+'-'+s.id,phase:['shell','sand','weed'].includes(s.kind)?(s.kind==='shell'?'visible':'hidden'):'ambient',shell:['shell','sand','weed'].includes(s.kind)?{id:'shell-'+round+'-'+i,rewards:rewards(round,i),stage:'closed'}:null}));
+}
+function initialState(){return {round:1,spots:newDive(1),shells:[],pearls:[],active:null};}
+const event=(state,message,kind)=>({state,message,kind});
+function tapSpot(state,key){
+ const spot=state.spots.find(s=>s.key===key);if(!spot)return event(state,'That spot belongs to an earlier dive.','ignored');
+ if(spot.phase==='collected')return event(state,'Already collected.','ignored');
+ if(spot.phase==='ambient')return event(state,spot.kind==='fish'?'A little fish darts away!':spot.kind==='bubble'?'Pop!':'The starfish wiggles hello.','ambient');
+ const phase=spot.phase==='hidden'?'visible':'collected';
+ const spots=state.spots.map(s=>s.key===key?{...s,phase}:s);
+ if(phase==='visible')return event({...state,spots},'You uncovered an oyster! Tap it to collect.','uncover');
+ if(state.shells.some(s=>s.id===spot.shell.id))return event(state,'Already collected.','ignored');
+ return event({...state,spots,shells:[...state.shells,spot.shell]},'Shell added to your basket.','collect');
+}
+function startDive(state){return {...state,round:state.round+1,spots:newDive(state.round+1)};}
+function selectShell(state,id){
+ if(!state.shells.some(s=>s.id===id&&s.stage!=='collected'))return state;
+ return {...state,active:id};
+}
+function activeShell(state){return state.shells.find(s=>s.id===state.active)||null;}
+function nextShell(state){return state.shells.find(s=>s.stage!=='collected')||null;}
+function advanceShell(state,id){
+ const shell=activeShell(state);if(!shell||shell.id!==id||shell.stage==='collected')return event(state,'Choose an unopened shell.','ignored');
+ const next={closed:'cracked',cracked:'revealed',revealed:'collected'}[shell.stage];
+ const shells=state.shells.map(s=>s.id===id?{...s,stage:next}:s);
+ if(next==='collected'){
+  const owned=new Set(state.pearls.map(p=>p.id));const pearls=[...state.pearls,...shell.rewards.filter(p=>!owned.has(p.id))];
+  return event({...state,shells,pearls},shell.rewards.length===1?'A pearl added to your tray!':shell.rewards.length+' pearls added to your tray!','reward');
+ }
+ return event({...state,shells},next==='cracked'?'It is beginning to open.':'Look what was inside!','reveal');
+}
+
+const shellShape='<path d="M50 76C35 81 7 63 6 43C2 28 15 19 26 22C30 8 44 8 50 18C58 8 72 8 76 22C90 18 99 32 94 47C91 65 65 82 50 76Z" fill="#dcc0b1" stroke="#aa847e" stroke-width="2"/><path d="M50 76L24 30M50 76L39 20M50 76L50 19M50 76L63 20M50 76L79 30" fill="none" stroke="#a47f82" stroke-width="2" opacity=".52"/><path d="M47 72L27 32M53 72L74 32" stroke="#fff3df" stroke-width="2.4" opacity=".7" fill="none"/><path d="M50 76C31 76 21 69 15 60C32 66 42 68 50 68C61 68 74 65 86 60C75 73 64 78 50 76Z" fill="#c79e95"/>';
+function icon(kind){
+ let content='';
+ if(kind==='shell')content=shellShape;
+ if(kind==='sand')content='<ellipse cx="50" cy="71" rx="44" ry="13" fill="#937e60" opacity=".18"/><path d="M5 69Q13 57 22 52Q50 18 78 52Q87 57 95 69Q50 83 5 69Z" fill="#d7c39e" stroke="#c1ac85" stroke-width="2"/><path d="M22 56Q50 29 78 56" fill="none" stroke="#f3dfb6" stroke-width="3" opacity=".8"/><circle cx="36" cy="62" r="2" fill="#b39e7d"/><circle cx="64" cy="66" r="2" fill="#b39e7d"/>';
+ if(kind==='weed')content='<path d="M50 89Q25 65 42 12Q60 50 50 89M50 89Q71 60 77 25Q94 47 50 89M50 89Q28 78 17 50Q37 48 50 89" fill="#6fa99a" stroke="#4f8c85" stroke-width="2"/><path d="M49 86Q44 47 44 23M52 86Q64 54 74 38" stroke="#b1d7b3" stroke-width="2" fill="none"/>';
+ if(kind==='fish')content='<path d="M72 47L96 27L91 67Z" fill="#e5b28e"/><ellipse cx="47" cy="47" rx="32" ry="19" fill="#efd0a0" stroke="#d8a77b" stroke-width="2"/><path d="M49 31Q63 46 50 63M61 32Q71 47 62 60" stroke="#cf9a73" stroke-width="3" fill="none"/><path d="M38 44Q52 38 54 52Q43 55 38 44" fill="#e6af8b"/><circle cx="28" cy="43" r="3" fill="#324f59"/><circle cx="27.2" cy="42.2" r="1" fill="white"/>';
+ if(kind==='bubble')content='<circle cx="34" cy="64" r="17" fill="#eaffff" fill-opacity=".14" stroke="#eaffff" stroke-opacity=".8" stroke-width="2"/><circle cx="65" cy="32" r="21" fill="#f0ffff" fill-opacity=".12" stroke="#eaffff" stroke-opacity=".88" stroke-width="2"/><path d="M52 25Q54 16 62 16M25 59Q26 53 32 51" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".75" fill="none"/>';
+ if(kind==='star')content='<path d="M50 9Q56 15 61 36L86 33Q96 33 89 42L72 60L82 84Q84 94 74 87L50 72L25 87Q15 94 18 83L28 60L10 42Q4 33 14 33L39 36Q45 13 50 9Z" fill="#eea999" stroke="#d58d7f" stroke-width="2"/><circle cx="43" cy="50" r="3" fill="#ffe0cd"/><circle cx="60" cy="65" r="2.5" fill="#ffe0cd"/>';
+ return '<svg viewBox="0 0 100 100" aria-hidden="true">'+content+'</svg>';
+}
+function workshopArt(shell){
+ const stage=shell?.stage||'closed',opened=stage==='revealed'||stage==='collected';
+ const top=opened?'translate(0 0)':'translate(0 56) scale(1 .58)';
+ const pearlMarkup=shell&&stage==='revealed'?shell.rewards.map((p,i)=>{
+ const count=shell.rewards.length,size=count===1?68:48,x=200+(i-(count-1)/2)*53-size/2;
+ return pearlSvg(p.spec,'reveal-'+i).replace('<svg ','<svg x="'+x+'" y="'+(160-size/2)+'" width="'+size+'" height="'+size+'" ');
+ }).join(''):'';
+ return '<svg viewBox="0 0 400 270" role="img" aria-label="'+(opened?'Open shell':'Oyster shell')+'"><defs><linearGradient id="shell-top" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#ffeadf"/><stop offset="1" stop-color="#bf9299"/></linearGradient><radialGradient id="shell-lining"><stop stop-color="#fff8e7"/><stop offset=".7" stop-color="#eed2d5"/><stop offset="1" stop-color="#bf9aaf"/></radialGradient></defs><ellipse cx="200" cy="233" rx="129" ry="15" fill="#70545b" opacity=".14"/>'+(stage==='closed'?'':'<g transform="'+top+'"><path d="M200 138C170 129 91 130 70 90C41 66 65 29 99 34C108 10 142 11 161 29C176 4 225 4 239 29C258 11 292 10 301 34C335 29 359 66 330 90C309 130 230 129 200 138Z" fill="url(#shell-top)" stroke="#aa7f8c" stroke-width="2"/><path d="M200 132L95 45M200 132L133 29M200 132L175 31M200 132L225 31M200 132L268 30M200 132L305 45" stroke="#ad8290" stroke-width="3" opacity=".48" fill="none"/></g>')+'<path d="M200 137C160 119 101 120 70 153C34 189 91 237 200 237C309 237 366 189 330 153C299 120 240 119 200 137Z" fill="#c79eaa" stroke="#aa798c" stroke-width="2"/><path d="M200 139C155 121 106 134 81 158C51 191 114 222 200 222C286 222 349 191 319 158C294 134 245 121 200 139Z" fill="url(#shell-lining)"/>'+(stage==='closed'?'<path d="M200 226C133 220 76 201 66 167C47 131 83 102 115 110C131 87 162 92 180 107C191 82 216 82 227 107C249 92 279 89 294 110C327 102 354 130 334 167C324 201 267 220 200 226Z" fill="url(#shell-top)" stroke="#aa7f8c" stroke-width="3"/><path d="M200 220L102 128M200 220L141 109M200 220L181 112M200 220L226 112M200 220L265 109M200 220L307 128" fill="none" stroke="#ad8290" stroke-width="3" opacity=".48"/>':'')+pearlMarkup+(stage==='collected'?'<circle cx="200" cy="175" r="31" fill="#fbf8eb"/><path d="M185 175L196 186L217 161" stroke="#6b9c86" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+}
+
+const $=id=>document.getElementById(id);
+let state=initialState(),view='dive';
+const tabs=[...document.querySelectorAll('[data-view]')];
+function showView(name,focus=false){
+ view=name;
+ for(const t of tabs){const active=t.dataset.view===name;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;$(t.dataset.view+'-panel').hidden=!active;if(active&&focus)t.focus();}
+ if(name==='workshop'){if(!activeShell(state)||activeShell(state).stage==='collected'){const next=nextShell(state);if(next)state=selectShell(state,next.id);}renderWorkshop();}
+ updateStats();
+}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>showView(t.dataset.view));t.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();showView(tabs[e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+1)%tabs.length].dataset.view,true);}})});
+function updateStats(){
+ const n=state.shells.filter(s=>s.stage!=='collected').length;
+ $('shell-count').textContent=n;$('pearl-count').textContent=state.pearls.length;$('trip-count').textContent='Dive '+state.round;
+ $('open-workshop').disabled=n===0;
+}
+function spotLabel(s){return s.phase==='visible'?'Collect oyster':s.phase==='hidden'?(s.kind==='sand'?'Investigate sand mound':'Investigate seaweed'):s.kind==='fish'?'Tap fish':s.kind==='bubble'?'Pop bubbles':'Tap starfish';}
+function setSpot(button,s){const kind=s.phase==='visible'?'shell':s.kind;button.className='spot '+kind;button.innerHTML=icon(kind);button.setAttribute('aria-label',spotLabel(s));}
+function renderScene(){
+ $('spots').replaceChildren();
+ for(const s of state.spots){if(s.phase==='collected')continue;const b=document.createElement('button');b.type='button';b.style.setProperty('--x',s.x+'%');b.style.setProperty('--y',s.y+'%');b.dataset.key=s.key;setSpot(b,s);
+ b.addEventListener('click',()=>{const r=tapSpot(state,s.key);state=r.state;$('dive-message').textContent=r.message;updateStats();
+  if(r.kind==='collect'){b.disabled=true;b.classList.add('collect');b.setAttribute('aria-label','Collected shell');setTimeout(()=>b.remove(),470);}
+  else if(r.kind==='uncover'){setSpot(b,state.spots.find(p=>p.key===s.key));b.classList.add('uncover');}
+  else if(r.kind==='ambient'){b.classList.remove('react');void b.offsetWidth;b.classList.add('react');}
+ });
+ $('spots').append(b);}
+ updateStats();
+}
+function renderWorkshop(message=''){
+ const shell=activeShell(state),stage=shell?.stage;
+ $('shell-art').innerHTML=workshopArt(shell);
+ const labels={closed:'Tap to loosen the shell',cracked:'Tap again to reveal',revealed:'Tap to collect your pearls',collected:'Collected! ✧'};
+ const titles={closed:'A little surprise awaits',cracked:'Something is shining…',revealed:shell?.rewards.length===1?'You found a pearl!':'You found '+(shell?.rewards.length||0)+' pearls!',collected:'A treasure to keep'};
+ $('workshop-title').textContent=stage?titles[stage]:'Your basket is empty';
+ $('shell-kind').textContent=shell?(shell.rewards.length>1?'Cluster shell':'Standard shell'):'No shell';
+ $('tap-label').textContent=stage?labels[stage]:'Find a shell in the lagoon';$('shell-action').setAttribute('aria-label',$('tap-label').textContent);
+ $('shell-action').disabled=!shell||stage==='collected';$('next-shell').disabled=!nextShell(state)||!!shell&&stage!=='collected';
+ $('workshop-message').textContent=message||(stage==='revealed'?'A lovely little discovery. Take your time.':stage==='collected'?'Your pearls are in the tray below.':shell?'No rush. Open at your own pace.':'Tap Back to lagoon to explore.');
+ $('tray-summary').textContent=state.pearls.length+' pearl'+(state.pearls.length===1?'':'s');
+ $('pearl-tray').replaceChildren();if(!state.pearls.length){const e=document.createElement('div');e.className='empty';e.textContent='Your discoveries will appear here.';$('pearl-tray').append(e);}
+ for(const [i,p] of state.pearls.entries()){const e=document.createElement('div');e.className='tray-item';e.innerHTML=pearlSvg(p.spec,'tray-'+i);const name=document.createElement('span');name.textContent=p.name;e.append(name);$('pearl-tray').append(e);}
+ updateStats();
+}
+$('new-dive').addEventListener('click',()=>{state=startDive(state);$('dive-message').textContent='A fresh little stretch of the lagoon awaits.';renderScene();});
+$('open-workshop').addEventListener('click',()=>showView('workshop'));
+$('back-dive').addEventListener('click',()=>showView('dive'));
+$('shell-action').addEventListener('click',()=>{const shell=activeShell(state);if(!shell)return;const result=advanceShell(state,shell.id);state=result.state;renderWorkshop(result.message);const b=$('shell-action');b.classList.remove('bump','revealed');void b.offsetWidth;b.classList.add(activeShell(state)?.stage==='revealed'?'revealed':'bump');});
+$('next-shell').addEventListener('click',()=>{const next=nextShell(state);if(next){state=selectShell(state,next.id);renderWorkshop();}});
+renderScene();showView('dive');
+
+</script></body></html>

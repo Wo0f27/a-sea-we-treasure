@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#d9ece8"><title>Shallow Lagoon · A Sea We Treasure</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#d9ece8"><title>Pearl Collection · A Sea We Treasure</title><style>
 :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#294b52;background:#e6efea;color-scheme:light;--accent:#367a7b;--muted:#567779;--border:#cbded7}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 0,#fff4e6,transparent 60%),linear-gradient(150deg,#e9f3ed,#d4e9e8)}header,main{width:100%;max-width:720px;margin:auto;padding:16px 18px;min-width:0}header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:4px}header h1{font-size:18px;margin:0}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;color:#58817e;margin:0 0 5px}nav{display:flex;gap:4px}nav a{min-height:44px;display:flex;align-items:center;padding:0 8px;color:#426c6b;font-size:12px;font-weight:700}.version{font-size:11px;color:var(--muted)}.intro{margin:12px 0 18px}.intro h2{font:400 clamp(28px,5vw,40px)/1.1 Georgia,serif;margin:0 0 8px}.intro p:last-child{font-size:14px;color:var(--muted);line-height:1.5;margin:0}.nav-tabs,.actions{display:flex;gap:8px}.nav-tabs button,.actions button{flex:1;min-width:0}button{min-height:44px;min-width:44px;border-radius:12px;border:1px solid transparent;background:var(--accent);color:#fff;padding:9px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #da9d7d;outline-offset:2px}.nav-tabs button{background:#f6f8f1;border-color:var(--border);color:#477571}.nav-tabs button[aria-selected=true]{background:var(--accent);color:white}.secondary{background:#eff5ed;border-color:var(--border);color:#477571}button:disabled{opacity:.5;cursor:default}.stats{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 4px;color:#4c7071;font-size:13px}.stats span{white-space:nowrap}.card{border:1px solid white;background:#fffdf7;border-radius:20px;padding:12px;box-shadow:0 12px 35px #3b66651a;min-width:0}.card[hidden]{display:none!important}
 .scene{position:relative;isolation:isolate;width:100%;aspect-ratio:480/460;max-height:510px;border-radius:16px;overflow:hidden;background:#76bcc3;touch-action:manipulation}.scene-art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.scene-badge{position:absolute;z-index:1;top:10px;left:10px;font-size:10px;letter-spacing:.07em;color:#2d646b;background:#e8f7eddf;padding:8px 10px;border-radius:12px;font-weight:800;pointer-events:none}.scene-badge span{font-weight:500;letter-spacing:0}.spot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(48px,15%,82px);height:clamp(48px,15%,82px);border:0;background:transparent;padding:0;display:grid;place-items:center;z-index:2;filter:drop-shadow(0 3px 2px #244e5840);border-radius:50%}.spot svg{display:block;width:100%;height:100%;overflow:visible}.spot:focus-visible{outline:3px solid #fff4d5;background:#ffffff20;outline-offset:1px}.spot.shell{filter:drop-shadow(0 3px 2px #5a6d6b55)}.spot.shell::after{content:'✧';position:absolute;right:2px;top:0;font-size:17px;color:#fff8df;text-shadow:0 0 4px #f7f4cc;animation:twinkle 2.6s ease-in-out infinite}.spot.fish svg{animation:bob 3.4s ease-in-out infinite}.spot.bubble svg{animation:bob 2.8s ease-in-out infinite}.spot.react.fish svg{animation:dart .65s ease-out}.spot.react.bubble svg{animation:pop .55s ease-out}.spot.react.star svg,.spot.react.weed svg{animation:wiggle .48s ease-out}.spot.uncover svg{animation:wiggle .4s ease-out}.spot.collect{animation:collect .45s forwards;pointer-events:none}
 @keyframes twinkle{50%{opacity:.3;transform:scale(.8)}}@keyframes bob{50%{transform:translateY(-5px)}}@keyframes dart{50%{transform:translateX(35px) scale(.82);opacity:.35}}@keyframes pop{45%{transform:scale(1.35);opacity:0}100%{transform:scale(1);opacity:1}}@keyframes wiggle{25%{transform:rotate(-12deg)}65%{transform:rotate(12deg)}}@keyframes collect{75%{opacity:.4;transform:translate(-50%,-60%) scale(.55)}100%{opacity:0;transform:translate(-50%,-60%) scale(.2)}}
@@ -6,12 +6,13 @@
 @media(max-width:600px){header,main{padding:10px 10px}header{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:0}.version{display:none}header h1{font-size:16px}.intro{margin:6px 0 10px}.intro .eyebrow{display:none}.intro h2{font-size:22px;margin-bottom:4px}.intro p:last-child{font-size:12px;line-height:1.35}.card{padding:8px;border-radius:16px}.scene{aspect-ratio:480/460;max-height:clamp(250px,55svh,460px)}.spot{min-width:44px;min-height:44px}.scene-badge{font-size:9px;padding:7px 8px}.message{min-height:34px;padding:7px;font-size:12px}.shell-stage{min-height:190px}.shell-stage #shell-art{max-width:340px}.workshop-head h2{font-size:22px}.tray-head{margin-top:12px}footer{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
 @media(max-width:360px){.scene-badge span{display:none}.intro p:last-child{display:none}.spot{width:48px;height:48px}.stats{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.spot.collect{opacity:0}}
+.save-status{font-size:12px;margin:8px 4px 2px;color:#477571;min-height:18px}.save-status.error{color:#a03942}.nav-tabs button{font-size:13px;padding:8px 5px}.small{font-size:13px;line-height:1.5;color:var(--muted);margin:7px 0}.collection-tools{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:12px 0}.collection-tools label{display:flex;align-items:center;gap:5px;font-size:12px}select,textarea,input[type=file]{font:inherit;max-width:100%;min-width:0;color:#2d575a}select{min-height:44px;border:1px solid var(--border);background:white;border-radius:10px;padding:6px}.inventory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px;max-height:460px;overflow:auto;overscroll-behavior:contain;padding:3px}.inventory-item{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f6f0e7;color:#38575a;border:1px solid #e5ddd3;min-width:0;font-size:11px;padding:8px 4px;gap:3px;overflow-wrap:anywhere}.inventory-item svg{height:56px;width:56px;max-width:100%}.inventory-item[aria-pressed=true]{border:2px solid #397d78;background:#e1eee3}.inventory-item small{font-size:10px;color:#685a74}.inventory-item:disabled{opacity:.8}.subcard{border-top:1px solid var(--border);margin-top:18px;padding-top:13px}.subcard h3{font-family:Georgia,serif;font-weight:400;font-size:19px;margin:0 0 9px}.discovery-list{display:flex;flex-wrap:wrap;gap:5px}.discovery-list span{background:#f1eee8;padding:5px 8px;font-size:11px;border-radius:20px}.piece-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0;flex-wrap:wrap;font-size:12px}.piece-row button{font-size:11px}.backup-label{display:block;font-size:12px;margin-top:10px}textarea{width:100%;border:1px solid var(--border);border-radius:10px;padding:8px;font-size:12px;resize:vertical}input[type=file]{width:100%;font-size:12px;margin:8px 0;min-height:44px}.busy .scene{pointer-events:none}.busy button:not([data-view]){pointer-events:none}.empty{grid-column:1/-1}@media(max-width:360px){.inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-tabs button{font-size:12px}.collection-tools button{font-size:12px}.actions button{padding-inline:5px}}
 
 </style></head>
-<body><header><div><p class="eyebrow">A SEA WE TREASURE</p><h1>Shallow Lagoon</h1></div><nav aria-label="Previous prototypes"><a href="./pearl-lab.html">Pearls</a><a href="./jewelry-lab.html">Jewelry</a></nav><span class="version">v0.7.3</span></header>
+<body><header><div><p class="eyebrow">A SEA WE TREASURE</p><h1>Pearl Collection</h1></div><nav aria-label="Previous prototypes"><a href="./pearl-lab.html">Pearls</a><a href="./jewelry-lab.html">Jewelry</a><a href="./diving-lab.html">P03</a></nav><span class="version">v0.7.4</span></header>
 <main>
 <div class="intro"><p class="eyebrow">DIVE INTO SOMETHING LITTLE AND LOVELY</p><h2>Find a treasure beneath the waves.</h2><p>Explore at your own pace. Tap the shells, uncover sandy spots, or just say hello to the fish.</p></div>
-<div class="nav-tabs" role="tablist" aria-label="Locations"><button id="tab-dive" data-view="dive" role="tab" aria-selected="true" aria-controls="dive-panel">Dive</button><button id="tab-workshop" data-view="workshop" role="tab" aria-selected="false" aria-controls="workshop-panel" tabindex="-1">Shell workshop</button></div>
+<div class="nav-tabs" role="tablist" aria-label="Locations"><button id="tab-dive" data-view="dive" role="tab" aria-selected="true" aria-controls="dive-panel">Dive</button><button id="tab-workshop" data-view="workshop" role="tab" aria-selected="false" aria-controls="workshop-panel" tabindex="-1">Shell workshop</button><button id="tab-collection" data-view="collection" role="tab" aria-selected="false" aria-controls="collection-panel" tabindex="-1">Collection</button></div><p id="save-status" role="status" class="save-status">Opening local save…</p>
 <div class="stats"><span>🐚 <strong id="shell-count">0</strong> unopened</span><span>✧ <strong id="pearl-count">0</strong> pearls</span><span id="trip-count">Dive 1</span></div>
 <section id="dive-panel" class="card" role="tabpanel" aria-labelledby="tab-dive">
 <div class="scene" id="scene">
@@ -33,7 +34,15 @@
 <button id="shell-action" class="shell-stage" aria-label="Tap shell to open"><div id="shell-art"></div><span class="tap-label" id="tap-label">Tap the shell</span></button>
 <div id="workshop-message" class="message" aria-live="polite"></div><div class="actions"><button id="back-dive" class="secondary">Back to lagoon</button><button id="next-shell">Next shell</button></div>
 <div class="tray-head"><strong>Today's treasures</strong><span id="tray-summary">0 pearls</span></div><div id="pearl-tray" class="tray" aria-label="Discovered pearls"></div>
-</section><footer>PRL-P03 prototype · Session only · No timers, no losing, no persistence yet</footer></main><script>
+</section><section id="collection-panel" class="card" role="tabpanel" aria-labelledby="tab-collection" hidden>
+<div class="workshop-head"><div><p class="eyebrow">YOUR TREASURES</p><h2>Pearl collection</h2></div><span id="discovery-count" class="pill"></span></div>
+<p class="small" id="ownership-summary"></p>
+<div class="collection-tools"><label>Show <select id="filter"><option value="all">All pearls</option><option value="available">Available</option><option value="reserved">Reserved</option><option value="assigned">Assigned</option></select></label><button id="begin-draft">Test a setting</button></div>
+<div id="inventory-grid" class="inventory-grid"></div>
+<section class="subcard"><h3>Discovered varieties</h3><div id="discovery-list" class="discovery-list"></div></section>
+<section class="subcard"><h3>Jewelry ownership test</h3><p class="small">A temporary setting to test selecting, reserving and returning real pearls. Jewelry design comes later.</p><div id="draft-info"></div><div class="actions"><button id="cancel-draft" class="secondary">Cancel draft</button><button id="save-draft">Save setting</button></div><div id="saved-pieces"></div></section>
+<section class="subcard"><h3>Save &amp; backup</h3><p class="small">Saved on this browser only. Download a backup before moving to another device or clearing site data. Restoring replaces the current prototype save only after confirmation and archives it locally.</p><div class="actions"><button id="backup-download">Download backup</button><button id="backup-text" class="secondary">Show backup text</button></div><label class="backup-label" for="backup-input">Backup JSON</label><textarea id="backup-input" rows="4" placeholder="Paste backup JSON, or select a backup file."></textarea><input type="file" id="backup-file" accept=".json,application/json"><div class="actions"><button id="restore-save">Validate &amp; restore</button><button id="recover-save" class="secondary">Recover pre-restore save</button></div></section>
+</section><footer>PRL-P04 prototype · Local browser save · No timers, no losing</footer></main><script>
 const COLORS = Object.freeze({
   snow_white:['Snow White','#f2efeb'], ivory:['Ivory','#e5d7bd'], cream:['Cream','#e7d5a7'], silver:['Silver','#b6c1cc'],
   blush:['Blush','#edbbc7'], peach:['Peach','#edbea8'], lavender:['Lavender','#bdafdf'], seafoam:['Seafoam','#a9d2ce'],
@@ -120,9 +129,32 @@ function pearlSvg(input,instance='pearl'){
     '<path d="M19 70 Q44 94 75 73" stroke="#fff" fill="none" stroke-width="1.1" opacity="'+fmt(.08+.15*s.luster)+'" stroke-linecap="round"/></g></svg>';
 }
 
-const examples=[
- ['ivory','round','rose',7],['blush','drop','silver',9],['lavender','oval','violet',8],['champagne','round','golden',10],['seafoam','baroque','green',11],['snow_white','round','none',5]
+const RARITIES=['common','uncommon','rare','exceptional','legendary'];
+const variants=[
+ [['freshwater','ivory','rose','round'],['freshwater','blush','silver','oval'],['akoya','snow_white','silver','round']],
+ [['freshwater','peach','rose','drop'],['akoya','cream','golden','semi_round'],['freshwater','lavender','violet','button']],
+ [['south_sea','champagne','golden','round'],['tahitian','charcoal','green','baroque'],['freshwater','seafoam','green','pear']],
+ [['south_sea','golden','golden','round'],['tahitian','peacock','rainbow','circled']],
+ [['tahitian','deep_plum','rainbow','drop'],['south_sea','honey','golden','round']]
 ];
+function seeded(seed){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let z=x;z=Math.imul(z^z>>>15,z|1);z^=z+Math.imul(z^z>>>7,z|61);return ((z^z>>>14)>>>0)/4294967296;};}
+function generateShell(seed,round,slot){
+ const roll=seeded((seed^Math.imul(round,0x9E3779B1)^Math.imul(slot+1,0x85EBCA6B))>>>0);
+ const typeRoll=roll(),starter=round===1&&slot===0;
+ const shellType=starter?'cluster':typeRoll<.65?'standard':typeRoll<.95?'cluster':'treasure';
+ const count=starter?3:shellType==='standard'?1:shellType==='cluster'?2+Math.floor(roll()*4):4+Math.floor(roll()*3);
+ const matched=starter||count>1&&roll()<.65;
+ const choose=()=>{const r=roll(),level=r<.45?0:r<.75?1:r<.92?2:r<.99?3:4;return {rarity:RARITIES[level],variant:variants[level][Math.floor(roll()*variants[level].length)],size:5+Math.floor(roll()*8)};};
+ const shared=starter?{rarity:'common',variant:variants[0][0],size:7}:choose();
+ const batchId='shell-'+round+'-'+slot;
+ const rewards=Array.from({length:count},(_,i)=>{
+  const {rarity,variant,size}=matched?shared:choose(),[family,bodyColor,overtone,shape]=variant;
+  const spec={bodyColor,overtone,shape,sizeMm:size,luster:Number((.55+roll()*.43).toFixed(3)),surface:shape==='baroque'?'organic':shape==='circled'?'circled':'smooth',visualSeed:Math.floor(roll()*4294967296)};
+  return {id:'pearl-'+round+'-'+slot+'-'+i,schemaVersion:1,family,rarity,origin:'shallow-lagoon',batchId,variantKey:variant.join(':'),name:COLORS[bodyColor][0]+' '+SHAPES[shape].toLowerCase()+' pearl',spec};
+ });
+ return {id:batchId,shellType,matched,rewards,stage:'closed'};
+}
+
 const SPOTS=[
  {id:'shell-a',kind:'shell',x:18,y:73},{id:'shell-b',kind:'shell',x:70,y:76},
  {id:'sand-a',kind:'sand',x:44,y:83},{id:'shell-c',kind:'shell',x:86,y:57},
@@ -131,14 +163,10 @@ const SPOTS=[
  {id:'bubble-a',kind:'bubble',x:51,y:19},{id:'bubble-b',kind:'bubble',x:87,y:20},
  {id:'star-a',kind:'star',x:33,y:57}
 ];
-const rewards=(round,slot)=>{
- const n=slot===2?3:slot===5?2:1;
- return Array.from({length:n},(_,i)=>{const v=examples[(round+slot+(slot===2?0:i))%examples.length];return {id:'pearl-'+round+'-'+slot+'-'+i,spec:{...DEFAULT,bodyColor:v[0],shape:v[1],overtone:v[2],sizeMm:v[3],visualSeed:round*10000+slot*100+i},name:v[0].replace('_',' ')+' '+v[1]+' pearl'};});
-};
-function newDive(round){
- return SPOTS.map((s,i)=>({...s,key:round+'-'+s.id,phase:['shell','sand','weed'].includes(s.kind)?(s.kind==='shell'?'visible':'hidden'):'ambient',shell:['shell','sand','weed'].includes(s.kind)?{id:'shell-'+round+'-'+i,rewards:rewards(round,i),stage:'closed'}:null}));
+function newDive(round,seed){
+ return SPOTS.map((s,i)=>({...s,key:round+'-'+s.id,phase:['shell','sand','weed'].includes(s.kind)?(s.kind==='shell'?'visible':'hidden'):'ambient',shell:['shell','sand','weed'].includes(s.kind)?generateShell(seed,round,i):null}));
 }
-function initialState(){return {round:1,spots:newDive(1),shells:[],pearls:[],active:null};}
+function initialState(seed){return {schemaVersion:1,revision:0,seed,round:1,spots:newDive(1,seed),shells:[],pearls:[],active:null,discoveries:[],pieces:[],draft:null,pieceSeq:0};}
 const event=(state,message,kind)=>({state,message,kind});
 function tapSpot(state,key){
  const spot=state.spots.find(s=>s.key===key);if(!spot)return event(state,'That spot belongs to an earlier dive.','ignored');
@@ -150,7 +178,7 @@ function tapSpot(state,key){
  if(state.shells.some(s=>s.id===spot.shell.id))return event(state,'Already collected.','ignored');
  return event({...state,spots,shells:[...state.shells,spot.shell]},'Shell added to your basket.','collect');
 }
-function startDive(state){return {...state,round:state.round+1,spots:newDive(state.round+1)};}
+function startDive(state){return {...state,round:state.round+1,spots:newDive(state.round+1,state.seed)};}
 function selectShell(state,id){
  if(!state.shells.some(s=>s.id===id&&s.stage!=='collected'))return state;
  return {...state,active:id};
@@ -163,9 +191,143 @@ function advanceShell(state,id){
  const shells=state.shells.map(s=>s.id===id?{...s,stage:next}:s);
  if(next==='collected'){
   const owned=new Set(state.pearls.map(p=>p.id));const pearls=[...state.pearls,...shell.rewards.filter(p=>!owned.has(p.id))];
-  return event({...state,shells,pearls},shell.rewards.length===1?'A pearl added to your tray!':shell.rewards.length+' pearls added to your tray!','reward');
+  return event({...state,shells,pearls,discoveries:[...new Set(pearls.map(p=>p.variantKey))].sort()},shell.rewards.length===1?'A pearl added to your tray!':shell.rewards.length+' pearls added to your tray!','reward');
  }
  return event({...state,shells},next==='cracked'?'It is beginning to open.':'Look what was inside!','reveal');
+}
+
+const assertSave=(ok,message)=>{if(!ok)throw new Error(message);};
+const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const int=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+const unique=xs=>new Set(xs).size===xs.length;
+const equal=(a,b)=>Object.is(a,b)||Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((x,i)=>equal(x,b[i]))||obj(a)&&obj(b)&&sameKeys(a,Object.keys(b))&&Object.keys(a).every(k=>equal(a[k],b[k]));
+const sameKeys=(o,keys)=>obj(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
+function ownership(s,id){
+ const piece=s.pieces.find(p=>p.ids.includes(id));
+ if(piece)return 'assigned';
+ if(s.draft?.ids.includes(id))return 'reserved';
+ return 'available';
+}
+function beginDraft(s,pieceId=null){
+ if(s.draft)throw new Error('Finish or cancel the current draft first.');
+ const piece=s.pieces.find(p=>p.id===pieceId);
+ if(pieceId&&!piece)throw new Error('Piece not found.');
+ return {...s,draft:{pieceId,ids:piece?[...piece.ids]:[]}};
+}
+function togglePearl(s,id){
+ if(!s.draft||!s.pearls.some(p=>p.id===id))throw new Error('Open a draft and choose a collected pearl.');
+ const ids=s.draft.ids;
+ if(ids.includes(id))return {...s,draft:{...s.draft,ids:ids.filter(x=>x!==id)}};
+ if(s.pieces.some(p=>p.id!==s.draft.pieceId&&p.ids.includes(id)))throw new Error('That pearl belongs to another piece.');
+ if(ids.length>=18)throw new Error('This test setting holds up to 18 pearls.');
+ return {...s,draft:{...s.draft,ids:[...ids,id]}};
+}
+function cancelDraft(s){return {...s,draft:null};}
+function saveDraft(s){
+ if(!s.draft||!s.draft.ids.length)throw new Error('Choose at least one pearl.');
+ const id=s.draft.pieceId||'piece-'+(s.pieceSeq+1),pieceSeq=s.pieceSeq+(s.draft.pieceId?0:1);
+ return {...s,pieceSeq,draft:null,pieces:[...s.pieces.filter(p=>p.id!==id),{id,ids:[...s.draft.ids]}]};
+}
+function deletePiece(s,id){
+ if(s.draft)throw new Error('Finish or cancel the draft first.');
+ if(!s.pieces.some(p=>p.id===id))throw new Error('Piece not found.');
+ return {...s,pieces:s.pieces.filter(p=>p.id!==id)};
+}
+// No production save existed before this lab. Version 0 is explicit prototype migration fixture.
+function migrateSave(input){
+ if(input?.schemaVersion===0){
+  assertSave(sameKeys(input,['schemaVersion','seed','round','spots','shells','pearls','active']),'Unexpected legacy fields.');
+  const {schemaVersion,...old}=input;
+  return {...old,schemaVersion:1,revision:0,discoveries:[...new Set(old.pearls.map(p=>p.variantKey))].sort(),draft:null,pieces:[],pieceSeq:0};
+ }
+ if(input?.schemaVersion!==1)throw new Error('Unsupported save version.');
+ return input;
+}
+function validateSave(raw){
+ const s=migrateSave(raw);
+ const keys=['schemaVersion','revision','seed','round','spots','shells','pearls','active','discoveries','pieces','draft','pieceSeq'];
+ assertSave(sameKeys(s,keys),'Unexpected save fields.');
+ assertSave(int(s.revision,0,Number.MAX_SAFE_INTEGER-1)&&int(s.seed,0,4294967295)&&int(s.round,1,1000000),'Invalid save counters.');
+ assertSave(Array.isArray(s.shells)&&Array.isArray(s.pearls)&&Array.isArray(s.spots)&&Array.isArray(s.pieces)&&Array.isArray(s.discoveries),'Invalid collections.');
+ assertSave(s.shells.length<=s.round*6&&unique(s.shells.map(x=>x?.id)),'Duplicate or excessive shells.');
+ const shellMap=new Map(),expectedPearls=new Map();
+ for(const sh of s.shells){
+  const m=/^shell-([1-9]\d*)-([0-5])$/.exec(sh?.id);
+  assertSave(m&&int(Number(m[1]),1,s.round)&&['closed','cracked','revealed','collected'].includes(sh.stage),'Invalid shell.');
+  const gen=generateShell(s.seed,Number(m[1]),Number(m[2]));
+  assertSave(equal(sh,{...gen,stage:sh.stage}),'Shell outcome has changed.');
+  shellMap.set(sh.id,sh);
+  if(sh.stage==='collected')for(const p of sh.rewards)expectedPearls.set(p.id,p);
+ }
+ assertSave(s.pearls.length===expectedPearls.size&&unique(s.pearls.map(p=>p?.id))&&s.pearls.every(p=>equal(p,expectedPearls.get(p?.id))),'Missing, duplicate or altered pearl.');
+ assertSave(equal(s.discoveries,[...new Set(s.pearls.map(p=>p.variantKey))].sort()),'Invalid discovery catalog.');
+ assertSave(s.active===null||shellMap.has(s.active),'Invalid active shell.');
+ const spots=newDive(s.round,s.seed);
+ assertSave(s.spots.length===spots.length,'Invalid lagoon.');
+ for(let i=0;i<spots.length;i++){
+  const target=spots[i],actual=s.spots[i],phase=actual?.phase;
+  assertSave(phase===target.phase||target.phase==='hidden'&&phase==='visible'||target.shell&&phase==='collected','Invalid spot phase.');
+  assertSave(equal(actual,{...target,phase}),'Invalid spot outcome.');
+  if(target.shell)assertSave(shellMap.has(target.shell.id)===(phase==='collected'),'Basket and lagoon disagree.');
+ }
+ assertSave(int(s.pieceSeq,0,Number.MAX_SAFE_INTEGER-1)&&unique(s.pieces.map(p=>p?.id)),'Invalid piece counter or IDs.');
+ const assigned=new Set();
+ const validIds=ids=>Array.isArray(ids)&&ids.length<=18&&unique(ids)&&ids.every(id=>expectedPearls.has(id));
+ for(const p of s.pieces){
+  const m=/^piece-([1-9]\d*)$/.exec(p?.id);
+  assertSave(sameKeys(p,['id','ids'])&&m&&int(Number(m[1]),1,s.pieceSeq)&&validIds(p.ids)&&p.ids.length>0,'Invalid piece.');
+  for(const id of p.ids){assertSave(!assigned.has(id),'Pearl assigned twice.');assigned.add(id);}
+ }
+ if(s.draft!==null){
+  assertSave(sameKeys(s.draft,['pieceId','ids'])&&validIds(s.draft.ids)&&(s.draft.pieceId===null||s.pieces.some(p=>p.id===s.draft.pieceId)),'Invalid draft.');
+  assertSave(s.draft.ids.every(id=>!s.pieces.some(p=>p.id!==s.draft.pieceId&&p.ids.includes(id))),'Draft conflicts with another piece.');
+ }
+ return structuredClone(s);
+}
+function exportBackup(s){return JSON.stringify({format:'a-sea-we-treasure-p04',save:validateSave(s)},null,2);}
+function parseBackup(text){
+ if(typeof text!=='string'||text.length>12000000)throw new Error('Backup exceeds prototype limit.');
+ const b=JSON.parse(text);
+ assertSave(sameKeys(b,['format','save'])&&b.format==='a-sea-we-treasure-p04','Unrecognized backup format.');
+ return validateSave(b.save);
+}
+function nextRevision(current,proposed){return validateSave({...proposed,revision:current.revision+1});}
+
+const DB_NAME='a-sea-we-treasure-p04-lab';
+function openDatabase(factory=globalThis.indexedDB){
+ return new Promise((resolve,reject)=>{
+  if(!factory){reject(new Error('IndexedDB is unavailable.'));return;}
+  const req=factory.open(DB_NAME,1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('saves');
+  req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>db.close();resolve(db);};
+  req.onerror=()=>reject(req.error||new Error('Could not open storage.'));
+  req.onblocked=()=>reject(new Error('Close other open copies of the prototype and retry.'));
+ });
+}
+function readRecord(db,key='current'){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('saves','readonly'),req=tx.objectStore('saves').get(key);
+  tx.oncomplete=()=>{try{resolve(req.result===undefined?null:validateSave(req.result));}catch(e){reject(e);}};
+  tx.onabort=tx.onerror=()=>reject(tx.error||new Error('Read failed.'));
+ });
+}
+// A single read/write transaction covers the revision check, restore archive and current snapshot.
+function commitRecord(db,expected,proposed,{archive=false}={}){
+ return new Promise((resolve,reject)=>{
+  let result,reason;
+  const tx=db.transaction('saves','readwrite'),store=tx.objectStore('saves'),req=store.get('current');
+  req.onsuccess=()=>{
+   try{
+    const current=req.result===undefined?null:validateSave(req.result);
+    if((current?.revision??null)!==expected)throw new Error('Save changed in another tab. Reload before trying again.');
+    result=current?nextRevision(current,proposed):validateSave({...proposed,revision:0});
+    if(archive&&current)store.put(current,'before-restore');
+    store.put(result,'current');
+   }catch(e){reason=e;tx.abort();}
+  };
+  tx.oncomplete=()=>resolve(result);
+  tx.onabort=tx.onerror=()=>reject(reason||tx.error||new Error('Write failed; previous save retained.'));
+ });
 }
 
 const shellShape='<path d="M50 76C35 81 7 63 6 43C2 28 15 19 26 22C30 8 44 8 50 18C58 8 72 8 76 22C90 18 99 32 94 47C91 65 65 82 50 76Z" fill="#dcc0b1" stroke="#aa847e" stroke-width="2"/><path d="M50 76L24 30M50 76L39 20M50 76L50 19M50 76L63 20M50 76L79 30" fill="none" stroke="#a47f82" stroke-width="2" opacity=".52"/><path d="M47 72L27 32M53 72L74 32" stroke="#fff3df" stroke-width="2.4" opacity=".7" fill="none"/><path d="M50 76C31 76 21 69 15 60C32 66 42 68 50 68C61 68 74 65 86 60C75 73 64 78 50 76Z" fill="#c79e95"/>';
@@ -183,60 +345,108 @@ function workshopArt(shell){
  const stage=shell?.stage||'closed',opened=stage==='revealed'||stage==='collected';
  const top=opened?'translate(0 0)':'translate(0 56) scale(1 .58)';
  const pearlMarkup=shell&&stage==='revealed'?shell.rewards.map((p,i)=>{
- const count=shell.rewards.length,size=count===1?68:48,x=200+(i-(count-1)/2)*53-size/2;
+ const count=shell.rewards.length,size=count===1?68:count<=3?48:count===4?44:count===5?40:36,x=200+(i-(count-1)/2)*(size+5)-size/2;
  return pearlSvg(p.spec,'reveal-'+i).replace('<svg ','<svg x="'+x+'" y="'+(160-size/2)+'" width="'+size+'" height="'+size+'" ');
  }).join(''):'';
  return '<svg viewBox="0 0 400 270" role="img" aria-label="'+(opened?'Open shell':'Oyster shell')+'"><defs><linearGradient id="shell-top" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#ffeadf"/><stop offset="1" stop-color="#bf9299"/></linearGradient><radialGradient id="shell-lining"><stop stop-color="#fff8e7"/><stop offset=".7" stop-color="#eed2d5"/><stop offset="1" stop-color="#bf9aaf"/></radialGradient></defs><ellipse cx="200" cy="233" rx="129" ry="15" fill="#70545b" opacity=".14"/>'+(stage==='closed'?'':'<g transform="'+top+'"><path d="M200 138C170 129 91 130 70 90C41 66 65 29 99 34C108 10 142 11 161 29C176 4 225 4 239 29C258 11 292 10 301 34C335 29 359 66 330 90C309 130 230 129 200 138Z" fill="url(#shell-top)" stroke="#aa7f8c" stroke-width="2"/><path d="M200 132L95 45M200 132L133 29M200 132L175 31M200 132L225 31M200 132L268 30M200 132L305 45" stroke="#ad8290" stroke-width="3" opacity=".48" fill="none"/></g>')+'<path d="M200 137C160 119 101 120 70 153C34 189 91 237 200 237C309 237 366 189 330 153C299 120 240 119 200 137Z" fill="#c79eaa" stroke="#aa798c" stroke-width="2"/><path d="M200 139C155 121 106 134 81 158C51 191 114 222 200 222C286 222 349 191 319 158C294 134 245 121 200 139Z" fill="url(#shell-lining)"/>'+(stage==='closed'?'<path d="M200 226C133 220 76 201 66 167C47 131 83 102 115 110C131 87 162 92 180 107C191 82 216 82 227 107C249 92 279 89 294 110C327 102 354 130 334 167C324 201 267 220 200 226Z" fill="url(#shell-top)" stroke="#aa7f8c" stroke-width="3"/><path d="M200 220L102 128M200 220L141 109M200 220L181 112M200 220L226 112M200 220L265 109M200 220L307 128" fill="none" stroke="#ad8290" stroke-width="3" opacity=".48"/>':'')+pearlMarkup+(stage==='collected'?'<circle cx="200" cy="175" r="31" fill="#fbf8eb"/><path d="M185 175L196 186L217 161" stroke="#6b9c86" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
 }
 
 const $=id=>document.getElementById(id);
-let state=initialState(),view='dive';
+let state=null,db=null,busy=false,view='dive';
 const tabs=[...document.querySelectorAll('[data-view]')];
+function status(message,error=false){$('save-status').textContent=message;$('save-status').className='save-status'+(error?' error':'');}
+function lock(value){busy=value;document.body.classList.toggle('busy',value);document.body.setAttribute('aria-busy',String(value));}
+async function transact(propose,after=()=>{},archive=false){
+ if(busy||!state||!db)return false;
+ lock(true);
+ try{
+  const proposed=propose(state);
+  if(proposed!==state)state=await commitRecord(db,state.revision,proposed,{archive});
+  status('Saved on this browser · revision '+state.revision);
+  try{after();}catch(e){status('Save committed, but display needs a reload: '+e.message,true);}return true;
+ }catch(e){status(e.message+' No unsaved changes were applied.',true);return false;}
+ finally{lock(false);}
+}
 function showView(name,focus=false){
+ if(!state||busy)return;
  view=name;
  for(const t of tabs){const active=t.dataset.view===name;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;$(t.dataset.view+'-panel').hidden=!active;if(active&&focus)t.focus();}
- if(name==='workshop'){if(!activeShell(state)||activeShell(state).stage==='collected'){const next=nextShell(state);if(next)state=selectShell(state,next.id);}renderWorkshop();}
- updateStats();
+ if(name==='workshop'&&(!activeShell(state)||activeShell(state).stage==='collected')&&nextShell(state)){
+  renderWorkshop();transact(s=>selectShell(s,nextShell(s).id),renderWorkshop);
+ }else renderView();
 }
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>showView(t.dataset.view));t.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();showView(tabs[e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+1)%tabs.length].dataset.view,true);}})});
-function updateStats(){
- const n=state.shells.filter(s=>s.stage!=='collected').length;
- $('shell-count').textContent=n;$('pearl-count').textContent=state.pearls.length;$('trip-count').textContent='Dive '+state.round;
- $('open-workshop').disabled=n===0;
-}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>showView(t.dataset.view));t.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowLeft'?-1:1)+tabs.length)%tabs.length;showView(tabs[next].dataset.view,true);}})});
+function updateStats(){if(!state)return;const n=state.shells.filter(s=>s.stage!=='collected').length;$('shell-count').textContent=n;$('pearl-count').textContent=state.pearls.length;$('trip-count').textContent='Dive '+state.round;$('open-workshop').disabled=n===0;}
 function spotLabel(s){return s.phase==='visible'?'Collect oyster':s.phase==='hidden'?(s.kind==='sand'?'Investigate sand mound':'Investigate seaweed'):s.kind==='fish'?'Tap fish':s.kind==='bubble'?'Pop bubbles':'Tap starfish';}
 function setSpot(button,s){const kind=s.phase==='visible'?'shell':s.kind;button.className='spot '+kind;button.innerHTML=icon(kind);button.setAttribute('aria-label',spotLabel(s));}
 function renderScene(){
  $('spots').replaceChildren();
  for(const s of state.spots){if(s.phase==='collected')continue;const b=document.createElement('button');b.type='button';b.style.setProperty('--x',s.x+'%');b.style.setProperty('--y',s.y+'%');b.dataset.key=s.key;setSpot(b,s);
- b.addEventListener('click',()=>{const r=tapSpot(state,s.key);state=r.state;$('dive-message').textContent=r.message;updateStats();
-  if(r.kind==='collect'){b.disabled=true;b.classList.add('collect');b.setAttribute('aria-label','Collected shell');setTimeout(()=>b.remove(),470);}
-  else if(r.kind==='uncover'){setSpot(b,state.spots.find(p=>p.key===s.key));b.classList.add('uncover');}
-  else if(r.kind==='ambient'){b.classList.remove('react');void b.offsetWidth;b.classList.add('react');}
- });
- $('spots').append(b);}
+ b.addEventListener('click',()=>{if(busy)return;const r=tapSpot(state,s.key);
+  if(r.kind==='ambient'){ $('dive-message').textContent=r.message;b.classList.remove('react');void b.offsetWidth;b.classList.add('react');return;}
+  transact(()=>r.state,()=>{$('dive-message').textContent=r.message;updateStats();if(r.kind==='collect'){b.disabled=true;b.classList.add('collect');setTimeout(()=>b.remove(),470);}else if(r.kind==='uncover'){setSpot(b,state.spots.find(p=>p.key===s.key));b.classList.add('uncover');}});
+ });$('spots').append(b);}
  updateStats();
 }
 function renderWorkshop(message=''){
- const shell=activeShell(state),stage=shell?.stage;
- $('shell-art').innerHTML=workshopArt(shell);
+ const shell=activeShell(state),stage=shell?.stage;$('shell-art').innerHTML=workshopArt(shell);
  const labels={closed:'Tap to loosen the shell',cracked:'Tap again to reveal',revealed:'Tap to collect your pearls',collected:'Collected! ✧'};
  const titles={closed:'A little surprise awaits',cracked:'Something is shining…',revealed:shell?.rewards.length===1?'You found a pearl!':'You found '+(shell?.rewards.length||0)+' pearls!',collected:'A treasure to keep'};
- $('workshop-title').textContent=stage?titles[stage]:'Your basket is empty';
- $('shell-kind').textContent=shell?(shell.rewards.length>1?'Cluster shell':'Standard shell'):'No shell';
+ $('workshop-title').textContent=stage?titles[stage]:'Your basket is empty';$('shell-kind').textContent=shell?(shell.matched?'Matched cluster':shell.shellType+' shell'):'No shell';
  $('tap-label').textContent=stage?labels[stage]:'Find a shell in the lagoon';$('shell-action').setAttribute('aria-label',$('tap-label').textContent);
  $('shell-action').disabled=!shell||stage==='collected';$('next-shell').disabled=!nextShell(state)||!!shell&&stage!=='collected';
- $('workshop-message').textContent=message||(stage==='revealed'?'A lovely little discovery. Take your time.':stage==='collected'?'Your pearls are in the tray below.':shell?'No rush. Open at your own pace.':'Tap Back to lagoon to explore.');
- $('tray-summary').textContent=state.pearls.length+' pearl'+(state.pearls.length===1?'':'s');
- $('pearl-tray').replaceChildren();if(!state.pearls.length){const e=document.createElement('div');e.className='empty';e.textContent='Your discoveries will appear here.';$('pearl-tray').append(e);}
- for(const [i,p] of state.pearls.entries()){const e=document.createElement('div');e.className='tray-item';e.innerHTML=pearlSvg(p.spec,'tray-'+i);const name=document.createElement('span');name.textContent=p.name;e.append(name);$('pearl-tray').append(e);}
+ $('workshop-message').textContent=message||(stage==='revealed'?'Your reward is saved. Collect when ready.':stage==='collected'?'Your pearls are in the collection.':shell?'No rush. Open at your own pace.':'Tap Back to lagoon to explore.');
+ $('tray-summary').textContent=state.pearls.length+' pearls';$('pearl-tray').replaceChildren();
+ if(!state.pearls.length){const e=document.createElement('div');e.className='empty';e.textContent='Your discoveries will appear here.';$('pearl-tray').append(e);}
+ for(const [i,p] of state.pearls.slice(-18).entries()){const e=document.createElement('div');e.className='tray-item';e.innerHTML=pearlSvg(p.spec,'tray-'+i);const name=document.createElement('span');name.textContent=p.name;e.append(name);$('pearl-tray').append(e);}
  updateStats();
 }
-$('new-dive').addEventListener('click',()=>{state=startDive(state);$('dive-message').textContent='A fresh little stretch of the lagoon awaits.';renderScene();});
-$('open-workshop').addEventListener('click',()=>showView('workshop'));
-$('back-dive').addEventListener('click',()=>showView('dive'));
-$('shell-action').addEventListener('click',()=>{const shell=activeShell(state);if(!shell)return;const result=advanceShell(state,shell.id);state=result.state;renderWorkshop(result.message);const b=$('shell-action');b.classList.remove('bump','revealed');void b.offsetWidth;b.classList.add(activeShell(state)?.stage==='revealed'?'revealed':'bump');});
-$('next-shell').addEventListener('click',()=>{const next=nextShell(state);if(next){state=selectShell(state,next.id);renderWorkshop();}});
-renderScene();showView('dive');
+function element(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
+function renderCollection(){
+ const counts={available:0,reserved:0,assigned:0};for(const p of state.pearls)counts[ownership(state,p.id)]++;
+ $('ownership-summary').textContent=counts.available+' available · '+counts.reserved+' reserved · '+counts.assigned+' assigned';
+ $('discovery-count').textContent=state.discoveries.length+' varieties';
+ const grid=$('inventory-grid'),scroll=grid.scrollTop;grid.replaceChildren();
+ const filter=$('filter').value;
+ for(const [i,p] of state.pearls.entries()){
+  const own=ownership(state,p.id),checked=state.draft?.ids.includes(p.id),can=state.draft&&!state.pieces.some(piece=>piece.id!==state.draft.pieceId&&piece.ids.includes(p.id));
+  if(filter!=='all'&&filter!==own)continue;
+  const b=element('button','','inventory-item');b.innerHTML=pearlSvg(p.spec,'inventory-'+i);b.append(element('strong',p.name),element('small',p.rarity+' · '+p.spec.sizeMm+' mm'),element('small',checked?'Selected':own));b.setAttribute('aria-pressed',String(!!checked));b.disabled=!can;
+  b.addEventListener('click',()=>transact(s=>togglePearl(s,p.id),renderCollection));grid.append(b);
+ }
+ if(!grid.children.length)grid.append(element('div','No pearls to show yet.','empty'));grid.scrollTop=scroll;
+ $('discovery-list').replaceChildren();for(const k of state.discoveries){const p=state.pearls.find(p=>p.variantKey===k);$('discovery-list').append(element('span',p.name+' · '+p.family.replace('_',' ')));}
+ if(!state.discoveries.length)$('discovery-list').append(element('span','No discoveries yet'));
+ $('draft-info').textContent=state.draft?state.draft.ids.length+' selected — tap pearls above to add or remove.':'No active draft.';
+ $('begin-draft').disabled=!!state.draft||!state.pearls.length;$('cancel-draft').disabled=!state.draft;$('save-draft').disabled=!state.draft?.ids.length;
+ $('saved-pieces').replaceChildren();
+ for(const p of state.pieces){const row=element('div','','piece-row'),edit=element('button','Edit'),del=element('button','Return pearls','secondary');edit.disabled=del.disabled=!!state.draft;
+  edit.addEventListener('click',()=>transact(s=>beginDraft(s,p.id),renderCollection));
+  del.addEventListener('click',()=>{if(confirm('Return all pearls from this test setting to the collection?'))transact(s=>deletePiece(s,p.id),renderCollection);});
+  row.append(element('span',p.id+' · '+p.ids.length+' pearls'),edit,del);$('saved-pieces').append(row);
+ }
+ updateStats();
+}
+function renderView(){if(view==='dive')renderScene();else if(view==='workshop')renderWorkshop();else renderCollection();}
+$('new-dive').addEventListener('click',()=>transact(startDive,()=>{$('dive-message').textContent='A fresh little stretch of the lagoon awaits.';renderScene();}));
+$('open-workshop').addEventListener('click',()=>showView('workshop'));$('back-dive').addEventListener('click',()=>showView('dive'));
+$('shell-action').addEventListener('click',()=>{if(!state||busy)return;const shell=activeShell(state);if(!shell)return;const result=advanceShell(state,shell.id);transact(()=>result.state,()=>{renderWorkshop(result.message);const b=$('shell-action');b.classList.remove('bump','revealed');void b.offsetWidth;b.classList.add(activeShell(state)?.stage==='revealed'?'revealed':'bump');});});
+$('next-shell').addEventListener('click',()=>{if(state&&nextShell(state))transact(s=>selectShell(s,nextShell(s).id),renderWorkshop);});
+$('filter').addEventListener('change',()=>{if(state)renderCollection();});
+$('begin-draft').addEventListener('click',()=>transact(s=>beginDraft(s),renderCollection));
+$('cancel-draft').addEventListener('click',()=>transact(cancelDraft,renderCollection));
+$('save-draft').addEventListener('click',()=>transact(saveDraft,renderCollection));
+$('backup-text').addEventListener('click',()=>{if(state)$('backup-input').value=exportBackup(state);});
+$('backup-download').addEventListener('click',()=>{if(!state)return;try{const url=URL.createObjectURL(new Blob([exportBackup(state)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='a-sea-we-treasure-p04-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);status('Backup requested. Check your downloads, or use backup text.');}catch(e){status('Could not download. Use Show backup text.',true);}});
+$('backup-file').addEventListener('change',async()=>{const f=$('backup-file').files[0];if(!f)return;try{if(f.size>12000000)throw Error('File is too large.');$('backup-input').value=await f.text();status('Backup loaded for validation; nothing restored yet.');}catch(e){status(e.message,true);}});
+$('restore-save').addEventListener('click',()=>{if(!state||busy)return;try{const proposed=parseBackup($('backup-input').value);if(confirm('Restore '+proposed.pearls.length+' pearls from this backup? Your current save will be archived locally first.'))transact(()=>proposed,()=>{renderCollection();$('backup-input').value='';},true);}catch(e){status('Backup rejected: '+e.message,true);}});
+$('recover-save').addEventListener('click',async()=>{if(!state||busy)return;try{const previous=await readRecord(db,'before-restore');if(!previous){status('No pre-restore save exists yet.');return;}if(confirm('Recover the archived save with '+previous.pearls.length+' pearls? The current save becomes the archive.'))transact(()=>previous,renderCollection,true);}catch(e){status(e.message,true);}});
+async function init(){
+ lock(true);
+ try{db=await openDatabase();state=await readRecord(db);if(!state){const seed=crypto.getRandomValues(new Uint32Array(1))[0];try{state=await commitRecord(db,null,initialState(seed));}catch(e){state=await readRecord(db);if(!state)throw e;}}status('Saved on this browser · revision '+state.revision);renderScene();}
+ catch(e){status('Save unavailable: '+e.message+' No new save was created. Reload or check browser storage permissions.',true);$('open-workshop').disabled=$('new-dive').disabled=true;}
+ finally{lock(false);}
+}
+init();
 
 </script></body></html>
