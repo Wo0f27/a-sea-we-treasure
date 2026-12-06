@@ -1,0 +1,40 @@
+// Session-only exploration. No pearl outcomes or persistence until v3/v4.
+export const LAGOON='shallow-lagoon';
+// Six collectible positions deliberately separated for 320px portrait touch layouts.
+// The first visible oyster always uses slot 0 for the future starter reward.
+export const SPOTS=Object.freeze([
+ {id:'oyster-a',kind:'shell',x:18,y:61},{id:'sand-a',kind:'sand',x:50,y:61},{id:'oyster-b',kind:'shell',x:82,y:61},
+ {id:'weed-a',kind:'weed',x:18,y:84},{id:'oyster-c',kind:'shell',x:50,y:84},{id:'sand-b',kind:'sand',x:82,y:84},
+ {id:'fish-a',kind:'fish',x:18,y:36},{id:'star-a',kind:'star',x:50,y:38},{id:'fish-b',kind:'fish',x:82,y:36},
+ {id:'bubble-a',kind:'bubble',x:35,y:16},{id:'bubble-b',kind:'bubble',x:70,y:16}
+].map(Object.freeze));
+const collectible=kind=>['shell','sand','weed'].includes(kind);
+export function newDive(round){
+ // Keep targets well separated while changing their locations between dives.
+ const mirror=round%2===0;
+ return SPOTS.map((s,slot)=>({...s,slot,x:mirror?100-s.x:s.x,key:round+'-'+s.id,phase:collectible(s.kind)?(s.kind==='shell'?'visible':'hidden'):'ambient'}));
+}
+export function initialLagoon(){return {version:1,round:1,spots:newDive(1),shells:[]};}
+export const remainingShells=state=>state.spots.filter(s=>s.phase==='visible'||s.phase==='hidden').length;
+const result=(state,message,kind)=>({state,message,kind});
+export function tapSpot(state,key){
+ const spot=state.spots.find(s=>s.key===key);
+ if(!spot)return result(state,'That spot belongs to an earlier dive.','ignored');
+ if(spot.phase==='collected')return result(state,'This oyster is already in your basket.','ignored');
+ if(spot.phase==='ambient')return result(state,{fish:'A little fish darts away!',bubble:'Pop! A tiny bubble floats away.',star:'The starfish wiggles hello.'}[spot.kind],'ambient');
+ const phase=spot.phase==='hidden'?'visible':'collected';
+ const spots=state.spots.map(s=>s.key===key?{...s,phase}:s);
+ if(phase==='visible')return result({...state,spots},'An oyster was hiding here! Tap it to collect.','uncover');
+ const shell={id:'shell-'+state.round+'-'+spot.slot,origin:LAGOON,round:state.round,slot:spot.slot,stage:'closed'};
+ if(state.shells.some(s=>s.id===shell.id))return result(state,'This oyster is already in your basket.','ignored');
+ const next={...state,spots,shells:[...state.shells,shell]};
+ return result(next,remainingShells(next)===0?'You found every oyster here! Explore again whenever you like.':'A little oyster joins your basket!','collect');
+}
+export function startDive(state){return {...state,round:state.round+1,spots:newDive(state.round+1)};}
+export function spotLabel(spot){
+ if(spot.phase==='collected')return 'Collected oyster';
+ if(spot.phase==='visible')return 'Collect oyster';
+ if(spot.phase==='hidden')return spot.kind==='sand'?'Investigate sand mound':'Investigate seaweed';
+ return {fish:'Say hello to fish',bubble:'Pop bubbles',star:'Tap starfish'}[spot.kind];
+}
+export function basketLabel(n){return n+' unopened shell'+(n===1?'':'s');}

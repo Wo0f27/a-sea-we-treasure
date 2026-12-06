@@ -51,3 +51,7 @@
 ## v1.0.3 — Guide cache correction (2026-12-04)
 - Versioned stylesheet, entry module and all app module imports together; app version shown in the page metadata and footer. Public Pages previously verified serving Goma in v1.0.2 with ten-minute cache lifetime.
 - Independently fetched and visually confirmed the actual Goma GIF (15 frames). 51 automated tests passed, including release version consistency. No gameplay or lab changes.
+
+## v2.0.0 — Integrated Shallow Lagoon (2026-12-06)
+- Owner authorized v2 after the Goma correction. Main-game Dive now opens a responsive interactive underwater scene with six renewable shells, hidden targets, sea-life reactions, session basket across routes and a workshop basket summary. No timer or rapid tapping; Goma’s tutorials match the integrated feature.
+- 58 automated tests passed (51 regressions + seven new tests); 100 dives yielded 600 unique shells, touch-target geometry checked, lagoon SVG valid, all five labs byte-identical. Browser/real-device acceptance pending. Session-only shells; generation and persistence remain scheduled for v3/v4. Main remains unchanged.

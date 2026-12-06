@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const source=['world.mjs','icons.mjs','tutorial.mjs','app.mjs'].map(p=>readFileSync(new URL(p,import.meta.url),'utf8').replace(/^import .*?;\n/gm,'').replace(/^export /gm,'')).join('\n');
+const source=['world.mjs','icons.mjs','tutorial.mjs','lagoon.mjs','lagoon-art.mjs','app.mjs'].map(p=>readFileSync(new URL(p,import.meta.url),'utf8').replace(/^import .*?;\n/gm,'').replace(/^export /gm,'')).join('\n');
 // Event wiring harness only. It does not perform CSS viewport or real browser rendering.
 function harness(hash='',saved=new Map(),blocked=false){
  const elements=new Map(),events={};let scrolls=0;
@@ -14,7 +14,7 @@ function harness(hash='',saved=new Map(),blocked=false){
   focus(){this.focused=true;}
   showModal(){this.open=true;}close(){this.open=false;this.fire('close');}
   fire(type='click',opts={}){if(type==='click'&&this.disabled)return;for(const fn of this.listeners[type]??[])fn({target:this,preventDefault(){},...opts});}
-  set innerHTML(s){this.markup=s;if(this.id==='scene'){for(const id of ['scene-title','guide','dismiss-guide','harbor-bell','harbor-feedback','scene-help','location-guide']){const prior=elements.get(id);if(prior)prior.isConnected=false;elements.delete(id);}for(const [,id] of s.matchAll(/ id="([^"]+)"/g)){const e=new El(id);e.hidden=id==='guide'&&s.includes('id="guide" hidden');elements.set(id,e);}}if(this.id==='world-nav'){this.links=[...s.matchAll(/<a class="nav-item" href="([^"]+)"/g)].map(m=>{const e=new El();e.attrs.href=m[1];return e;});}}
+  set innerHTML(s){this.markup=s;if(this.id==='scene'){for(const id of this.sceneIds??[]){const prior=elements.get(id);if(prior)prior.isConnected=false;elements.delete(id);}this.sceneIds=[];for(const match of s.matchAll(/ id="([^"]+)"([^>]*)>/g)){const [,id,attrs]=match;const e=new El(id);e.hidden=/\bhidden\b/.test(attrs);e.disabled=/\bdisabled\b/.test(attrs);this.sceneIds.push(id);elements.set(id,e);}}if(this.id==='world-nav'){this.links=[...s.matchAll(/<a class="nav-item" href="([^"]+)"/g)].map(m=>{const e=new El();e.attrs.href=m[1];return e;});}}
   get innerHTML(){return this.markup;}
   querySelectorAll(q){return q==='a'?this.links:[];}
  }
@@ -59,4 +59,27 @@ test('dismissed guide bubbles leave persistent Help available; guide setting res
  const {n,go}=harness('#harbor');n('dismiss-guide').fire();go('#atelier');assert.equal(n('location-guide').hidden,true);
  n('help-button').fire();assert.match(n('tutorial-title').textContent,/jewelry/);n('tutorial-dialog').close();
  n('guide-pref').checked=true;n('guide-pref').fire('change');assert.equal(n('location-guide').hidden,false);n('scene-help').fire();assert.equal(n('tutorial-dialog').open,true);
+});
+
+test('integrated lagoon collects by single tap, uncovers, retains basket across navigation and renews',()=>{
+ const {n,go,saved}=harness('#dock');
+ assert.match(n('scene').innerHTML,/Shallow Lagoon/);assert.match(n('scene').innerHTML,/lagoon-count">0/);
+ const oyster=n('lagoon-spot-1-oyster-a'),sand=n('lagoon-spot-1-sand-a'),fish=n('lagoon-spot-1-fish-a');
+ fish.fire();assert.match(n('lagoon-message').textContent,/fish/);assert.equal(n('lagoon-count').textContent,0);
+ oyster.fire('click',{detail:0});assert.equal(oyster.disabled,true);assert.equal(n('lagoon-count').textContent,1);assert.ok(sand.focused);
+ oyster.fire();assert.equal(n('lagoon-count').textContent,1);
+ sand.fire();assert.equal(sand.attrs['aria-label'],'Collect oyster');assert.equal(n('lagoon-count').textContent,1);
+ sand.fire();assert.equal(n('lagoon-count').textContent,2);assert.match(n('lagoon-remaining').textContent,/4 to find/);
+ go('#workshop');assert.match(n('scene').innerHTML,/2 unopened shells/);assert.match(n('scene').innerHTML,/Session-only basket/);
+ go('#harbor');assert.match(n('scene').innerHTML,/2 unopened shells waiting/);
+ go('#dock');assert.match(n('scene').innerHTML,/lagoon-count">2/);assert.equal(n('lagoon-spot-1-oyster-a').disabled,true);
+ n('new-dive').fire();assert.ok(n('new-dive').focused);assert.match(n('scene').innerHTML,/Dive 2/);assert.match(n('scene').innerHTML,/lagoon-count">2/);
+ n('lagoon-spot-2-oyster-a').fire();assert.equal(n('lagoon-count').textContent,3);
+ assert.equal(saved.size,0);assert.match(harness('#dock',saved).n('scene').innerHTML,/lagoon-count">0/);
+});
+test('lagoon functions without storage and Goma gives the integrated tutorial',()=>{
+ const {n,go}=harness('#dock',new Map(),true);n('lagoon-spot-1-oyster-b').fire();assert.equal(n('lagoon-count').textContent,1);
+ n('help-button').fire();assert.match(n('tutorial-intro').textContent,/lagoon is ready/);
+ assert.match(n('tutorial-step-body').textContent,/already in the lagoon/);
+ n('tutorial-skip').fire();go('#workshop');assert.match(n('scene').innerHTML,/1 unopened shell/);
 });

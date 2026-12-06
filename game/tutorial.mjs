@@ -3,18 +3,18 @@ export const GUIDE_NAME='Goma';
 export const TUTORIALS=Object.freeze({
  harbor:{greeting:'Hi! I’m Goma. Welcome to our little harbor. Want me to show you around?',title:'Let’s explore the harbor!',intro:'I’ll be here whenever you need a little help.',steps:[
   ['Choose a place','Tap a building’s marker on the harbor map, a destination card, or the navigation bar.'],
-  ['Start at the dock','The Diving Dock is where the pearl adventure begins. The separate diving preview is available while the integrated lagoon is being built.'],
-  ['Follow your treasures','The Shell Workshop opens shells, the Archive keeps discoveries, and the Atelier is where jewelry will be made from them.'],
+  ['Start at the dock','The Diving Dock leads straight into Shallow Lagoon. Collect oysters by tapping them.'],
+  ['Follow your treasures','Visit the Shell Workshop to see your basket. Shell opening, the Pearl Archive and the Jewelry Atelier are coming in later updates.'],
   ['Explore at your own pace','There is no timer or pressure. Tap the bell for a little surprise, or return here anytime.']
  ]},
- dock:{greeting:'The sea is calling! Let’s look for oysters and see what’s hiding under the waves.',title:'Let’s go diving!',intro:'Try these steps in the separate diving preview for now.',steps:[
-  ['Enter the lagoon','Tap Try the diving preview. It opens the separate practice lagoon, not the integrated game.'],
+ dock:{greeting:'The sea is calling! Let’s look for oysters and see what’s hiding under the waves.',title:'Let’s go diving!',intro:'The lagoon is ready! Let’s find some little treasures together.',steps:[
+  ['Enter the lagoon','You’re already in the lagoon. Look for the little pink oysters and curious hiding places under the water.'],
   ['Look for oysters','Tap a visible oyster to add it to your basket. Sandy mounds and seaweed might hide one too; tap once to uncover, then tap the oyster.'],
   ['Say hello to sea life','Tap fish, bubbles or the starfish for a little reaction. You don’t have to tap quickly.'],
-  ['Bring your shells back','Tap Open shells when you have some, or Explore again to find more. There’s no time limit.']
+  ['Bring your shells back','Tap Explore again to find more without losing your basket, or Visit workshop to see your shells. The basket lasts for this visit.']
  ]},
- workshop:{greeting:'Ooh, a shell! A few gentle taps might reveal something lovely.',title:'Let’s open a shell!',intro:'The opening sequence is available in the separate diving preview.',steps:[
-  ['Collect a shell first','Open the diving preview and collect an oyster. Then tap Open shells.'],
+ workshop:{greeting:'Ooh, a shell! A few gentle taps might reveal something lovely.',title:'Let’s open a shell!',intro:'Your game basket is here! Opening is still in the separate practice preview.',steps:[
+  ['Collect a shell first','Your lagoon shells appear here, but you can’t open them in the game yet. To practice, open the separate shell-opening preview and collect an oyster there.'],
   ['Loosen the shell','Tap the large shell once to loosen it. No rapid tapping is required.'],
   ['Reveal the surprise','Tap again to see the pearl or matching cluster inside.'],
   ['Keep your treasure','Tap once more to collect the pearls, then choose Next shell or return to the lagoon. This preview’s tray is session-only.']
