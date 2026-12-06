@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const source=['world.mjs','icons.mjs','tutorial.mjs','lagoon.mjs','lagoon-art.mjs','app.mjs'].map(p=>readFileSync(new URL(p,import.meta.url),'utf8').replace(/^import .*?;\n/gm,'').replace(/^export /gm,'')).join('\n');
+const source=['world.mjs','icons.mjs','tutorial.mjs','pearl-catalog.mjs','pearl-generator.mjs','pearl-renderer.mjs','lagoon.mjs','lagoon-art.mjs','workshop.mjs','workshop-art.mjs','app.mjs'].map(p=>readFileSync(new URL(p,import.meta.url),'utf8').replace(/^import .*?;\n/gm,'').replace(/^export /gm,'')).join('\n');
 // Event wiring harness only. It does not perform CSS viewport or real browser rendering.
 function harness(hash='',saved=new Map(),blocked=false){
  const elements=new Map(),events={};let scrolls=0;
@@ -70,7 +70,7 @@ test('integrated lagoon collects by single tap, uncovers, retains basket across 
  oyster.fire();assert.equal(n('lagoon-count').textContent,1);
  sand.fire();assert.equal(sand.attrs['aria-label'],'Collect oyster');assert.equal(n('lagoon-count').textContent,1);
  sand.fire();assert.equal(n('lagoon-count').textContent,2);assert.match(n('lagoon-remaining').textContent,/4 to find/);
- go('#workshop');assert.match(n('scene').innerHTML,/2 unopened shells/);assert.match(n('scene').innerHTML,/Session-only basket/);
+ go('#workshop');assert.match(n('scene').innerHTML,/2 unopened shells/);assert.match(n('scene').innerHTML,/Session-only treasures/);
  go('#harbor');assert.match(n('scene').innerHTML,/2 unopened shells waiting/);
  go('#dock');assert.match(n('scene').innerHTML,/lagoon-count">2/);assert.equal(n('lagoon-spot-1-oyster-a').disabled,true);
  n('new-dive').fire();assert.ok(n('new-dive').focused);assert.match(n('scene').innerHTML,/Dive 2/);assert.match(n('scene').innerHTML,/lagoon-count">2/);
@@ -82,4 +82,23 @@ test('lagoon functions without storage and Goma gives the integrated tutorial',(
  n('help-button').fire();assert.match(n('tutorial-intro').textContent,/lagoon is ready/);
  assert.match(n('tutorial-step-body').textContent,/already in the lagoon/);
  n('tutorial-skip').fire();go('#workshop');assert.match(n('scene').innerHTML,/1 unopened shell/);
+});
+test('integrated workshop opens three stages, preserves reveal on navigation, collects once and updates dock and archive',()=>{
+ const {n,go,saved}=harness('#dock');n('lagoon-spot-1-oyster-a').fire();n('lagoon-spot-1-oyster-b').fire();go('#workshop');
+ assert.equal(n('workshop-count').textContent,'2 unopened shells');assert.equal(n('workshop-title').textContent,'A little surprise awaits');assert.equal(n('next-shell').disabled,true);
+ n('shell-action').fire();assert.match(n('shell-tap-label').textContent,/reveal/);assert.equal(n('workshop-pearls').textContent,'0 pearls');
+ go('#dock');go('#workshop');assert.match(n('shell-tap-label').textContent,/reveal/);
+ n('shell-action').fire();assert.equal(n('workshop-title').textContent,'You found 3 pearls!');assert.match(n('reveal-details').innerHTML,/Matched set/);assert.equal(n('workshop-pearls').textContent,'0 pearls');
+ go('#harbor');go('#workshop');assert.equal(n('workshop-title').textContent,'You found 3 pearls!');
+ n('shell-action').fire();assert.equal(n('shell-action').disabled,true);assert.equal(n('workshop-pearls').textContent,'3 pearls');assert.equal(n('workshop-count').textContent,'1 unopened shell');assert.ok(n('next-shell').focused);
+ assert.match(n('pearl-tray').innerHTML,/Ivory round pearl/);n('shell-action').fire();assert.equal(n('workshop-pearls').textContent,'3 pearls');
+ n('next-shell').fire();assert.equal(n('workshop-title').textContent,'A little surprise awaits');assert.ok(n('shell-action').focused);
+ go('#dock');assert.match(n('scene').innerHTML,/lagoon-count">1/);go('#archive');assert.match(n('scene').innerHTML,/3 pearls discovered this visit/);
+ assert.equal(saved.size,0);
+});
+test('empty workshop and depleted basket are safe, and a reload resets session state only',()=>{
+ const {n,go,saved}=harness('#workshop');assert.equal(n('shell-action').disabled,true);assert.equal(n('next-shell').disabled,true);assert.match(n('pearl-tray').innerHTML,/will appear/);
+ go('#dock');n('lagoon-spot-1-oyster-a').fire();go('#workshop');for(let i=0;i<3;i++)n('shell-action').fire();assert.equal(n('workshop-count').textContent,'0 unopened shells');assert.equal(n('next-shell').disabled,true);assert.equal(n('tray-summary').textContent,'3 pearls');
+ go('#dock');n('new-dive').fire();n('lagoon-spot-2-oyster-a').fire();go('#workshop');assert.equal(n('workshop-title').textContent,'A little surprise awaits');assert.equal(n('tray-summary').textContent,'3 pearls');
+ const reset=harness('#workshop',saved);assert.equal(reset.n('tray-summary').textContent,'0 pearls');assert.equal(reset.n('shell-action').disabled,true);
 });

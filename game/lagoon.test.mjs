@@ -15,7 +15,7 @@ test('uncover is not a reward; a second tap collects exactly one closed shell',(
  const s=initialLagoon(),key=s.spots.find(p=>p.kind==='sand').key;
  const first=tapSpot(s,key);assert.equal(first.kind,'uncover');assert.equal(first.state.shells.length,0);
  const second=tapSpot(first.state,key);assert.equal(second.kind,'collect');assert.equal(second.state.shells.length,1);
- const [shell]=second.state.shells;assert.equal(shell.stage,'closed');assert.equal(shell.origin,LAGOON);assert.equal(shell.round,1);assert.equal(shell.slot,1);assert.equal(shell.id,'shell-1-1');assert.equal(shell.rewards,undefined);
+ const [shell]=second.state.shells;assert.equal(shell.stage,'closed');assert.equal(shell.origin,LAGOON);assert.equal(shell.round,1);assert.equal(shell.slot,1);assert.equal(shell.id,'shell-1-1');assert.ok(shell.rewards.length>=1&&shell.rewards.length<=6);assert.equal(second.state.pearls.length,0);
  assert.equal(remainingShells(second.state),5);assert.equal(tapSpot(second.state,key).kind,'ignored');assert.equal(tapSpot(second.state,key).state,second.state);
  assert.equal(s.spots.find(p=>p.key===key).phase,'hidden');assert.equal(s.shells.length,0);
 });

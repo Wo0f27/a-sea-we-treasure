@@ -1,7 +1,8 @@
-// Session-only exploration. No pearl outcomes or persistence until v3/v4.
+// Session-only exploration; outcomes fixed at collection, durable storage arrives in v4.
+import {generateShell} from './pearl-generator.mjs?v=3.0.0';
 export const LAGOON='shallow-lagoon';
 // Six collectible positions deliberately separated for 320px portrait touch layouts.
-// The first visible oyster always uses slot 0 for the future starter reward.
+// The first visible oyster always uses slot 0 for the matched starter reward.
 export const SPOTS=Object.freeze([
  {id:'oyster-a',kind:'shell',x:18,y:61},{id:'sand-a',kind:'sand',x:50,y:61},{id:'oyster-b',kind:'shell',x:82,y:61},
  {id:'weed-a',kind:'weed',x:18,y:84},{id:'oyster-c',kind:'shell',x:50,y:84},{id:'sand-b',kind:'sand',x:82,y:84},
@@ -14,7 +15,7 @@ export function newDive(round){
  const mirror=round%2===0;
  return SPOTS.map((s,slot)=>({...s,slot,x:mirror?100-s.x:s.x,key:round+'-'+s.id,phase:collectible(s.kind)?(s.kind==='shell'?'visible':'hidden'):'ambient'}));
 }
-export function initialLagoon(){return {version:1,round:1,spots:newDive(1),shells:[]};}
+export function initialLagoon(seed=Math.floor(Math.random()*0x100000000)){return {version:1,seed:seed>>>0,round:1,spots:newDive(1),shells:[],pearls:[],active:null};}
 export const remainingShells=state=>state.spots.filter(s=>s.phase==='visible'||s.phase==='hidden').length;
 const result=(state,message,kind)=>({state,message,kind});
 export function tapSpot(state,key){
@@ -25,7 +26,7 @@ export function tapSpot(state,key){
  const phase=spot.phase==='hidden'?'visible':'collected';
  const spots=state.spots.map(s=>s.key===key?{...s,phase}:s);
  if(phase==='visible')return result({...state,spots},'An oyster was hiding here! Tap it to collect.','uncover');
- const shell={id:'shell-'+state.round+'-'+spot.slot,origin:LAGOON,round:state.round,slot:spot.slot,stage:'closed'};
+ const shell=generateShell(state.seed,state.round,spot.slot);
  if(state.shells.some(s=>s.id===shell.id))return result(state,'This oyster is already in your basket.','ignored');
  const next={...state,spots,shells:[...state.shells,shell]};
  return result(next,remainingShells(next)===0?'You found every oyster here! Explore again whenever you like.':'A little oyster joins your basket!','collect');

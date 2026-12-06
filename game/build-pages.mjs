@@ -2,7 +2,7 @@ import {mkdir,copyFile,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const root=fileURLToPath(new URL('..',import.meta.url));
-export const LIVE_FILES=['index.html','game/app.mjs','game/icons.mjs','game/world.mjs','game/tutorial.mjs','game/lagoon.mjs','game/lagoon-art.mjs','game/art/lagoon.svg','game/style.css','game/art/harbor.svg','game/art/dock.svg','game/art/workshop.svg','game/art/archive.svg','game/art/atelier.svg'];
+export const LIVE_FILES=['index.html','game/app.mjs','game/icons.mjs','game/world.mjs','game/tutorial.mjs','game/lagoon.mjs','game/pearl-catalog.mjs','game/pearl-renderer.mjs','game/pearl-generator.mjs','game/workshop.mjs','game/workshop-art.mjs','game/lagoon-art.mjs','game/art/lagoon.svg','game/style.css','game/art/harbor.svg','game/art/dock.svg','game/art/workshop.svg','game/art/archive.svg','game/art/atelier.svg'];
 export const REVIEW_LABS={'pearl-lab.html':'prl-p01','jewelry-lab.html':'prl-p02','diving-lab.html':'prl-p03','collection-lab.html':'prl-p04','atelier-lab.html':'prl-p05'};
 export async function buildPages(destination){
  const out=resolve(destination);if(out===resolve(root))throw Error('Choose a separate output directory.');

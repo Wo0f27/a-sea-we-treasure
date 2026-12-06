@@ -4,23 +4,23 @@ export const TUTORIALS=Object.freeze({
  harbor:{greeting:'Hi! I’m Goma. Welcome to our little harbor. Want me to show you around?',title:'Let’s explore the harbor!',intro:'I’ll be here whenever you need a little help.',steps:[
   ['Choose a place','Tap a building’s marker on the harbor map, a destination card, or the navigation bar.'],
   ['Start at the dock','The Diving Dock leads straight into Shallow Lagoon. Collect oysters by tapping them.'],
-  ['Follow your treasures','Visit the Shell Workshop to see your basket. Shell opening, the Pearl Archive and the Jewelry Atelier are coming in later updates.'],
+  ['Follow your treasures','Visit the Shell Workshop to open oysters and collect pearls. The permanent Pearl Archive and Jewelry Atelier are coming in later updates.'],
   ['Explore at your own pace','There is no timer or pressure. Tap the bell for a little surprise, or return here anytime.']
  ]},
  dock:{greeting:'The sea is calling! Let’s look for oysters and see what’s hiding under the waves.',title:'Let’s go diving!',intro:'The lagoon is ready! Let’s find some little treasures together.',steps:[
   ['Enter the lagoon','You’re already in the lagoon. Look for the little pink oysters and curious hiding places under the water.'],
   ['Look for oysters','Tap a visible oyster to add it to your basket. Sandy mounds and seaweed might hide one too; tap once to uncover, then tap the oyster.'],
   ['Say hello to sea life','Tap fish, bubbles or the starfish for a little reaction. You don’t have to tap quickly.'],
-  ['Bring your shells back','Tap Explore again to find more without losing your basket, or Visit workshop to see your shells. The basket lasts for this visit.']
+  ['Bring your shells back','Tap Explore again to find more without losing your basket, or Visit workshop to open your shells. Shells and pearls last for this visit.']
  ]},
- workshop:{greeting:'Ooh, a shell! A few gentle taps might reveal something lovely.',title:'Let’s open a shell!',intro:'Your game basket is here! Opening is still in the separate practice preview.',steps:[
-  ['Collect a shell first','Your lagoon shells appear here, but you can’t open them in the game yet. To practice, open the separate shell-opening preview and collect an oyster there.'],
+ workshop:{greeting:'Ooh, a shell! A few gentle taps might reveal something lovely.',title:'Let’s open a shell!',intro:'Your game basket is here! Let’s see what’s inside.',steps:[
+  ['Collect a shell first','Collect oysters in Shallow Lagoon, then visit the workshop. The next unopened shell will be waiting for you.'],
   ['Loosen the shell','Tap the large shell once to loosen it. No rapid tapping is required.'],
-  ['Reveal the surprise','Tap again to see the pearl or matching cluster inside.'],
-  ['Keep your treasure','Tap once more to collect the pearls, then choose Next shell or return to the lagoon. This preview’s tray is session-only.']
+  ['Reveal the surprise','Tap again to see the pearls inside. Some shells contain a matching set, while others contain a mix.'],
+  ['Keep your treasure','Tap once more to collect the pearls, then choose Next shell or return to the lagoon. Your treasure tray is session-only for now. Permanent saves come in the next update.']
  ]},
  archive:{greeting:'Every pearl is a little keepsake. We’ll make sure your discoveries have a home.',title:'Let’s keep your pearls!',intro:'The separate collection preview already tests browser-local saves.',steps:[
-  ['Find some pearls','Open the collection preview, collect oysters and open their shells. Its own collection is separate from the game.'],
+  ['Find some pearls','Collect oysters in the lagoon and open them in the workshop. The full permanent archive is coming; the separate collection preview has its own data.'],
   ['Visit Collection','Tap Collection to see your pearls, their varieties and availability. Use the filter to browse.'],
   ['Try a setting','Tap Test a setting and select pearls. Saving assigns them to a test piece; returning the pearls makes them available again.'],
   ['Keep a backup','Download a backup or show its JSON text. Validate and restore only if you want to replace that preview’s local save.']
