@@ -1,5 +1,5 @@
 // Exploration state; outcomes fixed at collection and persisted by the app.
-import {generateShell} from './pearl-generator.mjs?v=6.4.0';
+import {generateShell} from './pearl-generator.mjs?v=6.5.0';
 export const LAGOON='shallow-lagoon';
 // Frozen pre-v6.1 layout for validating existing saves and backups.
 // The first visible oyster always uses slot 0 for the matched starter reward.

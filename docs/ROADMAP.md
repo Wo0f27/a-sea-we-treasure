@@ -19,8 +19,8 @@
 | v6.2 | Independent fish movement and behavior | Owner authorized; implemented |
 | v6.3 | Interactive marine creatures | Owner authorized; implemented |
 | v6.4 | Interactive vegetation and seabed objects | Owner authorized; implemented |
-| v6.5 | Underwater lighting, particles and parallax | Next; pending owner review |
-| v6.6 | Occasional visitors and environmental events | Proposed |
+| v6.5 | Underwater lighting, particles and parallax | Owner authorized; implemented |
+| v6.6 | Occasional visitors and environmental events | Next; pending owner review |
 | v6.7 | Additional diving locations | Proposed |
 | v6.8 | Optional ambient audio and effects | Proposed |
 | v6.9 | Mobile performance and polish | Proposed |

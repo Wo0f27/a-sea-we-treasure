@@ -109,3 +109,7 @@ The source root also serves the harbor directly but use the assembly to follow p
 ## v6.4.0 — Interactive seabed
 - Four original, optional seabed decorations: swaying seaweed, bubbling coral, sandy pebbles and curling anemone. Native buttons and status feedback; reduced motion retains static feedback. Existing oyster hiding spots, rewards, save schema and practice labs are unchanged.
 - 94 automated tests passed including repeated reactions, narrow-width target spacing, stale keys and collection regressions. Physical phone testing pending.
+
+## v6.5.0 — Underwater atmosphere
+- Soft moving sunlight, two independently drifting current layers and twelve floating motes (eight on phones). Decorative layers are noninteractive, hidden from accessibility navigation and behind existing controls. Both system and in-game reduced motion stop the animation. CSS only; no continuous JS loop, new save fields or reward changes.
+- 95 automated tests passed, including scene isolation and collection regression. Physical-device performance remains pending.

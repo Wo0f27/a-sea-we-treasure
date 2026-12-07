@@ -212,3 +212,13 @@ test('interactive seabed objects respond to taps and preserve collection counts'
  assert.equal(h.n('lagoon-count').textContent,0);assert.equal(h.n('lagoon-remaining').textContent,'6 to find');
  h.n('lagoon-spot-1-oyster-a').fire();await h.settled();assert.equal(h.n('lagoon-count').textContent,1);
 });
+
+test('scenic layers are decorative and do not change dive interactions',async()=>{
+ const h=harness('#dock',new Map(),false,fakeDb());await h.settled();
+ const markup=h.n('scene').innerHTML;
+ assert.match(markup,/class="lagoon-atmosphere" aria-hidden="true"/);
+ assert.match(markup,/lagoon-current far/);assert.match(markup,/lagoon-current near/);
+ assert.equal((markup.match(/<i style="--mx:/g)||[]).length,12);
+ h.n('lagoon-spot-1-oyster-a').fire();await h.settled();assert.equal(h.n('lagoon-count').textContent,1);
+ h.go('#workshop');assert.doesNotMatch(h.n('scene').innerHTML,/lagoon-atmosphere/);
+});

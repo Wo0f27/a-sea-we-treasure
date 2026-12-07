@@ -84,3 +84,6 @@
 
 ## v6.4.0 — Interactive seabed
 - Added seaweed, coral, pebbles and anemone reactions without altering oyster positions or saves. 94 automated tests passed.
+
+## v6.5.0 — Underwater atmosphere
+- Added soft sunlight, floating particles and layered current animation with reduced-motion accommodation. 95 automated tests passed.

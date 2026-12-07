@@ -1,5 +1,5 @@
-import {jewelrySvg} from './jewelry-render.mjs?v=6.4.0';
-import {jewelryLayout} from './jewelry-model.mjs?v=6.4.0';
+import {jewelrySvg} from './jewelry-render.mjs?v=6.5.0';
+import {jewelryLayout} from './jewelry-model.mjs?v=6.5.0';
 const jewelExportCheck=(ok,msg)=>{if(!ok)throw Error(msg);};
 const decimal=x=>Number(x.toFixed(6));
 export function makeExport(d,pearls,{background='transparent',frame='fitted',resolution=1600}={}){
