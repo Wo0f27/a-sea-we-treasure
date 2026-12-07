@@ -1,4 +1,4 @@
-import {COLORS, OVERTONES, SHAPES, SURFACES, SIZE_RANGE} from './pearl-catalog.mjs?v=6.6.0';
+import {COLORS, OVERTONES, SHAPES, SURFACES, SIZE_RANGE} from './pearl-catalog.mjs?v=6.7.0';
 
 const own=(obj,key)=>Object.hasOwn(obj,key);
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
