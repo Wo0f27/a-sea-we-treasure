@@ -1,5 +1,5 @@
 // Exploration state; outcomes fixed at collection and persisted by the app.
-import {generateShell} from './pearl-generator.mjs?v=6.3.0';
+import {generateShell} from './pearl-generator.mjs?v=6.4.0';
 export const LAGOON='shallow-lagoon';
 // Frozen pre-v6.1 layout for validating existing saves and backups.
 // The first visible oyster always uses slot 0 for the matched starter reward.
@@ -36,7 +36,8 @@ export function initialLagoon(seed=Math.floor(Math.random()*0x100000000)){return
 export function marineVisitors(round){
  return [
   {id:'jelly-a',kind:'jelly',x:90,y:16,key:round+'-jelly-a',phase:'ambient'},
-  {id:'crab-a',kind:'crab',x:50,y:50,key:round+'-crab-a',phase:'ambient'}
+  {id:'crab-a',kind:'crab',x:50,y:50,key:round+'-crab-a',phase:'ambient'},
+  ...[['kelp-a','kelp',13],['coral-a','coral',32],['stone-a','pebbles',68],['anemone-a','anemone',87]].map(([id,kind,x])=>({id,kind,x,y:50,key:round+'-'+id,phase:'ambient'}))
  ];
 }
 export const remainingShells=state=>state.spots.filter(s=>s.phase==='visible'||s.phase==='hidden').length;
@@ -45,7 +46,7 @@ export function tapSpot(state,key){
  const spot=state.spots.find(s=>s.key===key)||marineVisitors(state.round).find(s=>s.key===key);
  if(!spot)return result(state,'That spot belongs to an earlier dive.','ignored');
  if(spot.phase==='collected')return result(state,'This oyster is already in your basket.','ignored');
- if(spot.phase==='ambient')return result(state,{fish:'A little fish says hello with a splash of bubbles!',bubble:'Pop! A tiny bubble floats away.',star:'The starfish wiggles hello.',jelly:'The little jellyfish pulses and glows!',crab:'The little crab scuttles sideways and waves its claws!'}[spot.kind],'ambient');
+ if(spot.phase==='ambient')return result(state,{fish:'A little fish says hello with a splash of bubbles!',bubble:'Pop! A tiny bubble floats away.',star:'The starfish wiggles hello.',jelly:'The little jellyfish pulses and glows!',crab:'The little crab scuttles sideways and waves its claws!',kelp:'The seaweed sways in the current!',coral:'The coral releases tiny bubbles!',pebbles:'A little cloud of sand drifts away!',anemone:'The anemone curls up and opens again!'}[spot.kind],'ambient');
  const phase=spot.phase==='hidden'?'visible':'collected';
  const spots=state.spots.map(s=>s.key===key?{...s,phase}:s);
  if(phase==='visible')return result({...state,spots},'An oyster was hiding here! Tap it to collect.','uncover');
@@ -59,6 +60,6 @@ export function spotLabel(spot){
  if(spot.phase==='collected')return 'Collected oyster';
  if(spot.phase==='visible')return 'Collect oyster';
  if(spot.phase==='hidden')return spot.kind==='sand'?'Investigate sand mound':'Investigate seaweed';
- return {fish:'Say hello to fish',bubble:'Pop bubbles',star:'Tap starfish',jelly:'Say hello to jellyfish',crab:'Say hello to crab'}[spot.kind];
+ return {fish:'Say hello to fish',bubble:'Pop bubbles',star:'Tap starfish',jelly:'Say hello to jellyfish',crab:'Say hello to crab',kelp:'Brush the seaweed',coral:'Tap coral',pebbles:'Brush the pebbles',anemone:'Tap anemone'}[spot.kind];
 }
 export function basketLabel(n){return n+' unopened shell'+(n===1?'':'s');}

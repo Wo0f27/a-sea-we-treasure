@@ -105,3 +105,7 @@ The source root also serves the harbor directly but use the assembly to follow p
 - 92 automated tests passed, including repeated tap isolation, no storage transactions from visitor taps, stale visitor rejection, navigation/renewal and 1,812 layout/viewport checks for clear jellyfish and crab targets. All five labs remain byte-identical; no new save schema. Physical-phone testing pending. Next scoped milestone: v6.4 interactive vegetation and seabed objects.
 
 - Live desktop Chrome verified v6.3.0, existing Dive 3 with three unopened shells and five remaining oysters, both new creatures' tap messages, active crab-scuttle and jelly-pulse CSS animations, visible Goma and saved status, 78px jellyfish and 72px crab button dimensions, and the unchanged basket/remaining counts after both taps. Screenshot inspection showed both creatures within the water/ledge composition and no visible overlap. Physical-phone verification remains pending.
+
+## v6.4.0 — Interactive seabed
+- Four original, optional seabed decorations: swaying seaweed, bubbling coral, sandy pebbles and curling anemone. Native buttons and status feedback; reduced motion retains static feedback. Existing oyster hiding spots, rewards, save schema and practice labs are unchanged.
+- 94 automated tests passed including repeated reactions, narrow-width target spacing, stale keys and collection regressions. Physical phone testing pending.

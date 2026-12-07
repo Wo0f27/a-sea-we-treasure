@@ -122,3 +122,22 @@ test('jellyfish hitbox stays clear of fish envelopes and all old and generated d
   assert.ok(w>=crabSize&&ledge>=crabSize&&crab.y===50&&crab.x===50);
  }
 });
+
+test('four seabed objects react without changing saves, and fit narrow ledges',async()=>{
+ const {marineVisitors}=await import('./lagoon.mjs');
+ const state=initialLagoon(27);
+ const objects=marineVisitors(1).slice(1);
+ assert.equal(objects.length,5);
+ for(const obj of objects.slice(1)){
+  assert.ok(spotLabel(obj));assert.match(lagoonIcon(obj.kind),/<svg/);
+  for(let i=0;i<10;i++){const r=tapSpot(state,obj.key);assert.equal(r.state,state);assert.equal(r.kind,'ambient');assert.ok(r.message);}
+  assert.equal(tapSpot(startDive(state),obj.key).kind,'ignored');
+ }
+ for(const w of [278,333,450,560,656,718]){
+  const size=Math.max(44,Math.min(w*.16,w<600?60:72));
+  for(const [i,o] of objects.entries()){
+   assert.ok(o.x*w/100>=size/2&&(100-o.x)*w/100>=size/2);
+   for(const other of objects.slice(i+1))assert.ok(Math.abs(o.x-other.x)*w/100>=size);
+  }
+ }
+});

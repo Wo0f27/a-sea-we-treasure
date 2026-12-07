@@ -81,3 +81,6 @@
 ## v6.3.0 — Marine companions (2026-12-07)
 - Added original jellyfish and crab with distinct gentle tap reactions, reduced-motion feedback and Goma guidance. New visitors are presentation-only; the crab occupies a separate sandy ledge so existing oyster and fish paths remain unchanged.
 - 92 automated tests passed, including save-write isolation and geometry checks; all five labs retained. Physical-phone testing pending. See game/README.md.
+
+## v6.4.0 — Interactive seabed
+- Added seaweed, coral, pebbles and anemone reactions without altering oyster positions or saves. 94 automated tests passed.

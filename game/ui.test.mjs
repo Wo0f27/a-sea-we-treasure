@@ -203,3 +203,12 @@ test('crab and jellyfish give distinct feedback without saving or altering oyste
  assert.ok(n('lagoon-spot-1-jelly-a'));n('new-dive').fire();await h.settled();
  assert.ok(n('lagoon-spot-2-jelly-a'));assert.ok(n('lagoon-spot-2-crab-a'));assert.match(n('scene').innerHTML,/lagoon-count">1/);
 });
+
+test('interactive seabed objects respond to taps and preserve collection counts',async()=>{
+ const h=harness('#dock',new Map(),false,fakeDb());await h.settled();
+ for(const [id,copy] of [['kelp-a',/seaweed sways/],['coral-a',/coral releases/],['stone-a',/cloud of sand/],['anemone-a',/anemone curls/]]){
+  const target=h.n('lagoon-spot-1-'+id);target.fire();assert.match(h.n('lagoon-message').textContent,copy);assert.equal(target.attrs.react,true);
+ }
+ assert.equal(h.n('lagoon-count').textContent,0);assert.equal(h.n('lagoon-remaining').textContent,'6 to find');
+ h.n('lagoon-spot-1-oyster-a').fire();await h.settled();assert.equal(h.n('lagoon-count').textContent,1);
+});
