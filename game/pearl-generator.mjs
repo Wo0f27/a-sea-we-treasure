@@ -1,6 +1,6 @@
-import {COLORS,SHAPES} from './pearl-catalog.mjs?v=3.0.0';
+import {COLORS,SHAPES} from './pearl-catalog.mjs?v=4.0.0';
 export const RARITIES=['common','uncommon','rare','exceptional','legendary'];
-const variants=[
+export const VARIANTS=[
  [['freshwater','ivory','rose','round'],['freshwater','blush','silver','oval'],['akoya','snow_white','silver','round']],
  [['freshwater','peach','rose','drop'],['akoya','cream','golden','semi_round'],['freshwater','lavender','violet','button']],
  [['south_sea','champagne','golden','round'],['tahitian','charcoal','green','baroque'],['freshwater','seafoam','green','pear']],
@@ -14,8 +14,8 @@ export function generateShell(seed,round,slot){
  const shellType=starter?'cluster':typeRoll<.65?'standard':typeRoll<.95?'cluster':'treasure';
  const count=starter?3:shellType==='standard'?1:shellType==='cluster'?2+Math.floor(roll()*4):4+Math.floor(roll()*3);
  const matched=starter||count>1&&roll()<.65;
- const choose=()=>{const r=roll(),level=r<.45?0:r<.75?1:r<.92?2:r<.99?3:4;return {rarity:RARITIES[level],variant:variants[level][Math.floor(roll()*variants[level].length)],size:5+Math.floor(roll()*8)};};
- const shared=starter?{rarity:'common',variant:variants[0][0],size:7}:choose();
+ const choose=()=>{const r=roll(),level=r<.45?0:r<.75?1:r<.92?2:r<.99?3:4;return {rarity:RARITIES[level],variant:VARIANTS[level][Math.floor(roll()*VARIANTS[level].length)],size:5+Math.floor(roll()*8)};};
+ const shared=starter?{rarity:'common',variant:VARIANTS[0][0],size:7}:choose();
  const batchId='shell-'+round+'-'+slot;
  const rewards=Array.from({length:count},(_,i)=>{
   const {rarity,variant,size}=matched?shared:choose(),[family,bodyColor,overtone,shape]=variant;
