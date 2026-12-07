@@ -90,3 +90,8 @@
 
 ## v6.6.0 — Occasional marine encounters
 - Added optional rotating turtle, seahorse and school of fish encounters. 97 tests passed.
+
+## v6.7.0 — Additional diving locations
+- Added Coral Garden and Moonlit Grotto alongside Shallow Lagoon, with distinct palettes, resident creatures and encounter rotations. Choose a location before starting a new dive.
+- Shared basket, pearl generation and progression remain unchanged; legacy dives and backups remain valid. New regional dives persist the selected area in version 2 of the dive state.
+- 99 automated tests passed, including regional reactions and legacy/new backup round trips. Static Pages build succeeded. Physical-phone testing pending.

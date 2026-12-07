@@ -1,6 +1,13 @@
 // Exploration state; outcomes fixed at collection and persisted by the app.
-import {generateShell} from './pearl-generator.mjs?v=6.6.0';
+import {generateShell} from './pearl-generator.mjs?v=6.7.0';
 export const LAGOON='shallow-lagoon';
+export const DIVE_REGIONS=Object.freeze({
+ 'shallow-lagoon':{name:'Shallow Lagoon',description:'Sunlit sands and familiar little marine friends.'},
+ 'coral-garden':{name:'Coral Garden',description:'Warm pink reefs and bright, colorful marine life.'},
+ 'moonlit-grotto':{name:'Moonlit Grotto',description:'A quiet violet-blue cavern with soft glimmers of light.'}
+});
+export function diveRegion(state){return state.region||LAGOON;}
+
 // Frozen pre-v6.1 layout for validating existing saves and backups.
 // The first visible oyster always uses slot 0 for the matched starter reward.
 export const SPOTS=Object.freeze([
@@ -33,24 +40,25 @@ export function newDive(round,seed=0){
 }
 export function initialLagoon(seed=Math.floor(Math.random()*0x100000000)){return {version:1,seed:seed>>>0,round:1,spots:newDive(1,seed>>>0),shells:[],pearls:[],active:null};}
 // Presentation-only visitors: never serialized or used to generate rewards.
-export function marineVisitors(round){
+export function marineVisitors(round,region=LAGOON){
+ const resident=region==='coral-garden'?'turtle':region==='moonlit-grotto'?'seahorse':'jelly';
  return [
-  {id:'jelly-a',kind:'jelly',x:90,y:16,key:round+'-jelly-a',phase:'ambient'},
+  {id:resident+'-a',kind:resident,x:90,y:16,key:round+'-'+resident+'-a',phase:'ambient'},
   {id:'crab-a',kind:'crab',x:50,y:50,key:round+'-crab-a',phase:'ambient'},
   ...[['kelp-a','kelp',13],['coral-a','coral',32],['stone-a','pebbles',68],['anemone-a','anemone',87]].map(([id,kind,x])=>({id,kind,x,y:50,key:round+'-'+id,phase:'ambient'}))
  ];
 }
 // Every other dive holds a different friendly encounter. Derived from round,
 // not the reward RNG or save schema; returning to a dive retains its visitor.
-export function occasionalVisitor(round){
+export function occasionalVisitor(round,region=LAGOON){
  if(round%2!==0)return null;
- const kinds=['turtle','seahorse','school'],kind=kinds[(round/2-1)%kinds.length];
+ const kinds=['turtle','seahorse','school'],kind=kinds[(round/2-1+(region==='coral-garden'?1:region==='moonlit-grotto'?2:0))%kinds.length];
  return {id:'guest-'+kind,kind,x:50,y:50,key:round+'-guest-'+kind,phase:'ambient'};
 }
 export const remainingShells=state=>state.spots.filter(s=>s.phase==='visible'||s.phase==='hidden').length;
 const result=(state,message,kind)=>({state,message,kind});
 export function tapSpot(state,key){
- const spot=state.spots.find(s=>s.key===key)||marineVisitors(state.round).find(s=>s.key===key)||[occasionalVisitor(state.round)].find(s=>s?.key===key);
+ const spot=state.spots.find(s=>s.key===key)||marineVisitors(state.round,diveRegion(state)).find(s=>s.key===key)||[occasionalVisitor(state.round,diveRegion(state))].find(s=>s?.key===key);
  if(!spot)return result(state,'That spot belongs to an earlier dive.','ignored');
  if(spot.phase==='collected')return result(state,'This oyster is already in your basket.','ignored');
  if(spot.phase==='ambient')return result(state,{fish:'A little fish says hello with a splash of bubbles!',bubble:'Pop! A tiny bubble floats away.',star:'The starfish wiggles hello.',jelly:'The little jellyfish pulses and glows!',crab:'The little crab scuttles sideways and waves its claws!',kelp:'The seaweed sways in the current!',coral:'The coral releases tiny bubbles!',pebbles:'A little cloud of sand drifts away!',anemone:'The anemone curls up and opens again!',turtle:'The sea turtle paddles a friendly hello!',seahorse:'The seahorse twirls its tiny tail!',school:'The shimmering school scatters and gathers again!'}[spot.kind],'ambient');
@@ -62,7 +70,11 @@ export function tapSpot(state,key){
  const next={...state,spots,shells:[...state.shells,shell]};
  return result(next,remainingShells(next)===0?'You found every oyster here! Explore again whenever you like.':'A little oyster joins your basket!','collect');
 }
-export function startDive(state){return {...state,round:state.round+1,spots:newDive(state.round+1,state.seed)};}
+export function startDive(state,region=diveRegion(state)){
+ if(!Object.hasOwn(DIVE_REGIONS,region))throw Error('Unknown diving location.');
+ const location=state.version===2||region!==LAGOON?{version:2,region}:{};
+ return {...state,...location,round:state.round+1,spots:newDive(state.round+1,state.seed)};
+}
 export function spotLabel(spot){
  if(spot.phase==='collected')return 'Collected oyster';
  if(spot.phase==='visible')return 'Collect oyster';

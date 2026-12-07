@@ -182,3 +182,17 @@ main{padding-top:24px;padding-bottom:15px}.eyebrow{margin:0 0 7px;color:#57817d;
 .lagoon-spot.react:is(.turtle,.seahorse,.school)::after{content:'✧';position:absolute;top:0;right:0;color:#fff5df;animation:visitor-sparkle 1s ease-out forwards;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.lagoon-spot.react:is(.turtle,.seahorse,.school)::after{opacity:1}}
 :root[data-reduce-motion=true] .lagoon-spot.react:is(.turtle,.seahorse,.school)::after{opacity:1}
+
+/* v6.7: destination picker and scenery variants; identical safe hitbox grid. */
+.dive-picker{display:flex;align-items:center;flex-wrap:wrap;gap:9px 14px;margin:0 0 14px;padding:12px 16px;background:#f6fbf4;border:1px solid #d5e6df;border-radius:14px;color:#285e67}
+.dive-picker label{font-weight:800;font-size:13px}
+.dive-picker select{min-height:44px;max-width:100%;flex:1 1 170px;font:inherit;color:#285e67;border:1px solid #a7c9bd;border-radius:9px;background:#fffdf6;padding:8px}
+.dive-picker small{flex:1 1 100%;font-size:12px}
+.region-coral-garden .lagoon-water>img{filter:hue-rotate(325deg) saturate(1.35)}
+.region-coral-garden .lagoon-seabed{background:linear-gradient(#e4c3b4,#eddbc2)}
+.region-coral-garden .lagoon-atmosphere::before{content:'';position:absolute;inset:28% 0 0;background:radial-gradient(ellipse at 8% 72%,#e7a4a8aa 0 9%,transparent 9.5%),radial-gradient(ellipse at 95% 68%,#e99cbea0 0 13%,transparent 13.5%);pointer-events:none}
+.region-moonlit-grotto .lagoon-water>img{filter:hue-rotate(40deg) brightness(.72) saturate(.85)}
+.region-moonlit-grotto .lagoon-atmosphere::before{content:'';position:absolute;inset:0;background:linear-gradient(130deg,#4b477b85,transparent 38%,transparent 72%,#4b477b85);pointer-events:none}
+.region-moonlit-grotto .lagoon-seabed{background:linear-gradient(#a9a7bc,#c4b9c2)}
+.region-moonlit-grotto .lagoon-light{opacity:.45}
+.region-moonlit-grotto .lagoon-encounter{background:linear-gradient(150deg,#d3c6e0,#849fc6)}

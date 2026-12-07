@@ -93,3 +93,20 @@ test('procedural backups accept only the complete seeded or legacy layout, not m
   const tampered=structuredClone(fresh);mutate(tampered);assert.throws(()=>validateSave(tampered));
  }
 });
+
+test('regional dives preserve legacy rewards and round-trip new location data',()=>{
+ const old=sample(), legacy=parseBackup(exportBackup(old));
+ assert.equal(legacy.state.version,1);
+ const regional=startDive(old.state,'coral-garden');
+ const plain=startDive(old.state);
+ assert.deepEqual(regional.spots,plain.spots);
+ assert.deepEqual(regional.shells,plain.shells);
+ assert.deepEqual(regional.pearls,plain.pearls);
+ const next=collect(regional), control=collect(plain);
+ assert.deepEqual(next.shells,control.shells);
+ const record=snapshot(old,next,old.favorites,old.preferences);
+ assert.deepEqual(parseBackup(exportBackup(record)),record);
+ assert.throws(()=>validateSave({...record,state:{...next,region:'unknown'}}));
+ assert.throws(()=>startDive(next,'unknown'));
+ assert.equal(startDive(next,'shallow-lagoon').region,'shallow-lagoon');
+});

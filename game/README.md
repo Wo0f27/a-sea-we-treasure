@@ -117,3 +117,6 @@ The source root also serves the harbor directly but use the assembly to follow p
 ## v6.6.0 — Occasional marine encounters
 - Alternating dives feature a turtle, seahorse or passing school of fish in rotation. Each has a tap reaction and dedicated encounter nook; the other dives remain unchanged. No timed pressure, new rewards, RNG changes or saved fields. Reduced motion retains static feedback.
 - 97 automated tests passed, including rotation across 24 dives, stale keys, route re-entry and unchanged collection. Physical-device testing pending.
+
+## v6.7.0 — Diving locations
+- Select Shallow Lagoon, Coral Garden or Moonlit Grotto, then Explore again. Locations differ in visual atmosphere and marine residents, not pearl odds; all use the shared basket and deterministic rewards. The selected area is saved with the dive. 99 tests passed.

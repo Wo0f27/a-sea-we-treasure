@@ -1,8 +1,8 @@
 // Production save schema v3 (legacy v1/v2 migrate on read). Freeze generator v1 semantics for future migrations.
-import {initialLagoon,newDive,legacyDive} from './lagoon.mjs?v=6.6.0';
-import {generateShell,RARITIES,VARIANTS} from './pearl-generator.mjs?v=6.6.0';
-import {validatePreferences} from './world.mjs?v=6.6.0';
-import {emptyJewelry,validateJewelry} from './jewelry-model.mjs?v=6.6.0';
+import {initialLagoon,newDive,legacyDive,DIVE_REGIONS} from './lagoon.mjs?v=6.7.0';
+import {generateShell,RARITIES,VARIANTS} from './pearl-generator.mjs?v=6.7.0';
+import {validatePreferences} from './world.mjs?v=6.7.0';
+import {emptyJewelry,validateJewelry} from './jewelry-model.mjs?v=6.7.0';
 const guard=(ok,message)=>{if(!ok)throw Error(message);};
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const keys=(x,ks)=>object(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));
@@ -24,7 +24,7 @@ export function validateSave(raw){
  }
  guard(keys(raw,['schemaVersion','revision','state','favorites','discoveries','preferences','jewelry'])&&int(raw.revision,0,Number.MAX_SAFE_INTEGER-1),'Invalid save record.');
  const s=raw.state;
- guard(keys(s,['version','seed','round','spots','shells','pearls','active'])&&s.version===1&&int(s.seed,0,4294967295)&&int(s.round,1,1000000),'Invalid lagoon counters.');
+ guard(((s?.version===1&&keys(s,['version','seed','round','spots','shells','pearls','active']))||(s?.version===2&&keys(s,['version','seed','round','spots','shells','pearls','active','region'])&&Object.hasOwn(DIVE_REGIONS,s.region)))&&int(s.seed,0,4294967295)&&int(s.round,1,1000000),'Invalid lagoon counters.');
  guard(Array.isArray(s.shells)&&Array.isArray(s.pearls)&&Array.isArray(s.spots)&&Array.isArray(raw.favorites)&&Array.isArray(raw.discoveries),'Invalid collections.');
  guard(s.shells.length<=s.round*6&&unique(s.shells.map(x=>x?.id)),'Duplicate or excessive shells.');
  const shellMap=new Map(),expectedPearls=new Map();

@@ -21,8 +21,8 @@
 | v6.4 | Interactive vegetation and seabed objects | Owner authorized; implemented |
 | v6.5 | Underwater lighting, particles and parallax | Owner authorized; implemented |
 | v6.6 | Occasional visitors and environmental events | Owner authorized; implemented |
-| v6.7 | Additional diving locations | Next; pending owner review |
-| v6.8 | Optional ambient audio and effects | Proposed |
+| v6.7 | Additional diving locations | Owner authorized; implemented |
+| v6.8 | Optional ambient audio and effects | Next; pending owner review |
 | v6.9 | Mobile performance and polish | Proposed |
 | v7 | Advanced customization, Creative Mode, gallery/export | Pending |
 | v8 | Fishing and further environments, if needed | Pending |

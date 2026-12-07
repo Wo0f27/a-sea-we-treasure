@@ -159,3 +159,16 @@ test('occasional visitors rotate every other dive without altering state or rewa
   state=startDive(state);
  }
 });
+
+test('each diving location has a resident and region-dependent occasional encounters',async()=>{
+ const {marineVisitors,occasionalVisitor,diveRegion}=await import('./lagoon.mjs');
+ const base=initialLagoon(42);
+ for(const [region,kind] of [[LAGOON,'jelly'],['coral-garden','turtle'],['moonlit-grotto','seahorse']]){
+  const s=startDive(base,region),resident=marineVisitors(s.round,region)[0];
+  assert.equal(diveRegion(s),region);assert.equal(resident.kind,kind);
+  assert.equal(tapSpot(s,resident.key).state,s);
+  assert.equal(tapSpot(s,resident.key).kind,'ambient');
+  assert.equal(tapSpot(s,occasionalVisitor(s.round,region).key).kind,'ambient');
+ }
+ assert.equal(new Set([LAGOON,'coral-garden','moonlit-grotto'].map(r=>occasionalVisitor(2,r).kind)).size,3);
+});
