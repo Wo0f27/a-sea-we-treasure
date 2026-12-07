@@ -25,11 +25,11 @@ export const TUTORIALS=Object.freeze({
   ['Discover and favorite','Tap the heart on any pearl to favorite it. Discovery catalog groups the varieties you have found.'],
   ['Keep a backup','Download a backup or show its JSON text. Validate a backup before confirming restore. Your previous saved copy stays available for recovery.']
  ]},
- atelier:{greeting:'My favorite part! Let’s turn those lovely pearls into something you can keep.',title:'Let’s make jewelry!',intro:'The separate atelier preview lets you practice with sample pearls.',steps:[
-  ['Pick your base','Tap Try the jewelry preview, then Base to choose a bracelet or necklace and a metal finish.'],
-  ['Add and arrange pearls','In Pearls, tap a sample to add it. Select a pearl on the preview or strip to replace, move, rotate or remove it.'],
-  ['Fine-tune your design','Arrange adjusts the length, gap and spacing. Undo and redo let you experiment without losing your previous design.'],
-  ['Keep your creation','In Export, prepare a PNG or SVG, then choose Download image or Open image. Download design keeps an editable file, separate from a picture.']
+ atelier:{greeting:'My favorite part! Let’s turn those lovely pearls into something you can keep.',title:'Let’s make jewelry!',intro:'Your collected pearls are yours to turn into jewelry.',steps:[
+  ['Pick your base','Start a new design, then choose a bracelet or necklace and a metal finish.'],
+  ['Add and arrange pearls','Tap an available collected pearl to add it. Select a pearl on the preview or strip to move, rotate or remove it.'],
+  ['Fine-tune your design','Change the length, gap and arrangement. Save jewelry to keep the piece; canceling a draft leaves any saved piece unchanged.'],
+  ['Keep your creation','Prepare a PNG or SVG, then choose Download image or Open image. Saved pieces can be edited; the Archive backup includes your jewelry.']
  ]}
 });
 export function getTutorial(route){return Object.hasOwn(TUTORIALS,route)?TUTORIALS[route]:TUTORIALS.harbor;}

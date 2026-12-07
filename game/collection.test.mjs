@@ -17,7 +17,7 @@ test('production backup round trips exact shell phases, seeded outcomes, favorit
 });
 test('reject invalid, foreign, unknown, duplicate, tampered and inconsistent backups before writing',()=>{
  const r=sample(),mutations=[
-  x=>x.schemaVersion=2,x=>x.state.seed=-1,x=>x.state.spots[0].phase='visible',x=>x.state.shells[0].rewards[0].spec.sizeMm=99,
+  x=>x.schemaVersion=999,x=>x.state.seed=-1,x=>x.state.spots[0].phase='visible',x=>x.state.shells[0].rewards[0].spec.sizeMm=99,
   x=>x.state.pearls.push(x.state.pearls[0]),x=>x.state.pearls.pop(),x=>x.state.pearls[0].rarity='legendary',
   x=>x.favorites.push('missing'),x=>x.favorites.push(x.favorites[0]),x=>x.discoveries=[],x=>x.state.active=null,
   x=>x.state.shells.push(x.state.shells[0]),x=>x.preferences.extra=true,x=>x.state.shells[0].slot=6
@@ -61,4 +61,10 @@ test('write failures and invalid restores retain previous records; verified rest
 test('production DB name separate from lab, missing or denied factory rejects non-destructively',async()=>{
  assert.equal(DB_NAME,'a-sea-we-treasure-production');await assert.rejects(openDatabase(null),/unavailable/);
  await assert.rejects(openDatabase({open(){throw Error('denied');}}),/denied/);
+});
+
+test('v4 migration retains exact specimens, preferences and revision; damaged legacy is rejected',()=>{
+ const original=sample(),{jewelry,...legacy}=original;legacy.schemaVersion=1;legacy.revision=22;
+ const migrated=validateSave(legacy);assert.equal(migrated.schemaVersion,2);assert.equal(migrated.revision,22);assert.deepEqual(migrated.state,legacy.state);assert.deepEqual(migrated.favorites,legacy.favorites);assert.deepEqual(migrated.jewelry,jewelry);
+ legacy.state.pearls[0].spec.sizeMm=99;assert.throws(()=>validateSave(legacy));
 });

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {fakeDb} from '../prototypes/prl-p04/test-db.mjs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const source=['world.mjs','icons.mjs','tutorial.mjs','pearl-catalog.mjs','pearl-generator.mjs','pearl-renderer.mjs','lagoon.mjs','lagoon-art.mjs','workshop.mjs','workshop-art.mjs','collection.mjs','save-store.mjs','app.mjs'].map(p=>readFileSync(new URL(p,import.meta.url),'utf8').replace(/^import .*?;\n/gm,'').replace(/^export /gm,'')).join('\n');
+const source=['world.mjs','icons.mjs','tutorial.mjs','pearl-catalog.mjs','pearl-generator.mjs','pearl-renderer.mjs','lagoon.mjs','lagoon-art.mjs','workshop.mjs','workshop-art.mjs','jewelry-geometry.mjs','jewelry-model.mjs','jewelry-render.mjs','jewelry-export.mjs','atelier-ui.mjs','collection.mjs','save-store.mjs','app.mjs'].map(p=>readFileSync(new URL(p,import.meta.url),'utf8').replace(/^import .*?;\n/gm,'').replace(/^export /gm,'')).join('\n');
 // Event wiring harness only. It does not perform CSS viewport or real browser rendering.
 function harness(hash='',saved=new Map(),blocked=false,db=null){
  const elements=new Map(),events={};let scrolls=0;
@@ -131,4 +131,18 @@ test('storage failure and stale tab surface warning and do not overwrite committ
  b.n('lagoon-spot-1-oyster-b').fire();await b.settled();assert.equal(b.n('save-status').dataset.state,'warning');assert.match(b.n('save-status').textContent,/another tab/);
  db.failNext();a.n('lagoon-spot-1-oyster-c').fire();await a.settled();assert.equal(a.n('save-status').dataset.state,'warning');
  const c=harness('#dock',new Map(),false,db);await c.settled();assert.match(c.n('scene').innerHTML,/lagoon-count">1/);assert.equal(c.n('lagoon-spot-1-oyster-a').disabled,true);
+});
+
+test('atelier UI adds actual collected pearls, persists draft, saves piece and returns pearls on confirmed dismantle',async()=>{
+ const db=fakeDb(),a=harness('#dock',new Map(),false,db);await a.settled();
+ a.n('lagoon-spot-1-oyster-a').fire();a.go('#workshop');for(let i=0;i<3;i++)a.n('shell-action').fire();await a.settled();
+ a.go('#atelier');a.n('jewel-new').fire();const add=id=>a.n('jewel-inventory').fire('click',{target:{closest:()=>({dataset:{jewelAdd:id}})}});
+ add('pearl-1-0-0');add('pearl-1-0-1');assert.equal(a.n('jewel-count').textContent,'2 pearls');assert.match(a.n('jewel-preview').innerHTML,/bracelet preview/);
+ a.n('jewel-type').value='necklace';a.n('jewel-type').fire('change');a.n('jewel-pendant').fire();await a.settled();
+ a.go('#archive');assert.match(a.n('archive-grid').innerHTML,/Reserved/);
+ const b=harness('#atelier',new Map(),false,db);await b.settled();assert.equal(b.n('jewel-count').textContent,'2 pearls');assert.match(b.n('jewel-preview').innerHTML,/necklace preview/);
+ b.n('jewel-save').fire();await b.settled();assert.match(b.n('jewel-message').textContent,/saved/);assert.match(b.n('jewel-saved').innerHTML,/My little treasure/);
+ b.go('#archive');assert.match(b.n('archive-grid').innerHTML,/Assigned/);b.go('#atelier');
+ b.n('jewel-saved').fire('click',{target:{closest:()=>({dataset:{jewelDelete:'piece-1'}})}});assert.equal(b.n('jewel-confirm').hidden,false);
+ b.n('jewel-confirm-delete').fire();await b.settled();assert.match(b.n('jewel-saved').innerHTML,/No saved jewelry/);b.go('#archive');assert.doesNotMatch(b.n('archive-grid').innerHTML,/Assigned|Reserved/);
 });

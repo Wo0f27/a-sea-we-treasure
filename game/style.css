@@ -54,3 +54,20 @@ main{padding-top:24px;padding-bottom:15px}.eyebrow{margin:0 0 7px;color:#57817d;
 .archive-filters select:focus-visible,.archive-backup textarea:focus-visible{outline:3px solid #b96c52;outline-offset:2px}
 @media(max-width:760px){.archive-layout{grid-template-columns:minmax(0,1fr);gap:9px}.archive-main,.archive-backup{padding:12px;border-radius:15px}.archive-side{gap:9px}.archive-summary>div{padding:8px 6px}.archive-summary .eyebrow{font-size:8px}.archive-summary h2{font-size:20px}.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.archive-tile{padding:9px}.archive-pearl-art{width:68px;height:68px}.archive-links>*{padding-inline:6px}.save-status{font-size:11px;margin-bottom:8px}}
 @media(max-width:360px){.archive-filters{padding:8px;gap:6px}.archive-summary h2{font-size:17px}.archive-tile strong{font-size:12px}.archive-grid{gap:5px}.archive-tile{padding:8px}.archive-links>*{font-size:12px}}
+
+/* v5: touch-friendly Jewelry Atelier */
+.atelier-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.atelier-work,.atelier-panel{border:1px solid #d4e5df;background:#fffdf6;border-radius:24px;padding:clamp(12px,2.5vw,24px);min-width:0}
+.atelier-side{display:grid;gap:1rem;min-width:0}.atelier-preview-card{background:#eaf4ef;border:1px solid #ccdfd8;border-radius:18px;padding:12px}
+.atelier-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.atelier-preview-heading h2{overflow-wrap:anywhere}
+.jewel-preview{height:clamp(190px,36vw,360px);display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse,#fffdf6,#edf4ec);border-radius:14px;padding:12px;}
+.jewel-preview>svg{width:100%;height:100%;max-width:100%;max-height:100%}.jewel-preview p{text-align:center;max-width:25ch}
+.jewel-strip{display:flex;gap:7px;overflow-x:auto;padding:8px 0;min-width:0}.jewel-strip button{flex:0 0 60px;display:grid;justify-items:center}.jewel-strip svg{width:40px;height:40px}.jewel-strip button[aria-pressed=true]{background:#cbded6;outline:2px solid #408b82}
+.jewel-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.jewel-actions button,.jewel-actions a,.jewel-strip button,.jewel-inventory button,.atelier-panel>button{min-height:44px;border-radius:12px;padding:9px 12px}
+.jewel-actions button:not([class]),.jewel-strip button,.jewel-inventory button{border:1px solid #ccdfd8;background:#f8faf3;color:#315c62;font:inherit;cursor:pointer}
+.jewel-setting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.atelier-layout label{display:grid;gap:5px;font-size:.9rem;font-weight:600;min-width:0}.atelier-layout select,.atelier-layout input{border:1px solid #c9dbd4;border-radius:10px;min-height:44px;padding:8px;color:#315c62;background:#fffdf6;font:inherit;width:100%;min-width:0}
+.jewel-inventory{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:8px}.jewel-inventory button{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:.85rem;gap:4px;min-width:0;overflow-wrap:anywhere}.jewel-inventory svg{width:60px;height:60px}
+.atelier-message{min-height:1.5em;color:#315c62}.saved-jewel{border-bottom:1px solid #d4e5df;padding:12px 0;display:grid;gap:4px;overflow-wrap:anywhere}.saved-jewel>span{font-size:.85rem}.atelier-save{padding-top:8px;border-top:1px solid #d4e5df}.atelier-panel img{max-width:100%;max-height:250px;object-fit:contain;background:#e7eeea;border-radius:12px}.atelier-layout [hidden]{display:none!important}
+@media(max-width:760px){.atelier-layout{grid-template-columns:minmax(0,1fr)}.jewel-preview{height:220px}.atelier-preview-card{position:sticky;top:0;z-index:2;box-shadow:0 4px 10px #345a5215}.jewel-actions button,.jewel-actions a{flex:1 1 auto}.jewel-strip button{flex:0 0 56px}.jewel-inventory{grid-template-columns:repeat(2,minmax(0,1fr))}.jewel-setting-grid{gap:8px}.atelier-layout h2{font-size:1.25rem}}
+@media(max-width:380px){.jewel-preview{height:175px}.atelier-preview-card{padding:8px}.jewel-actions{gap:5px}.jewel-actions button{padding:7px 8px;font-size:.85rem}}
