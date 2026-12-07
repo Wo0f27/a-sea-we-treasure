@@ -1,4 +1,4 @@
-import {pearlSvg} from './pearl-renderer.mjs?v=3.0.0';
+import {pearlSvg} from './pearl-renderer.mjs?v=4.0.0';
 // Adapted original P03 shell artwork. Each pearl uses the shared production renderer.
 export function workshopArt(shell){
  const stage=shell?.stage||'closed',opened=stage==='revealed'||stage==='collected';

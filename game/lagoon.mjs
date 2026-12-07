@@ -1,5 +1,5 @@
-// Session-only exploration; outcomes fixed at collection, durable storage arrives in v4.
-import {generateShell} from './pearl-generator.mjs?v=3.0.0';
+// Exploration state; outcomes fixed at collection and persisted by the app.
+import {generateShell} from './pearl-generator.mjs?v=4.0.0';
 export const LAGOON='shallow-lagoon';
 // Six collectible positions deliberately separated for 320px portrait touch layouts.
 // The first visible oyster always uses slot 0 for the matched starter reward.

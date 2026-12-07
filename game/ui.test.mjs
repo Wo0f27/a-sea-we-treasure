@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {fakeDb} from '../prototypes/prl-p04/test-db.mjs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const source=['world.mjs','icons.mjs','tutorial.mjs','pearl-catalog.mjs','pearl-generator.mjs','pearl-renderer.mjs','lagoon.mjs','lagoon-art.mjs','workshop.mjs','workshop-art.mjs','app.mjs'].map(p=>readFileSync(new URL(p,import.meta.url),'utf8').replace(/^import .*?;\n/gm,'').replace(/^export /gm,'')).join('\n');
+const source=['world.mjs','icons.mjs','tutorial.mjs','pearl-catalog.mjs','pearl-generator.mjs','pearl-renderer.mjs','lagoon.mjs','lagoon-art.mjs','workshop.mjs','workshop-art.mjs','collection.mjs','save-store.mjs','app.mjs'].map(p=>readFileSync(new URL(p,import.meta.url),'utf8').replace(/^import .*?;\n/gm,'').replace(/^export /gm,'')).join('\n');
 // Event wiring harness only. It does not perform CSS viewport or real browser rendering.
-function harness(hash='',saved=new Map(),blocked=false){
+function harness(hash='',saved=new Map(),blocked=false,db=null){
  const elements=new Map(),events={};let scrolls=0;
  class El{
   constructor(id=''){this.id=id;this.attrs={};this.listeners={};this.dataset={};this.hidden=false;this.checked=false;this.disabled=false;this.open=false;this.isConnected=true;this.links=[];this.classList={add:k=>this.attrs[k]=true,remove:k=>delete this.attrs[k]};}
@@ -21,9 +22,9 @@ function harness(hash='',saved=new Map(),blocked=false){
  for(const [,id] of html.matchAll(/ id="([^"]+)"/g))elements.set(id,new El(id));
  const n=id=>elements.get(id);n('settings-panel').hidden=true;
  const document={getElementById:n,documentElement:new El(),querySelector:()=>new El(),querySelectorAll:()=>[],title:''};
- const location={hash},window={location,history:{replaceState(_a,_b,h){location.hash=h;}},scrollTo(){scrolls++;},addEventListener(k,fn){events[k]=fn;},get localStorage(){if(blocked)throw Error('blocked');return {getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)};}};
- vm.runInNewContext(source,{document,window,console});
- return {n,document,window,saved,scrolls:()=>scrolls,go:h=>{location.hash=h;events.hashchange();}};
+ const location={hash},window={indexedDB:db?{open(){const request={result:db};queueMicrotask(()=>request.onsuccess());return request;}}:undefined,location,history:{replaceState(_a,_b,h){location.hash=h;}},scrollTo(){scrolls++;},addEventListener(k,fn){events[k]=fn;},get localStorage(){if(blocked)throw Error('blocked');return {getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)};}};
+ vm.runInNewContext(source,{document,window,console,structuredClone});
+ return {n,document,window,saved,settled:async()=>{for(let i=0;i<100&&n('save-status').dataset.state==='busy';i++)await new Promise(r=>setImmediate(r));assert.notEqual(n('save-status').dataset.state,'busy');},scrolls:()=>scrolls,go:h=>{location.hash=h;events.hashchange();}};
 }
 test('harbor map, cards and guide navigate all five routes and canonicalize invalid hashes',()=>{
  const {n,document,window,go,scrolls}=harness('#typo');assert.equal(window.location.hash,'#harbor');assert.equal(document.title,'A Sea We Treasure');assert.match(n('scene').innerHTML,/harbor\.svg/);
@@ -70,7 +71,7 @@ test('integrated lagoon collects by single tap, uncovers, retains basket across 
  oyster.fire();assert.equal(n('lagoon-count').textContent,1);
  sand.fire();assert.equal(sand.attrs['aria-label'],'Collect oyster');assert.equal(n('lagoon-count').textContent,1);
  sand.fire();assert.equal(n('lagoon-count').textContent,2);assert.match(n('lagoon-remaining').textContent,/4 to find/);
- go('#workshop');assert.match(n('scene').innerHTML,/2 unopened shells/);assert.match(n('scene').innerHTML,/Session-only treasures/);
+ go('#workshop');assert.match(n('scene').innerHTML,/2 unopened shells/);assert.match(n('scene').innerHTML,/Your treasure book keeps/);
  go('#harbor');assert.match(n('scene').innerHTML,/2 unopened shells waiting/);
  go('#dock');assert.match(n('scene').innerHTML,/lagoon-count">2/);assert.equal(n('lagoon-spot-1-oyster-a').disabled,true);
  n('new-dive').fire();assert.ok(n('new-dive').focused);assert.match(n('scene').innerHTML,/Dive 2/);assert.match(n('scene').innerHTML,/lagoon-count">2/);
@@ -93,12 +94,41 @@ test('integrated workshop opens three stages, preserves reveal on navigation, co
  n('shell-action').fire();assert.equal(n('shell-action').disabled,true);assert.equal(n('workshop-pearls').textContent,'3 pearls');assert.equal(n('workshop-count').textContent,'1 unopened shell');assert.ok(n('next-shell').focused);
  assert.match(n('pearl-tray').innerHTML,/Ivory round pearl/);n('shell-action').fire();assert.equal(n('workshop-pearls').textContent,'3 pearls');
  n('next-shell').fire();assert.equal(n('workshop-title').textContent,'A little surprise awaits');assert.ok(n('shell-action').focused);
- go('#dock');assert.match(n('scene').innerHTML,/lagoon-count">1/);go('#archive');assert.match(n('scene').innerHTML,/3 pearls discovered this visit/);
+ go('#dock');assert.match(n('scene').innerHTML,/lagoon-count">1/);go('#archive');assert.equal(n('archive-count').textContent,'3 pearls');
  assert.equal(saved.size,0);
 });
-test('empty workshop and depleted basket are safe, and a reload resets session state only',()=>{
+test('empty workshop and depleted basket are safe in storage-denied session fallback',()=>{
  const {n,go,saved}=harness('#workshop');assert.equal(n('shell-action').disabled,true);assert.equal(n('next-shell').disabled,true);assert.match(n('pearl-tray').innerHTML,/will appear/);
  go('#dock');n('lagoon-spot-1-oyster-a').fire();go('#workshop');for(let i=0;i<3;i++)n('shell-action').fire();assert.equal(n('workshop-count').textContent,'0 unopened shells');assert.equal(n('next-shell').disabled,true);assert.equal(n('tray-summary').textContent,'3 pearls');
  go('#dock');n('new-dive').fire();n('lagoon-spot-2-oyster-a').fire();go('#workshop');assert.equal(n('workshop-title').textContent,'A little surprise awaits');assert.equal(n('tray-summary').textContent,'3 pearls');
  const reset=harness('#workshop',saved);assert.equal(reset.n('tray-summary').textContent,'0 pearls');assert.equal(reset.n('shell-action').disabled,true);
+});
+
+
+test('production app saves, reloads partial openings, collects once, and favorites persist',async()=>{
+ const db=fakeDb(),a=harness('#dock',new Map(),false,db);await a.settled();assert.equal(a.n('save-status').dataset.state,'saved');
+ a.n('lagoon-spot-1-oyster-a').fire();a.go('#workshop');a.n('shell-action').fire();await a.settled();
+ const b=harness('#workshop',new Map(),false,db);await b.settled();assert.match(b.n('shell-tap-label').textContent,/reveal/);
+ b.n('shell-action').fire();await b.settled();
+ const c=harness('#workshop',new Map(),false,db);await c.settled();assert.equal(c.n('workshop-title').textContent,'You found 3 pearls!');
+ c.n('shell-action').fire();await c.settled();c.go('#archive');assert.equal(c.n('archive-count').textContent,'3 pearls');assert.equal(c.n('catalog-count').textContent,'1 / 13');
+ c.n('archive-grid').fire('click',{target:{closest:()=>({id:'favorite-pearl-1-0-0'})}});await c.settled();assert.equal(c.n('favorite-count').textContent,1);
+ const d=harness('#archive',new Map(),false,db);await d.settled();assert.equal(d.n('favorite-count').textContent,1);d.n('archive-favorite').checked=true;d.n('archive-favorite').fire('change');assert.match(d.n('archive-results').textContent,/1 matching/);
+ d.n('archive-clear').fire();d.n('archive-catalog').fire();assert.match(d.n('archive-results').textContent,/1 discovered/);
+});
+test('restore UI validates first, blocks invalid JSON, then replaces only on explicit confirm; previous save recoverable',async()=>{
+ const db=fakeDb(),h=harness('#archive',new Map(),false,db);await h.settled();h.n('backup-text').fire();const empty=h.n('backup-input').value;
+ h.go('#dock');h.n('lagoon-spot-1-oyster-a').fire();h.go('#workshop');for(let i=0;i<3;i++)h.n('shell-action').fire();await h.settled();h.go('#archive');
+ h.n('backup-input').value='bad';h.n('backup-input').fire('input');h.n('backup-validate').fire();assert.equal(h.n('restore-confirm').disabled,true);assert.equal(h.n('archive-count').textContent,'3 pearls');
+ h.n('backup-input').value=empty;h.n('backup-validate').fire();assert.equal(h.n('restore-confirm').disabled,false);assert.equal(h.n('archive-count').textContent,'3 pearls');
+ h.n('restore-confirm').fire();await h.settled();assert.equal(h.n('archive-count').textContent,'0 pearls');
+ h.n('backup-recover').fire();await new Promise(r=>setImmediate(r));assert.match(h.n('backup-message').textContent,/Valid backup: 3 pearls/);
+ h.n('restore-confirm').fire();await h.settled();assert.equal(h.n('archive-count').textContent,'3 pearls');
+});
+test('storage failure and stale tab surface warning and do not overwrite committed rewards',async()=>{
+ const db=fakeDb(),a=harness('#dock',new Map(),false,db);await a.settled();const b=harness('#dock',new Map(),false,db);await b.settled();
+ a.n('lagoon-spot-1-oyster-a').fire();await a.settled();
+ b.n('lagoon-spot-1-oyster-b').fire();await b.settled();assert.equal(b.n('save-status').dataset.state,'warning');assert.match(b.n('save-status').textContent,/another tab/);
+ db.failNext();a.n('lagoon-spot-1-oyster-c').fire();await a.settled();assert.equal(a.n('save-status').dataset.state,'warning');
+ const c=harness('#dock',new Map(),false,db);await c.settled();assert.match(c.n('scene').innerHTML,/lagoon-count">1/);assert.equal(c.n('lagoon-spot-1-oyster-a').disabled,true);
 });

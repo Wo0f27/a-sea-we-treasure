@@ -8,7 +8,7 @@ import {LOCATIONS,DESTINATIONS} from './world.mjs';
 test('Pages build contains every relative entry, art file and preserved prototype destination',async()=>{
  const out=await mkdtemp(join(tmpdir(),'sea-we-treasure-'));
  try{
-  const manifest=await buildPages(out);assert.equal(manifest.length,25);
+  const manifest=await buildPages(out);assert.equal(manifest.length,27);
   for(const path of manifest)assert.ok((await stat(join(out,path))).isFile());
   for(const key of DESTINATIONS){const l=LOCATIONS[key];assert.ok(manifest.includes(l.preview.slice(2)));assert.ok(manifest.includes('game/art/'+l.art+'.svg'));}
   const page=await readFile(join(out,'index.html'),'utf8');
@@ -26,7 +26,7 @@ test('Pages runtime uses one release version for entry assets and every app modu
  const app=await readFile(new URL('./app.mjs',import.meta.url),'utf8');
  const version=page.match(/<meta name="app-version" content="([^"]+)">/)?.[1];
  assert.ok(version);
- assert.ok(page.includes('v'+version+' · Shell Workshop'));
+ assert.ok(page.includes('v'+version+' · Pearl Archive'));
  for(const file of ['style.css','app.mjs'])assert.ok(page.includes('./game/'+file+'?v='+version+'"'));
  const imports=[...app.matchAll(/from '(\.\/[^']+)'/g)];
  assert.ok(imports.some(([,path])=>path==='./tutorial.mjs?v='+version));

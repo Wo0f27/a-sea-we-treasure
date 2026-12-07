@@ -1,22 +1,57 @@
-import {LOCATIONS,DESTINATIONS,ROUTES,MAP_PINS,GUIDE,resolveRoute,routeHash,loadPreferences,savePreferences,validatePreferences} from './world.mjs?v=3.0.0';
-import {icon} from './icons.mjs?v=3.0.0';
-import {GUIDE_NAME,getTutorial,stepAt,mascot,syncSticker} from './tutorial.mjs?v=3.0.0';
-import {initialLagoon,remainingShells,tapSpot,startDive,spotLabel,basketLabel} from './lagoon.mjs?v=3.0.0';
-import {lagoonIcon} from './lagoon-art.mjs?v=3.0.0';
-import {activeShell,nextShell,selectNextShell,advanceShell,unopenedCount,pearlLabel,STAGE_COPY,trayPage} from './workshop.mjs?v=3.0.0';
-import {pearlSvg} from './pearl-renderer.mjs?v=3.0.0';
-import {OVERTONES} from './pearl-catalog.mjs?v=3.0.0';
-import {workshopArt} from './workshop-art.mjs?v=3.0.0';
+import {LOCATIONS,DESTINATIONS,ROUTES,MAP_PINS,GUIDE,resolveRoute,routeHash,loadPreferences,savePreferences,validatePreferences} from './world.mjs?v=4.0.0';
+import {icon} from './icons.mjs?v=4.0.0';
+import {GUIDE_NAME,getTutorial,stepAt,mascot,syncSticker} from './tutorial.mjs?v=4.0.0';
+import {initialLagoon,remainingShells,tapSpot,startDive,spotLabel,basketLabel} from './lagoon.mjs?v=4.0.0';
+import {lagoonIcon} from './lagoon-art.mjs?v=4.0.0';
+import {activeShell,nextShell,selectNextShell,advanceShell,unopenedCount,pearlLabel,STAGE_COPY,trayPage} from './workshop.mjs?v=4.0.0';
+import {pearlSvg} from './pearl-renderer.mjs?v=4.0.0';
+import {OVERTONES,COLORS,SHAPES} from './pearl-catalog.mjs?v=4.0.0';
+import {workshopArt} from './workshop-art.mjs?v=4.0.0';
+import {createSave,snapshot,archiveView,discoveries,toggleFavorite,CATALOG_TOTAL,exportBackup,parseBackup,BACKUP_LIMIT} from './collection.mjs?v=4.0.0';
+import {RARITIES} from './pearl-generator.mjs?v=4.0.0';
+import {openDatabase,readRecord,commitRecord} from './save-store.mjs?v=4.0.0';
 const $=id=>document.getElementById(id);
 const storage=()=>{try{return window.localStorage;}catch{return null;}};
 let pref=loadPreferences(storage()),current=null,tutorialRoute='harbor',tutorialIndex=0,tutorialOrigin=null;
 let lagoon=initialLagoon(),lagoonMessage='Tap the oysters, sand and seaweed to see what you find.';
 let workshopMessage='',trayIndex=0;
+let record=createSave(lagoon,pref),db=null,revision=null,pending=0,failed=false,loading=true,restoring=false,queue=Promise.resolve(),saveError='';
+let archiveFilters={mode:'collection',rarity:'',shape:'',color:'',favorite:false,sort:'newest',page:0},restoreCandidate=null,backupReadSeq=0;
+const dbFactory=()=>{try{return window.indexedDB;}catch{return null;}};
+function saveStatus(){
+ const el=$('save-status');if(!el)return;
+ el.textContent=loading?'Opening your treasure book…':restoring?'Restoring your treasure book…':failed?'Not saved on this browser · '+saveError+' Use Archive to export a backup.':pending?'Saving your treasures…':'✓ Treasures saved on this browser';
+ el.dataset.state=failed?'warning':loading||pending||restoring?'busy':'saved';
+ if($('restore-confirm'))$('restore-confirm').disabled=!restoreCandidate||loading||restoring||pending>0;
+}
+function adopt(saved){record=saved;lagoon=saved.state;pref=saved.preferences;revision=saved.revision;trayIndex=0;workshopMessage='';lagoonMessage='Tap the oysters, sand and seaweed to see what you find.';}
+function persist(){
+ record=snapshot(record,lagoon,record.favorites,pref);
+ if(!db||failed){saveStatus();return;}
+ const proposed=record;pending++;saveStatus();
+ queue=queue.then(async()=>{
+  if(failed)return;
+  try{const saved=await commitRecord(db,revision,proposed);revision=saved.revision;record={...record,revision};}
+  catch(e){failed=true;saveError=e.message||'Your last saved copy is unchanged.';}
+ }).finally(()=>{pending--;saveStatus();});
+}
+async function initialize(factory){
+ try{
+  db=await openDatabase(factory);
+  let saved=await readRecord(db);
+  if(!saved){
+   try{saved=await commitRecord(db,null,record);}
+   catch(e){saved=await readRecord(db);if(!saved)throw e;}
+  }
+  adopt(saved);
+ }catch(e){failed=true;saveError='Existing saved data has not been replaced. '+(e.message||'Storage unavailable.');db?.close();db=null;}
+ loading=false;saveStatus();syncRoute(true);
+}
 const systemMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 function updateGuideImages(){for(const img of document.querySelectorAll('[data-guide-gif]')){const dialog=img.closest('dialog'),visible=!img.parentElement.closest('[hidden]')&&(!dialog||dialog.open);syncSticker(img,visible&&!pref.reduceMotion&&!systemMotion?.matches);}}
 if(systemMotion?.addEventListener)systemMotion.addEventListener('change',updateGuideImages);else systemMotion?.addListener?.(updateGuideImages);
 const link=(key,label,cls='')=>'<a class="'+cls+'" href="'+routeHash(key)+'">'+label+'</a>';
-function save(){pref=validatePreferences(pref);const ok=savePreferences(storage(),pref);$('pref-status').textContent=ok?'Preferences saved on this browser.':'Preferences apply for this visit only.';applyPrefs();}
+function save(){if(loading||restoring)return;pref=validatePreferences(pref);const ok=savePreferences(storage(),pref);$('pref-status').textContent=ok?'Preferences saved on this browser.':'Preferences apply for this visit only.';applyPrefs();persist();}
 function applyPrefs(){document.documentElement.dataset.reduceMotion=String(pref.reduceMotion);$('motion-pref').checked=pref.reduceMotion;$('guide-pref').checked=!pref.guideDismissed;const guide=$('guide');if(guide)guide.hidden=pref.guideDismissed;const bubble=$('location-guide');if(bubble)bubble.hidden=pref.guideDismissed;updateGuideImages();}
 function navigation(){
  $('world-nav').innerHTML=ROUTES.map(key=>link(key,icon(LOCATIONS[key].icon)+'<span>'+LOCATIONS[key].short+'</span>','nav-item')).join('');
@@ -35,7 +70,7 @@ function spotMarkup(s){
 }
 function lagoonScene(){
  const l=LOCATIONS.dock,n=unopenedCount(lagoon);
- return '<div class="location-top">'+link('harbor',icon('back')+' Back to harbor','back-link')+'<span class="phase-pill"><span class="phase-dot"></span> Lagoon open</span></div><div class="hero lagoon-hero"><div><p class="eyebrow">DIVE INTO SOMETHING LITTLE AND LOVELY</p><h1 id="scene-title" tabindex="-1">Shallow Lagoon</h1><p class="hero-copy">Tap the shells, uncover sandy spots, or say hello to the fish. There’s no rush.</p></div></div><div class="lagoon-layout"><section class="lagoon-card" aria-label="Interactive lagoon"><div class="lagoon-stats"><span class="lagoon-counter">'+icon('shell')+' <strong id="lagoon-count">'+n+'</strong> in basket</span><span id="lagoon-remaining">'+remainingShells(lagoon)+' to find</span><span id="lagoon-dive">Dive '+lagoon.round+'</span></div><div class="lagoon-water" aria-label="Underwater exploration"><img src="./game/art/lagoon.svg" alt="" width="480" height="460"><div class="lagoon-surface-label" aria-hidden="true">SHALLOW LAGOON · TAP TO EXPLORE</div><div id="lagoon-spots" class="lagoon-spots">'+lagoon.spots.map(spotMarkup).join('')+'</div></div><p class="lagoon-message" id="lagoon-message" role="status">'+escapeText(lagoonMessage)+'</p><div class="lagoon-actions"><button type="button" id="new-dive" class="button-secondary">Explore again ↺</button>'+link('workshop','Visit workshop '+icon('arrow'),'button-primary')+'</div></section><aside class="lagoon-side"><section class="lagoon-basket-card"><p class="eyebrow">YOUR LITTLE BASKET</p><div class="lagoon-basket-icon">'+lagoonIcon('shell')+'</div><h2 id="lagoon-basket-title">'+basketLabel(n)+'</h2><p>Visit the Shell Workshop to open your oysters and discover what lies inside.</p><p class="session-notice">For this version, shells and pearls last for this visit only. Refreshing or closing the page resets them.</p></section><section class="location-guide lagoon-guide" id="location-guide"'+(pref.guideDismissed?' hidden':'')+'>'+guideBubble('dock')+'</section><a class="lab-link" href="'+l.preview+'">Separate diving lab '+icon('arrow')+'</a></aside></div>';
+ return '<div class="location-top">'+link('harbor',icon('back')+' Back to harbor','back-link')+'<span class="phase-pill"><span class="phase-dot"></span> Lagoon open</span></div><div class="hero lagoon-hero"><div><p class="eyebrow">DIVE INTO SOMETHING LITTLE AND LOVELY</p><h1 id="scene-title" tabindex="-1">Shallow Lagoon</h1><p class="hero-copy">Tap the shells, uncover sandy spots, or say hello to the fish. There’s no rush.</p></div></div><div class="lagoon-layout"><section class="lagoon-card" aria-label="Interactive lagoon"><div class="lagoon-stats"><span class="lagoon-counter">'+icon('shell')+' <strong id="lagoon-count">'+n+'</strong> in basket</span><span id="lagoon-remaining">'+remainingShells(lagoon)+' to find</span><span id="lagoon-dive">Dive '+lagoon.round+'</span></div><div class="lagoon-water" aria-label="Underwater exploration"><img src="./game/art/lagoon.svg" alt="" width="480" height="460"><div class="lagoon-surface-label" aria-hidden="true">SHALLOW LAGOON · TAP TO EXPLORE</div><div id="lagoon-spots" class="lagoon-spots">'+lagoon.spots.map(spotMarkup).join('')+'</div></div><p class="lagoon-message" id="lagoon-message" role="status">'+escapeText(lagoonMessage)+'</p><div class="lagoon-actions"><button type="button" id="new-dive" class="button-secondary">Explore again ↺</button>'+link('workshop','Visit workshop '+icon('arrow'),'button-primary')+'</div></section><aside class="lagoon-side"><section class="lagoon-basket-card"><p class="eyebrow">YOUR LITTLE BASKET</p><div class="lagoon-basket-icon">'+lagoonIcon('shell')+'</div><h2 id="lagoon-basket-title">'+basketLabel(n)+'</h2><p>Visit the Shell Workshop to open your oysters and discover what lies inside.</p><p class="session-notice">Your shells and pearls are saved on this browser when saving is available. Make a backup in the Archive.</p></section><section class="location-guide lagoon-guide" id="location-guide"'+(pref.guideDismissed?' hidden':'')+'>'+guideBubble('dock')+'</section><a class="lab-link" href="'+l.preview+'">Separate diving lab '+icon('arrow')+'</a></aside></div>';
 }
 function updateLagoonStats(){
  $('lagoon-count').textContent=unopenedCount(lagoon);
@@ -49,7 +84,7 @@ function bindLagoon(){
   if(s.phase==='collected')continue;
   const button=$('lagoon-spot-'+s.key);
   button.addEventListener('click',e=>{
-   const r=tapSpot(lagoon,s.key);lagoon=r.state;lagoonMessage=r.message;updateLagoonStats();
+   if(restoring)return;const r=tapSpot(lagoon,s.key);const changed=r.state!==lagoon;lagoon=r.state;lagoonMessage=r.message;if(changed)persist();updateLagoonStats();
    if(r.kind==='collect'){
     button.disabled=true;button.className='lagoon-spot shell collected';button.setAttribute('aria-label','Collected oyster');button.innerHTML=lagoonIcon('shell')+'<span class="lagoon-collected-mark" aria-hidden="true">✓</span>';
     if(e.detail===0){const next=lagoon.spots.find(p=>p.phase==='visible'||p.phase==='hidden');(next?$('lagoon-spot-'+next.key):$('new-dive')).focus();}
@@ -57,14 +92,14 @@ function bindLagoon(){
    else if(r.kind==='ambient'){button.classList.remove('react');void button.offsetWidth;button.classList.add('react');}
   });
  }
- $('new-dive').addEventListener('click',()=>{lagoon=startDive(lagoon);lagoonMessage='A fresh little stretch of the lagoon awaits. Your basket is safe.';render('dock');$('new-dive').focus({preventScroll:true});});
+ $('new-dive').addEventListener('click',()=>{if(restoring)return;lagoon=startDive(lagoon);persist();lagoonMessage='A fresh little stretch of the lagoon awaits. Your basket is safe.';render('dock');$('new-dive').focus({preventScroll:true});});
 }
 function titleCase(s){return s[0].toUpperCase()+s.slice(1);}
 function pearlCards(items,prefix){
  return items.map(p=>'<article class="pearl-tile"><div class="pearl-art">'+pearlSvg(p.spec,prefix+'-'+p.id)+'</div><div class="pearl-info"><span class="rarity rarity-'+p.rarity+'">'+titleCase(p.rarity)+'</span><strong>'+escapeText(p.name)+'</strong><span>'+p.spec.sizeMm+' mm · '+escapeText(OVERTONES[p.spec.overtone][0])+' overtone</span></div></article>').join('');
 }
 function workshopScene(){
- return '<div class="location-top">'+link('harbor',icon('back')+' Back to harbor','back-link')+'<span class="phase-pill"><span class="phase-dot"></span> Workshop open</span></div><div class="hero lagoon-hero"><div><p class="eyebrow">A SMALL SURPRISE IN EVERY SHELL</p><h1 id="scene-title" tabindex="-1">Shell Workshop</h1><p class="hero-copy">Open your oysters with three gentle taps. Every little shell has something lovely inside.</p></div></div><div class="workshop-layout"><section class="workshop-main" aria-label="Open your shells"><div class="workshop-stats"><span id="workshop-count">'+basketLabel(unopenedCount(lagoon))+'</span><span id="workshop-pearls">'+pearlLabel(lagoon.pearls.length)+'</span></div><div class="workshop-heading"><h2 id="workshop-title" tabindex="-1"></h2><span id="shell-step" class="shell-step"></span></div><button type="button" class="shell-action" id="shell-action"><span class="shell-art" id="shell-art"></span><span class="shell-tap-label" id="shell-tap-label"></span></button><p class="workshop-message" id="workshop-message" role="status"></p><div class="reveal-details" id="reveal-details"></div><div class="workshop-actions">'+link('dock','Back to lagoon','button-secondary')+'<button type="button" id="next-shell" class="button-primary">Next shell '+icon('arrow')+'</button></div></section><aside class="workshop-side"><section class="workshop-tray" aria-label="Your treasure tray"><div class="tray-heading"><div><p class="eyebrow">YOUR TREASURE TRAY</p><h2 id="tray-summary">'+pearlLabel(lagoon.pearls.length)+'</h2></div><span aria-hidden="true">✧</span></div><div class="pearl-grid" id="pearl-tray"></div><div class="tray-pages" id="tray-pages"><button type="button" class="button-secondary" id="tray-prev">Newer</button><span id="tray-page"></span><button type="button" class="button-secondary" id="tray-next">Older</button></div><p class="session-notice">Session-only treasures · Shells and pearls reset on refresh or tab closure. Permanent collection saves arrive in v4.</p></section><section class="location-guide lagoon-guide" id="location-guide"'+(pref.guideDismissed?' hidden':'')+'>'+guideBubble('workshop')+'</section>'+link('archive','Visit Pearl Archive '+icon('arrow'),'lab-link')+'<a class="lab-link" href="./diving-lab.html">Separate shell-opening lab '+icon('arrow')+'</a></aside></div>';
+ return '<div class="location-top">'+link('harbor',icon('back')+' Back to harbor','back-link')+'<span class="phase-pill"><span class="phase-dot"></span> Workshop open</span></div><div class="hero lagoon-hero"><div><p class="eyebrow">A SMALL SURPRISE IN EVERY SHELL</p><h1 id="scene-title" tabindex="-1">Shell Workshop</h1><p class="hero-copy">Open your oysters with three gentle taps. Every little shell has something lovely inside.</p></div></div><div class="workshop-layout"><section class="workshop-main" aria-label="Open your shells"><div class="workshop-stats"><span id="workshop-count">'+basketLabel(unopenedCount(lagoon))+'</span><span id="workshop-pearls">'+pearlLabel(lagoon.pearls.length)+'</span></div><div class="workshop-heading"><h2 id="workshop-title" tabindex="-1"></h2><span id="shell-step" class="shell-step"></span></div><button type="button" class="shell-action" id="shell-action"><span class="shell-art" id="shell-art"></span><span class="shell-tap-label" id="shell-tap-label"></span></button><p class="workshop-message" id="workshop-message" role="status"></p><div class="reveal-details" id="reveal-details"></div><div class="workshop-actions">'+link('dock','Back to lagoon','button-secondary')+'<button type="button" id="next-shell" class="button-primary">Next shell '+icon('arrow')+'</button></div></section><aside class="workshop-side"><section class="workshop-tray" aria-label="Your treasure tray"><div class="tray-heading"><div><p class="eyebrow">YOUR TREASURE TRAY</p><h2 id="tray-summary">'+pearlLabel(lagoon.pearls.length)+'</h2></div><span aria-hidden="true">✧</span></div><div class="pearl-grid" id="pearl-tray"></div><div class="tray-pages" id="tray-pages"><button type="button" class="button-secondary" id="tray-prev">Newer</button><span id="tray-page"></span><button type="button" class="button-secondary" id="tray-next">Older</button></div><p class="session-notice">Your treasure book keeps these pearls. Visit the Archive to browse, favorite, or back them up.</p></section><section class="location-guide lagoon-guide" id="location-guide"'+(pref.guideDismissed?' hidden':'')+'>'+guideBubble('workshop')+'</section>'+link('archive','Visit Pearl Archive '+icon('arrow'),'lab-link')+'<a class="lab-link" href="./diving-lab.html">Separate shell-opening lab '+icon('arrow')+'</a></aside></div>';
 }
 function renderTray(){
  const page=trayPage(lagoon,trayIndex);trayIndex=page.index;
@@ -87,30 +122,80 @@ function updateWorkshop(){
  renderTray();
 }
 function bindWorkshop(){
- const selected=selectNextShell(lagoon);if(selected!==lagoon)workshopMessage='';lagoon=selected;updateWorkshop();
+ const selected=selectNextShell(lagoon);if(selected!==lagoon){workshopMessage='';lagoon=selected;persist();}updateWorkshop();
  $('shell-action').addEventListener('click',()=>{
   const shell=activeShell(lagoon);
-  if(!shell||current!=='workshop')return;
-  const r=advanceShell(lagoon,shell.id,shell.stage);lagoon=r.state;workshopMessage=r.message;
+  if(restoring||!shell||current!=='workshop')return;
+  const r=advanceShell(lagoon,shell.id,shell.stage);const changed=r.state!==lagoon;lagoon=r.state;workshopMessage=r.message;if(changed)persist();
   if(r.kind==='reward')trayIndex=0;
   updateWorkshop();
   if(r.kind==='reward')($('next-shell').disabled?$('workshop-title'):$('next-shell')).focus({preventScroll:true});
  });
- $('next-shell').addEventListener('click',()=>{const next=selectNextShell(lagoon);if(next===lagoon)return;lagoon=next;workshopMessage='';updateWorkshop();$('shell-action').focus({preventScroll:true});});
+ $('next-shell').addEventListener('click',()=>{if(restoring)return;const next=selectNextShell(lagoon);if(next===lagoon)return;lagoon=next;persist();workshopMessage='';updateWorkshop();$('shell-action').focus({preventScroll:true});});
  $('tray-prev').addEventListener('click',()=>{trayIndex--;renderTray();});
  $('tray-next').addEventListener('click',()=>{trayIndex++;renderTray();});
 }
-function archiveSessionNote(){
- return '<div class="preview-notice"><strong>'+pearlLabel(lagoon.pearls.length)+' discovered this visit</strong><p>Your actual pearls are in the Shell Workshop treasure tray. The permanent archive is coming in v4.</p>'+link('workshop','View your treasure tray '+icon('arrow'),'button-primary')+'</div>';
+function archiveOptions(values,all){return '<option value="">'+all+'</option>'+values.map(([value,label])=>'<option value="'+escapeText(value)+'">'+escapeText(label)+'</option>').join('');}
+function archiveScene(){
+ return '<div class="location-top">'+link('harbor',icon('back')+' Back to harbor','back-link')+'<span class="phase-pill"><span class="phase-dot"></span> Archive open</span></div><div class="hero"><div><p class="eyebrow">YOUR COLLECTION OF DISCOVERIES</p><h1 id="scene-title" tabindex="-1">Pearl Archive</h1><p class="hero-copy">Each little pearl has a story. Keep your favorites close and watch your collection grow.</p></div></div><div class="archive-layout"><section class="archive-main" aria-label="Pearl collection"><div class="archive-summary"><div><p class="eyebrow">YOUR TREASURES</p><h2 id="archive-count"></h2></div><div><p class="eyebrow">VARIETIES FOUND</p><h2 id="catalog-count"></h2></div><div><p class="eyebrow">FAVORITES</p><h2 id="favorite-count"></h2></div></div><div class="archive-modes"><button id="archive-collection" type="button" class="button-secondary">My pearls</button><button id="archive-catalog" type="button" class="button-secondary">Discovery catalog</button></div><div class="archive-filters"><label>Rarity<select id="archive-rarity">'+archiveOptions(RARITIES.map(r=>[r,titleCase(r)]),'All rarities')+'</select></label><label>Shape<select id="archive-shape">'+archiveOptions(Object.entries(SHAPES),'All shapes')+'</select></label><label>Color<select id="archive-color">'+archiveOptions(Object.entries(COLORS).map(([k,v])=>[k,v[0]]),'All colors')+'</select></label><label>Sort by<select id="archive-sort"><option value="newest">Newest first</option><option value="rarity">Rarest first</option><option value="size">Largest first</option><option value="name">Name A–Z</option></select></label><label class="archive-favorite-filter"><input id="archive-favorite" type="checkbox"> Favorites only</label><button id="archive-clear" type="button" class="quiet">Clear filters</button></div><p id="archive-results" class="archive-results" role="status"></p><div id="archive-grid" class="archive-grid"></div><div class="tray-pages" id="archive-pages"><button type="button" class="button-secondary" id="archive-prev">Previous</button><span id="archive-page"></span><button type="button" class="button-secondary" id="archive-next">Next</button></div><div class="archive-links">'+link('dock','Find more oysters','button-secondary')+link('workshop','Open shells','button-primary')+'</div></section><aside class="archive-side"><section class="archive-backup"><p class="eyebrow">A LITTLE SAFETY NET</p><h2>Keep a backup</h2><p>Treasure saves are local to this browser. Clearing site data or switching phones may remove access. Download a backup or copy its text to keep somewhere safe.</p><div class="archive-links"><button type="button" class="button-primary" id="backup-download">Download backup</button><button type="button" class="button-secondary" id="backup-text">Show backup text</button></div><label for="backup-input">Backup text (copy or paste)</label><textarea id="backup-input" rows="4" spellcheck="false" placeholder="Paste a backup here, or tap Show backup text."></textarea><label for="backup-file">Or choose a backup file</label><input type="file" id="backup-file" accept=".json,application/json,text/plain"><div class="archive-links"><button type="button" class="button-secondary" id="backup-validate">Validate backup</button><button type="button" class="button-secondary" id="backup-recover">Previous save</button></div><p id="backup-message" role="status" class="backup-message">Nothing is replaced until you validate and confirm a restore.</p><button type="button" class="button-primary" id="restore-confirm" disabled>Confirm restore · replace current save</button></section><section class="location-guide lagoon-guide" id="location-guide"'+(pref.guideDismissed?' hidden':'')+'>'+guideBubble('archive')+'</section><a class="lab-link" href="./collection-lab.html">Separate collection lab '+icon('arrow')+'</a></aside></div>';
+}
+function archiveTile(p,mode){
+ const favorite=record.favorites.includes(p.id);
+ return '<article class="archive-tile"><div class="archive-pearl-art">'+pearlSvg(p.spec,'archive-'+p.id)+'</div><span class="rarity rarity-'+p.rarity+'">'+titleCase(p.rarity)+'</span><strong>'+escapeText(p.name)+'</strong><span>'+p.spec.sizeMm+' mm · '+escapeText(OVERTONES[p.spec.overtone][0])+' overtone</span><span>'+escapeText(p.family.replaceAll('_',' '))+' · '+(mode==='catalog'?p.count+' collected':'Available')+'</span>'+(mode==='collection'?'<button type="button" class="favorite-button" id="favorite-'+p.id+'" aria-pressed="'+favorite+'" aria-label="'+(favorite?'Remove favorite':'Favorite')+' '+escapeText(p.name)+'">'+(favorite?'♥ Favorited':'♡ Favorite')+'</button>':'')+'</article>';
+}
+function renderArchive(){
+ const view=archiveView(record,archiveFilters);archiveFilters.page=view.index;
+ $('archive-count').textContent=pearlLabel(lagoon.pearls.length);$('catalog-count').textContent=record.discoveries.length+' / '+CATALOG_TOTAL;$('favorite-count').textContent=record.favorites.length;
+ for(const mode of ['collection','catalog'])$('archive-'+mode).setAttribute('aria-pressed',String(archiveFilters.mode===mode));
+ $('archive-results').textContent=view.total+' '+(archiveFilters.mode==='catalog'?'discovered varieties':'matching pearls')+' · '+(view.index+1)+' / '+view.pages+' pages';
+ $('archive-grid').innerHTML=view.items.length?view.items.map(p=>archiveTile(p,archiveFilters.mode)).join(''):'<p class="tray-empty">'+(lagoon.pearls.length?'No matches. Try clearing your filters.':'Your discoveries will appear here after you open a shell.')+'</p>';
+ $('archive-pages').hidden=view.pages===1;$('archive-prev').disabled=view.index===0;$('archive-next').disabled=view.index===view.pages-1;$('archive-page').textContent=(view.index+1)+' / '+view.pages;
+ // Delegate dynamic favorite buttons via one stable grid listener.
+}
+function backupMessage(s){if($('backup-message'))$('backup-message').textContent=s;}
+function clearCandidate(){restoreCandidate=null;backupReadSeq++;saveStatus();}
+function previewRestore(saved){
+ restoreCandidate=saved;backupMessage('Valid backup: '+pearlLabel(saved.state.pearls.length)+', '+basketLabel(unopenedCount(saved.state))+', dive '+saved.state.round+'. Confirm only if you want to replace the current save. A previous saved copy is retained when storage works.');saveStatus();
+}
+async function restoreSave(){
+ if(!restoreCandidate||pending||restoring||loading)return;
+ const candidate=restoreCandidate;
+ // If a write failed or a previous database could not be read, never overwrite it.
+ if(failed){backupMessage('Persistent saving is unavailable. Reload or fix browser storage before restoring. Your current data has not been replaced.');return;}
+ restoring=true;saveStatus();
+ try{
+  const saved=await commitRecord(db,revision,candidate,{archive:true});
+  adopt(saved);savePreferences(storage(),pref);archiveFilters={mode:'collection',rarity:'',shape:'',color:'',favorite:false,sort:'newest',page:0};restoreCandidate=null;
+  if(current==='archive'){render('archive');backupMessage('Backup restored and saved. Previous save is available for recovery.');$('scene-title').focus({preventScroll:true});}
+  else render(current);
+ }catch(e){backupMessage('Restore failed. Your current save was not replaced. '+e.message);if(/another tab/.test(e.message)){failed=true;saveError=e.message;}}
+ finally{restoring=false;saveStatus();syncRoute();}
+}
+function bindArchive(){
+ const grid=$('archive-grid');
+ grid.addEventListener('click',e=>{const button=e.target.closest?.('button.favorite-button');if(!button||restoring)return;const id=button.id.slice('favorite-'.length);const favorites=toggleFavorite(record,id);if(favorites===record.favorites)return;record={...record,favorites};persist();renderArchive();($('favorite-'+id)||$('archive-favorite')).focus({preventScroll:true});});
+ for(const k of ['rarity','shape','color','sort']){const el=$('archive-'+k);el.value=archiveFilters[k];el.addEventListener('change',()=>{archiveFilters[k]=el.value;archiveFilters.page=0;renderArchive();});}
+ $('archive-favorite').checked=archiveFilters.favorite;$('archive-favorite').addEventListener('change',e=>{archiveFilters.favorite=e.target.checked;archiveFilters.page=0;renderArchive();});
+ for(const mode of ['collection','catalog'])$('archive-'+mode).addEventListener('click',()=>{archiveFilters.mode=mode;archiveFilters.page=0;renderArchive();});
+ $('archive-clear').addEventListener('click',()=>{Object.assign(archiveFilters,{rarity:'',shape:'',color:'',favorite:false,sort:'newest',page:0});for(const k of ['rarity','shape','color','sort'])$('archive-'+k).value=archiveFilters[k];$('archive-favorite').checked=false;renderArchive();});
+ $('archive-prev').addEventListener('click',()=>{archiveFilters.page--;renderArchive();});$('archive-next').addEventListener('click',()=>{archiveFilters.page++;renderArchive();});
+ $('backup-text').addEventListener('click',()=>{try{$('backup-input').value=exportBackup(record);clearCandidate();$('backup-input').focus();$('backup-input').select?.();backupMessage('Backup text ready to copy.');}catch(e){backupMessage(e.message);}});
+ $('backup-download').addEventListener('click',()=>{try{const text=exportBackup(record);$('backup-input').value=text;clearCandidate();const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='a-sea-we-treasure-backup.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);backupMessage('Download requested. If your phone does not save it, copy the backup text instead.');}catch(e){backupMessage('Use Show backup text instead. '+e.message);}});
+ $('backup-input').addEventListener('input',()=>{clearCandidate();backupMessage('Validate the backup before restoring.');});
+ $('backup-file').addEventListener('change',async e=>{const file=e.target.files?.[0],input=$('backup-input');clearCandidate();const seq=backupReadSeq;if(!file)return;try{if(file.size>BACKUP_LIMIT)throw Error('Backup is too large.');const text=await file.text();if(current!=='archive'||$('backup-input')!==input||seq!==backupReadSeq)return;input.value=text;previewRestore(parseBackup(text));}catch(err){if(seq===backupReadSeq)backupMessage('Invalid backup. '+err.message);}finally{if(seq===backupReadSeq)e.target.value='';}});
+ $('backup-validate').addEventListener('click',()=>{clearCandidate();try{previewRestore(parseBackup($('backup-input').value));}catch(e){backupMessage('Invalid backup. '+e.message);}});
+ $('backup-recover').addEventListener('click',async()=>{clearCandidate();if(!db||failed){backupMessage('Previous saved copy is unavailable.');return;}const input=$('backup-input'),seq=backupReadSeq;try{const previous=await readRecord(db,'before-restore');if(current!=='archive'||$('backup-input')!==input||seq!==backupReadSeq)return;if(!previous){backupMessage('No previous restore copy yet.');return;}input.value=exportBackup(previous);previewRestore(previous);}catch(e){if(seq===backupReadSeq)backupMessage('Could not read previous save. '+e.message);}});
+ $('restore-confirm').addEventListener('click',restoreSave);
+ renderArchive();saveStatus();
 }
 function destination(key){
  const l=LOCATIONS[key],next=LOCATIONS[l.next];
- return '<div class="location-top">'+link('harbor',icon('back')+' Back to harbor','back-link')+'<span class="phase-pill">Planned for '+l.milestone+'</span></div><section class="location-card '+l.color+'"><div class="location-art"><img src="./game/art/'+l.art+'.svg" alt="" width="640" height="360"></div><div class="location-copy"><p class="eyebrow">'+l.kicker+'</p><h1 id="scene-title" tabindex="-1">'+l.title+'</h1><p class="location-description">'+l.description+'</p><section class="location-guide" id="location-guide"'+(pref.guideDismissed?' hidden':'')+'>'+guideBubble(key)+'</section>'+(key==='archive'?archiveSessionNote():'')+'<div class="preview-notice"><strong>'+l.name+' is part of the harbor now.</strong><p>The integrated activity is still in development. You can try the separate laboratory while we build it; its data is not part of this game.</p><a class="button-primary" href="'+l.preview+'">'+l.previewLabel+' '+icon('arrow')+'</a></div><div class="travel-actions">'+link('harbor','Return to harbor','button-secondary')+link(l.next,'Visit '+next.short+' '+icon('arrow'),'button-secondary')+'</div></div></section><p class="soft-note">No timers, no penalties. This little world is yours to explore at your own pace.</p>';
+ return '<div class="location-top">'+link('harbor',icon('back')+' Back to harbor','back-link')+'<span class="phase-pill">Planned for '+l.milestone+'</span></div><section class="location-card '+l.color+'"><div class="location-art"><img src="./game/art/'+l.art+'.svg" alt="" width="640" height="360"></div><div class="location-copy"><p class="eyebrow">'+l.kicker+'</p><h1 id="scene-title" tabindex="-1">'+l.title+'</h1><p class="location-description">'+l.description+'</p><section class="location-guide" id="location-guide"'+(pref.guideDismissed?' hidden':'')+'>'+guideBubble(key)+'</section>'+'<div class="preview-notice"><strong>'+l.name+' is part of the harbor now.</strong><p>The integrated activity is still in development. You can try the separate laboratory while we build it; its data is not part of this game.</p><a class="button-primary" href="'+l.preview+'">'+l.previewLabel+' '+icon('arrow')+'</a></div><div class="travel-actions">'+link('harbor','Return to harbor','button-secondary')+link(l.next,'Visit '+next.short+' '+icon('arrow'),'button-secondary')+'</div></div></section><p class="soft-note">No timers, no penalties. This little world is yours to explore at your own pace.</p>';
 }
 function render(key,focus=false){
  if($('tutorial-dialog').open){tutorialOrigin=null;$('tutorial-dialog').close();}
- current=key;
- $('scene').innerHTML=key==='harbor'?harbor():key==='dock'?lagoonScene():key==='workshop'?workshopScene():destination(key);
+ current=key;restoreCandidate=null;backupReadSeq++;
+ $('scene').innerHTML=key==='harbor'?harbor():key==='dock'?lagoonScene():key==='workshop'?workshopScene():key==='archive'?archiveScene():destination(key);
  for(const a of $('world-nav').querySelectorAll('a')){
   if(a.getAttribute('href')===routeHash(key))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
@@ -121,6 +206,7 @@ function render(key,focus=false){
  }
  if(key==='dock')bindLagoon();
  if(key==='workshop')bindWorkshop();
+ if(key==='archive')bindArchive();
  $('scene-help')?.addEventListener('click',()=>openTutorial(key,$('scene-help')));
  applyPrefs();
  if(focus){window.scrollTo(0,0);$('scene-title').focus({preventScroll:true});}
@@ -133,7 +219,7 @@ function renderTutorial(){
  $('tutorial-dots').innerHTML=Array.from({length:step.total},(_,i)=>'<span'+(i===step.index?' class="active"':'')+'></span>').join('');
 }
 function openTutorial(route,origin){
- const dialog=$('tutorial-dialog');if(dialog.open)return;
+ const dialog=$('tutorial-dialog');if(loading||restoring||dialog.open)return;
  tutorialRoute=route;tutorialIndex=0;tutorialOrigin=origin;renderTutorial();
  dialog.showModal();updateGuideImages();$('tutorial-next').focus();
 }
@@ -144,6 +230,7 @@ $('tutorial-next').addEventListener('click',()=>{if(stepAt(tutorialRoute,tutoria
 $('tutorial-skip').addEventListener('click',()=>$('tutorial-dialog').close());
 $('tutorial-dialog').addEventListener('close',()=>{updateGuideImages();const origin=tutorialOrigin;tutorialOrigin=null;if(origin&&origin.isConnected!==false)origin.focus();});
 function syncRoute(initial=false){
+ if(loading||restoring)return;
  const next=resolveRoute(window.location.hash);
  if(window.location.hash!==routeHash(next))window.history.replaceState(null,'',routeHash(next));
  if(next!==current)render(next,!initial);
@@ -156,4 +243,7 @@ $('settings-panel').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preven
 $('motion-pref').addEventListener('change',e=>{pref={...pref,reduceMotion:e.target.checked};save();});
 $('guide-pref').addEventListener('change',e=>{pref={...pref,guideDismissed:!e.target.checked};save();});
 document.querySelector('.skip-link').addEventListener('click',e=>{e.preventDefault();$('scene-title')?.focus();});
-navigation();syncRoute(true);window.addEventListener('hashchange',()=>syncRoute());
+navigation();window.addEventListener('hashchange',()=>syncRoute());window.addEventListener('beforeunload',e=>{if(pending||restoring){e.preventDefault();e.returnValue='';}});
+const factory=dbFactory();
+if(factory){$('scene').innerHTML='<p class="tray-empty">Opening your treasure book…</p>';saveStatus();initialize(factory);}
+else{failed=true;saveError='Browser storage is unavailable. Your treasures last for this visit only.';loading=false;saveStatus();syncRoute(true);}
