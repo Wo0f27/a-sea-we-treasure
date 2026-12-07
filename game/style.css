@@ -107,3 +107,27 @@ main{padding-top:24px;padding-bottom:15px}.eyebrow{margin:0 0 7px;color:#57817d;
 @media(hover:hover) and (pointer:fine){.lagoon-spot.fish:hover,.lagoon-spot.fish:hover .fish-facing{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.lagoon-spot.react.fish .fish-facing::after{opacity:1}}
 :root[data-reduce-motion=true] .lagoon-spot.react.fish .fish-facing::after{opacity:1}
+
+/* v6.3: visitors occupy a spare upper-water target and a separate sandy ledge.
+   Only art moves; the generous tap targets never move over oyster buttons. */
+.lagoon-seabed{position:relative;height:84px;margin-top:-1px;border-radius:0 0 16px 16px;overflow:hidden;background:radial-gradient(ellipse at 18% 70%,#b8a78b 0 2%,transparent 2.6%),radial-gradient(ellipse at 83% 30%,#b8a78b 0 2%,transparent 2.6%),linear-gradient(#d1b995,#ead6b5)}
+.lagoon-water{border-radius:16px 16px 0 0}
+.lagoon-seabed .lagoon-spot{width:72px;height:72px;touch-action:manipulation}
+.lagoon-spot.jelly{touch-action:manipulation}
+.lagoon-spot.jelly svg{animation:jelly-drift 3.8s ease-in-out infinite}
+.jelly-bell{transform-origin:50px 49px;animation:jelly-pulse 3.8s ease-in-out infinite}
+@keyframes jelly-drift{50%{transform:translateY(-6%)}}
+@keyframes jelly-pulse{50%{transform:scale(1.06,.9)}}
+.lagoon-spot.react.jelly svg{animation:jelly-glow 1s ease-in-out}
+@keyframes jelly-glow{35%{filter:drop-shadow(0 0 7px #fff5ff);transform:scale(1.12)}}
+.crab-claw.left{transform-origin:27px 56px}.crab-claw.right{transform-origin:73px 56px}
+.lagoon-spot.react.crab svg{animation:crab-scuttle .85s ease-in-out}
+.lagoon-spot.react.crab .crab-claw.left{animation:crab-wave .35s ease-in-out 2 alternate}
+.lagoon-spot.react.crab .crab-claw.right{animation:crab-wave .35s ease-in-out .1s 2 alternate-reverse}
+@keyframes crab-scuttle{25%{transform:translateX(-12%)}65%{transform:translateX(12%)}}
+@keyframes crab-wave{to{transform:rotate(24deg)}}
+.lagoon-spot.react:is(.crab,.jelly)::after{content:'✧';position:absolute;top:0;right:0;color:#fff5df;text-shadow:0 0 3px #766b80;font-size:20px;pointer-events:none;animation:visitor-sparkle 1s ease-out forwards}
+@keyframes visitor-sparkle{0%,50%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.lagoon-spot.react:is(.crab,.jelly)::after{opacity:1}}
+:root[data-reduce-motion=true] .lagoon-spot.react:is(.crab,.jelly)::after{opacity:1}
+@media(max-width:760px){.lagoon-seabed{height:68px;border-radius:0 0 12px 12px}.lagoon-water{border-radius:12px 12px 0 0}.lagoon-seabed .lagoon-spot{width:60px;height:60px}}

@@ -77,3 +77,7 @@
 ## v6.2.0 — Living fish (2026-12-07)
 - Independent swimming paths and speeds, direction changes, tail motion, and tap-triggered dart/bubbles; respects reduced motion and keyboard focus. No reward, save-schema or jewelry changes.
 - 89 automated tests passed, including swim envelope geometry and tap isolation. Real-device checks pending; see game/README.md.
+
+## v6.3.0 — Marine companions (2026-12-07)
+- Added original jellyfish and crab with distinct gentle tap reactions, reduced-motion feedback and Goma guidance. New visitors are presentation-only; the crab occupies a separate sandy ledge so existing oyster and fish paths remain unchanged.
+- 92 automated tests passed, including save-write isolation and geometry checks; all five labs retained. Physical-phone testing pending. See game/README.md.

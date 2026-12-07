@@ -181,3 +181,25 @@ test('living fish use separate art and routes; repeated taps and motion preferen
  assert.match(n('scene').innerHTML,/lagoon-count">1/);
  n('new-dive').fire();await h.settled();assert.match(n('scene').innerHTML,/lagoon-spot-2-fish-b/);
 });
+
+test('crab and jellyfish give distinct feedback without saving or altering oyster progress',async()=>{
+ const db=fakeDb();let transactions=0;const transaction=db.transaction;db.transaction=(...args)=>{transactions++;return transaction(...args);};
+ const h=harness('#dock',new Map(),false,db);await h.settled();const before=transactions;
+ const {n,go,document}=h;
+ assert.match(n('scene').innerHTML,/class="lagoon-spot jelly"/);
+ assert.match(n('scene').innerHTML,/class="lagoon-seabed"/);
+ assert.match(n('scene').innerHTML,/class="lagoon-spot crab"/);
+ const jelly=n('lagoon-spot-1-jelly-a'),crab=n('lagoon-spot-1-crab-a');
+ for(let i=0;i<8;i++){
+  jelly.fire();assert.match(n('lagoon-message').textContent,/jellyfish.*glows/);
+  crab.fire();assert.match(n('lagoon-message').textContent,/crab.*waves/);
+ }
+ assert.equal(jelly.attrs.react,true);assert.equal(crab.attrs.react,true);await h.settled();assert.equal(transactions,before);
+ assert.equal(n('lagoon-count').textContent,0);assert.equal(n('lagoon-remaining').textContent,'6 to find');
+ n('motion-pref').checked=true;n('motion-pref').fire('change');await h.settled();assert.equal(document.documentElement.dataset.reduceMotion,'true');
+ jelly.fire();crab.fire();assert.equal(n('lagoon-count').textContent,0);
+ n('lagoon-spot-1-oyster-a').fire();await h.settled();assert.equal(n('lagoon-count').textContent,1);
+ go('#workshop');assert.equal(n('lagoon-spot-1-crab-a'),undefined);go('#dock');
+ assert.ok(n('lagoon-spot-1-jelly-a'));n('new-dive').fire();await h.settled();
+ assert.ok(n('lagoon-spot-2-jelly-a'));assert.ok(n('lagoon-spot-2-crab-a'));assert.match(n('scene').innerHTML,/lagoon-count">1/);
+});

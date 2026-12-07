@@ -87,3 +87,38 @@ test('autonomous swim lanes keep full tap targets separate from pearls and ambie
   assert.ok((lanes[1].xmin-lanes[0].xmax)*w/100>=bw);
  }
 });
+
+test('marine visitors are presentation-only and have distinct reactions on old and new dives',async()=>{
+ const {marineVisitors}=await import('./lagoon.mjs');
+ for(const round of [1,2,9]){
+  const state={...initialLagoon(42),round,spots:legacyDive(round)};
+  const before=JSON.stringify(state);
+  const [jelly,crab]=marineVisitors(round);
+  for(const [visitor,copy] of [[jelly,/jellyfish.*glows/],[crab,/crab.*waves/]]){
+   assert.equal(state.spots.some(s=>s.key===visitor.key),false);
+   assert.ok(spotLabel(visitor));assert.match(lagoonIcon(visitor.kind),/<svg/);
+   for(let i=0;i<15;i++){
+    const result=tapSpot(state,visitor.key);assert.equal(result.state,state);assert.equal(result.kind,'ambient');assert.match(result.message,copy);
+   }
+   assert.equal(tapSpot(startDive(state),visitor.key).kind,'ignored');
+  }
+  assert.equal(JSON.stringify(state),before);
+  assert.equal(remainingShells(state),6);
+ }
+});
+test('jellyfish hitbox stays clear of fish envelopes and all old and generated dive spots',async()=>{
+ const {marineVisitors}=await import('./lagoon.mjs');
+ const layouts=[legacyDive(1),legacyDive(2)];
+ for(const seed of [0,27,4294967295])for(let round=1;round<=100;round++)layouts.push(newDive(round,seed));
+ const dims=[[278,280,44,44],[333,366,53.28,58.56],[450,450,72,72],[560,500,78,78],[656,520,78,78],[718,450,72,72]];
+ const [jelly,crab]=marineVisitors(1);
+ for(const spots of layouts)for(const [w,h,bw,bh] of dims){
+  const x=jelly.x*w/100,y=jelly.y*h/100;
+  assert.ok(x-bw/2>=0&&x+bw/2<=w&&y-bh/2>=0&&y+bh/2<=h);
+  for(const s of spots.filter(p=>p.kind!=='fish'))assert.ok(Math.abs(jelly.x-s.x)*w/100>=bw||Math.abs(jelly.y-s.y)*h/100>=bh);
+  assert.ok((34-jelly.y)*h/100>=bh);
+  assert.ok(spots.every(s=>s.y*h/100+bh/2<=h));
+  const ledge=w<600?68:84,crabSize=w<600?60:72;
+  assert.ok(w>=crabSize&&ledge>=crabSize&&crab.y===50&&crab.x===50);
+ }
+});
