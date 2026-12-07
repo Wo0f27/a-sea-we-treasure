@@ -147,3 +147,22 @@ main{padding-top:24px;padding-bottom:15px}.eyebrow{margin:0 0 7px;color:#57817d;
 @media(prefers-reduced-motion:reduce){.lagoon-spot.react:is(.coral,.pebbles,.kelp,.anemone)::after{opacity:1}}
 :root[data-reduce-motion=true] .lagoon-spot.react:is(.coral,.pebbles,.kelp,.anemone)::after{opacity:1}
 @media(max-width:760px){.lagoon-seabed .lagoon-spot{width:clamp(44px,16%,60px);height:clamp(44px,16%,60px)}}
+
+/* v6.5: independent scenic layers move at different rates for depth.
+   The complete decorative subtree sits behind every actionable spot. */
+.lagoon-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.lagoon-atmosphere *{pointer-events:none}
+.lagoon-spots{z-index:2}
+.lagoon-surface-label{z-index:3}
+.lagoon-light{position:absolute;inset:-15% -20% 24%;transform-origin:50% 0;background:conic-gradient(from 150deg at 37% 0%,transparent 0deg,#f7fff526 10deg,transparent 19deg,transparent 29deg,#f7fff52b 36deg,transparent 46deg,transparent 360deg);animation:lagoon-rays 17s ease-in-out infinite alternate}
+@keyframes lagoon-rays{from{transform:translateX(-3%) rotate(-3deg);opacity:.55}to{transform:translateX(5%) rotate(5deg);opacity:1}}
+.lagoon-current{position:absolute;inset:38% -20% 12%;opacity:.25;background:repeating-radial-gradient(ellipse at 55% 95%,transparent 0 27px,#d9f6ef45 29px,transparent 32px 56px);transform:scaleX(1.15);animation:lagoon-current-drift 24s ease-in-out infinite alternate}
+.lagoon-current.near{inset:58% -18% 0;opacity:.25;animation-duration:13s;animation-direction:alternate-reverse;background:repeating-radial-gradient(ellipse at 25% 110%,transparent 0 35px,#f5f8db55 37px,transparent 40px 72px)}
+@keyframes lagoon-current-drift{from{transform:translateX(-6%) scaleX(1.15)}to{transform:translateX(6%) scaleX(1.15)}}
+.lagoon-motes{position:absolute;inset:0}
+.lagoon-motes i{position:absolute;left:var(--mx);top:var(--my);width:4px;height:4px;border-radius:50%;background:#f1ffeb;opacity:.45;animation:lagoon-mote-float var(--mt) ease-in-out var(--md) infinite alternate}
+.lagoon-motes i:nth-child(3n){width:6px;height:6px;opacity:.3}
+@keyframes lagoon-mote-float{from{transform:translate(-8px,10px);opacity:.18}to{transform:translate(12px,-18px);opacity:.65}}
+@media(max-width:760px){.lagoon-motes i:nth-child(n+9){display:none}}
+@media(prefers-reduced-motion:reduce){.lagoon-atmosphere *{animation:none!important;transform:none!important}}
+:root[data-reduce-motion=true] .lagoon-atmosphere *{animation:none!important;transform:none!important}
