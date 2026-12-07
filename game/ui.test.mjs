@@ -222,3 +222,14 @@ test('scenic layers are decorative and do not change dive interactions',async()=
  h.n('lagoon-spot-1-oyster-a').fire();await h.settled();assert.equal(h.n('lagoon-count').textContent,1);
  h.go('#workshop');assert.doesNotMatch(h.n('scene').innerHTML,/lagoon-atmosphere/);
 });
+
+test('occasional visitor appears only on alternating dives and reacts without rewards',async()=>{
+ const h=harness('#dock',new Map(),false,fakeDb());await h.settled();
+ assert.doesNotMatch(h.n('scene').innerHTML,/lagoon-encounter/);
+ h.n('new-dive').fire();await h.settled();
+ assert.match(h.n('scene').innerHTML,/lagoon-encounter/);
+ h.n('lagoon-spot-2-guest-turtle').fire();assert.match(h.n('lagoon-message').textContent,/turtle paddles/);
+ assert.equal(h.n('lagoon-count').textContent,0);assert.equal(h.n('lagoon-remaining').textContent,'6 to find');
+ h.go('#workshop');h.go('#dock');assert.ok(h.n('lagoon-spot-2-guest-turtle'));
+ h.n('new-dive').fire();await h.settled();assert.doesNotMatch(h.n('scene').innerHTML,/lagoon-encounter/);
+});

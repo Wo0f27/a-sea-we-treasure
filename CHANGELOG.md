@@ -87,3 +87,6 @@
 
 ## v6.5.0 — Underwater atmosphere
 - Added soft sunlight, floating particles and layered current animation with reduced-motion accommodation. 95 automated tests passed.
+
+## v6.6.0 — Occasional marine encounters
+- Added optional rotating turtle, seahorse and school of fish encounters. 97 tests passed.

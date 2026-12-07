@@ -113,3 +113,7 @@ The source root also serves the harbor directly but use the assembly to follow p
 ## v6.5.0 — Underwater atmosphere
 - Soft moving sunlight, two independently drifting current layers and twelve floating motes (eight on phones). Decorative layers are noninteractive, hidden from accessibility navigation and behind existing controls. Both system and in-game reduced motion stop the animation. CSS only; no continuous JS loop, new save fields or reward changes.
 - 95 automated tests passed, including scene isolation and collection regression. Physical-device performance remains pending.
+
+## v6.6.0 — Occasional marine encounters
+- Alternating dives feature a turtle, seahorse or passing school of fish in rotation. Each has a tap reaction and dedicated encounter nook; the other dives remain unchanged. No timed pressure, new rewards, RNG changes or saved fields. Reduced motion retains static feedback.
+- 97 automated tests passed, including rotation across 24 dives, stale keys, route re-entry and unchanged collection. Physical-device testing pending.

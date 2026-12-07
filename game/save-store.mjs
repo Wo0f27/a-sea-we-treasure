@@ -1,4 +1,4 @@
-import {validateSave} from './collection.mjs?v=6.5.0';
+import {validateSave} from './collection.mjs?v=6.6.0';
 export const DB_NAME='a-sea-we-treasure-production';
 export function openDatabase(factory){
  return new Promise((resolve,reject)=>{

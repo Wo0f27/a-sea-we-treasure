@@ -141,3 +141,21 @@ test('four seabed objects react without changing saves, and fit narrow ledges',a
   }
  }
 });
+
+test('occasional visitors rotate every other dive without altering state or rewards',async()=>{
+ const {occasionalVisitor}=await import('./lagoon.mjs');
+ let state=initialLagoon(42);
+ for(let round=1;round<=24;round++){
+  const guest=occasionalVisitor(round);
+  if(round%2){assert.equal(guest,null);}
+  else{
+   assert.equal(guest.kind,['turtle','seahorse','school'][(round/2-1)%3]);
+   assert.ok(spotLabel(guest));assert.match(lagoonIcon(guest.kind),/<svg/);
+   assert.equal(tapSpot(state,guest.key).state,state);
+   assert.equal(tapSpot(state,guest.key).kind,'ambient');
+   assert.equal(tapSpot(startDive(state),guest.key).kind,'ignored');
+   assert.equal(remainingShells(state),6);
+  }
+  state=startDive(state);
+ }
+});
