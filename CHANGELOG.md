@@ -95,3 +95,8 @@
 - Added Coral Garden and Moonlit Grotto alongside Shallow Lagoon, with distinct palettes, resident creatures and encounter rotations. Choose a location before starting a new dive.
 - Shared basket, pearl generation and progression remain unchanged; legacy dives and backups remain valid. New regional dives persist the selected area in version 2 of the dive state.
 - 99 automated tests passed, including regional reactions and legacy/new backup round trips. Static Pages build succeeded. Physical-phone testing pending.
+
+## v6.8.0 — Optional sea sounds
+- Original synthesized underwater ambience with regional filtering, gentle bubble, creature, shell, pearl, dive and harbor bell effects. Sound defaults off; Settings enables it after a gesture, with a separate local preference.
+- Ambient loop stops outside diving or when hidden; all audio mutes when disabled. No remote audio assets, new gameplay rewards or save schema changes.
+- 103 automated tests passed, including four new audio and settings tests. Static Pages build succeeded. Actual listening and physical-phone testing pending.

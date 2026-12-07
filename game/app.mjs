@@ -1,21 +1,24 @@
-import {LOCATIONS,DESTINATIONS,ROUTES,MAP_PINS,GUIDE,resolveRoute,routeHash,loadPreferences,savePreferences,validatePreferences} from './world.mjs?v=6.7.0';
-import {icon} from './icons.mjs?v=6.7.0';
-import {GUIDE_NAME,getTutorial,stepAt,mascot,syncSticker} from './tutorial.mjs?v=6.7.0';
-import {initialLagoon,marineVisitors,occasionalVisitor,DIVE_REGIONS,diveRegion,remainingShells,tapSpot,startDive,spotLabel,basketLabel} from './lagoon.mjs?v=6.7.0';
-import {lagoonIcon} from './lagoon-art.mjs?v=6.7.0';
-import {activeShell,nextShell,selectNextShell,advanceShell,unopenedCount,pearlLabel,STAGE_COPY,trayPage} from './workshop.mjs?v=6.7.0';
-import {pearlSvg} from './pearl-renderer.mjs?v=6.7.0';
-import {OVERTONES,COLORS,SHAPES} from './pearl-catalog.mjs?v=6.7.0';
-import {workshopArt} from './workshop-art.mjs?v=6.7.0';
-import {createSave,snapshot,archiveView,discoveries,toggleFavorite,CATALOG_TOTAL,exportBackup,parseBackup,BACKUP_LIMIT} from './collection.mjs?v=6.7.0';
-import {RARITIES} from './pearl-generator.mjs?v=6.7.0';
-import {openDatabase,readRecord,commitRecord} from './save-store.mjs?v=6.7.0';
-import {changeJewelry,pearlOwnership,jewelryLayout,JEWEL_TYPES,BASE_STYLES,canSaveDesign} from './jewelry-model.mjs?v=6.7.0';
-import {jewelrySvg} from './jewelry-render.mjs?v=6.7.0';
-import {makeExport,svgBlob,pngBlob} from './jewelry-export.mjs?v=6.7.0';
-import {atelierSceneMarkup} from './atelier-ui.mjs?v=6.7.0';
+import {createSeaAudio,loadAudio,saveAudio} from './audio.mjs?v=6.8.0';
+import {LOCATIONS,DESTINATIONS,ROUTES,MAP_PINS,GUIDE,resolveRoute,routeHash,loadPreferences,savePreferences,validatePreferences} from './world.mjs?v=6.8.0';
+import {icon} from './icons.mjs?v=6.8.0';
+import {GUIDE_NAME,getTutorial,stepAt,mascot,syncSticker} from './tutorial.mjs?v=6.8.0';
+import {initialLagoon,marineVisitors,occasionalVisitor,DIVE_REGIONS,diveRegion,remainingShells,tapSpot,startDive,spotLabel,basketLabel} from './lagoon.mjs?v=6.8.0';
+import {lagoonIcon} from './lagoon-art.mjs?v=6.8.0';
+import {activeShell,nextShell,selectNextShell,advanceShell,unopenedCount,pearlLabel,STAGE_COPY,trayPage} from './workshop.mjs?v=6.8.0';
+import {pearlSvg} from './pearl-renderer.mjs?v=6.8.0';
+import {OVERTONES,COLORS,SHAPES} from './pearl-catalog.mjs?v=6.8.0';
+import {workshopArt} from './workshop-art.mjs?v=6.8.0';
+import {createSave,snapshot,archiveView,discoveries,toggleFavorite,CATALOG_TOTAL,exportBackup,parseBackup,BACKUP_LIMIT} from './collection.mjs?v=6.8.0';
+import {RARITIES} from './pearl-generator.mjs?v=6.8.0';
+import {openDatabase,readRecord,commitRecord} from './save-store.mjs?v=6.8.0';
+import {changeJewelry,pearlOwnership,jewelryLayout,JEWEL_TYPES,BASE_STYLES,canSaveDesign} from './jewelry-model.mjs?v=6.8.0';
+import {jewelrySvg} from './jewelry-render.mjs?v=6.8.0';
+import {makeExport,svgBlob,pngBlob} from './jewelry-export.mjs?v=6.8.0';
+import {atelierSceneMarkup} from './atelier-ui.mjs?v=6.8.0';
 const $=id=>document.getElementById(id);
 const storage=()=>{try{return window.localStorage;}catch{return null;}};
+const seaAudio=createSeaAudio(window.AudioContext||window.webkitAudioContext);
+let soundOn=loadAudio(storage());seaAudio.enable(soundOn);
 let pref=loadPreferences(storage()),current=null,tutorialRoute='harbor',tutorialIndex=0,tutorialOrigin=null;
 let lagoon=initialLagoon(),lagoonMessage='Tap the oysters, sand and seaweed to see what you find.';
 let workshopMessage='',trayIndex=0;
@@ -89,7 +92,7 @@ function bindLagoon(){
   if(s.phase==='collected')continue;
   const button=$('lagoon-spot-'+s.key);
   button.addEventListener('click',e=>{
-   if(restoring)return;const r=tapSpot(lagoon,s.key);const changed=r.state!==lagoon;lagoon=r.state;lagoonMessage=r.message;if(changed)persist();updateLagoonStats();
+   if(restoring)return;const r=tapSpot(lagoon,s.key);const changed=r.state!==lagoon;lagoon=r.state;lagoonMessage=r.message;if(changed)persist();seaAudio.effect(r.kind==='ambient'&&s.kind==='bubble'?'bubble':r.kind);updateLagoonStats();
    if(r.kind==='collect'){
     button.disabled=true;button.className='lagoon-spot shell collected';button.setAttribute('aria-label','Collected oyster');button.innerHTML=lagoonIcon('shell')+'<span class="lagoon-collected-mark" aria-hidden="true">✓</span>';
     if(e.detail===0){const next=lagoon.spots.find(p=>p.phase==='visible'||p.phase==='hidden');(next?$('lagoon-spot-'+next.key):$('new-dive')).focus();}
@@ -97,7 +100,7 @@ function bindLagoon(){
    else if(r.kind==='ambient'){button.classList.remove('react');void button.offsetWidth;button.classList.add('react');}
   });
  }
- $('new-dive').addEventListener('click',()=>{if(restoring)return;const selected=$("dive-region").value;lagoon=startDive(lagoon,Object.hasOwn(DIVE_REGIONS,selected)?selected:diveRegion(lagoon));persist();lagoonMessage='A fresh dive awaits, with oysters in new places. Your basket is safe.';render('dock');$('new-dive').focus({preventScroll:true});});
+ $('new-dive').addEventListener('click',()=>{if(restoring)return;const selected=$("dive-region").value;lagoon=startDive(lagoon,Object.hasOwn(DIVE_REGIONS,selected)?selected:diveRegion(lagoon));persist();seaAudio.effect('dive');lagoonMessage='A fresh dive awaits, with oysters in new places. Your basket is safe.';render('dock');$('new-dive').focus({preventScroll:true});});
 }
 function titleCase(s){return s[0].toUpperCase()+s.slice(1);}
 function pearlCards(items,prefix){
@@ -132,6 +135,7 @@ function bindWorkshop(){
   const shell=activeShell(lagoon);
   if(restoring||!shell||current!=='workshop')return;
   const r=advanceShell(lagoon,shell.id,shell.stage);const changed=r.state!==lagoon;lagoon=r.state;workshopMessage=r.message;if(changed)persist();
+  if(changed)seaAudio.effect(r.kind==='reward'?'reward':shell.stage==='closed'?'crack':'reveal');
   if(r.kind==='reward')trayIndex=0;
   updateWorkshop();
   if(r.kind==='reward')($('next-shell').disabled?$('workshop-title'):$('next-shell')).focus({preventScroll:true});
@@ -278,7 +282,7 @@ function bindAtelier(){
 
 function render(key,focus=false){
  if($('tutorial-dialog').open){tutorialOrigin=null;$('tutorial-dialog').close();}
- clearJewelryExport();current=key;restoreCandidate=null;backupReadSeq++;
+ clearJewelryExport();current=key;seaAudio.scene(key==='dock'?diveRegion(lagoon):null);restoreCandidate=null;backupReadSeq++;
  $('scene').innerHTML=key==='harbor'?harbor():key==='dock'?lagoonScene():key==='workshop'?workshopScene():key==='archive'?archiveScene():atelierSceneMarkup('<section class="location-guide" id="location-guide"'+(pref.guideDismissed?' hidden':'')+'>'+guideBubble('atelier')+'</section>',link('harbor',icon('back')+' Back to harbor','back-link'),link('dock','Find more pearls','button-secondary'));
  for(const a of $('world-nav').querySelectorAll('a')){
   if(a.getAttribute('href')===routeHash(key))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
@@ -286,7 +290,7 @@ function render(key,focus=false){
  document.title=key==='harbor'?'A Sea We Treasure':LOCATIONS[key].name+' · A Sea We Treasure';
  if(key==='harbor'){
   $('dismiss-guide').addEventListener('click',()=>{pref={...pref,guideDismissed:true};save();$('settings-button').focus();});
-  $('harbor-bell').addEventListener('click',()=>{const b=$('harbor-bell');b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');$('harbor-feedback').textContent='A little chime drifts across the harbor. ✧';});
+  $('harbor-bell').addEventListener('click',()=>{seaAudio.effect('bell');const b=$('harbor-bell');b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');$('harbor-feedback').textContent='A little chime drifts across the harbor. ✧';});
  }
  if(key==='dock')bindLagoon();
  if(key==='workshop')bindWorkshop();
@@ -328,6 +332,12 @@ $('settings-panel').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preven
 $('motion-pref').addEventListener('change',e=>{if(restoring){applyPrefs();return;}pref={...pref,reduceMotion:e.target.checked};save();});
 $('guide-pref').addEventListener('change',e=>{if(restoring){applyPrefs();return;}pref={...pref,guideDismissed:!e.target.checked};save();});
 document.querySelector('.skip-link').addEventListener('click',e=>{e.preventDefault();$('scene-title')?.focus();});
+$('sound-pref').checked=soundOn;
+$('sound-pref').addEventListener('change',e=>{soundOn=e.target.checked;seaAudio.enable(soundOn);const saved=saveAudio(storage(),soundOn);const available=soundOn?seaAudio.unlock():true;$('sound-status').textContent=!available&&soundOn?'Audio is unavailable on this browser.':soundOn?'Sound enabled.':'Sound off.';if(!saved)$('sound-status').textContent+=' Applies for this visit only.';});
+document.addEventListener?.('click',()=>{if(soundOn)seaAudio.unlock();},{capture:true});
+document.addEventListener?.('visibilitychange',()=>seaAudio.visibility(!document.hidden));
+window.addEventListener('pagehide',()=>seaAudio.visibility(false));
+window.addEventListener('pageshow',()=>seaAudio.visibility(!document.hidden));
 navigation();window.addEventListener('hashchange',()=>syncRoute());window.addEventListener('beforeunload',e=>{if(pending||restoring){e.preventDefault();e.returnValue='';}});
 const factory=dbFactory();
 if(factory){$('scene').innerHTML='<p class="tray-empty">Opening your treasure book…</p>';saveStatus();initialize(factory);}

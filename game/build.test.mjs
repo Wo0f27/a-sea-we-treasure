@@ -8,7 +8,7 @@ import {LOCATIONS,DESTINATIONS} from './world.mjs';
 test('Pages build contains every relative entry, art file and preserved prototype destination',async()=>{
  const out=await mkdtemp(join(tmpdir(),'sea-we-treasure-'));
  try{
-  const manifest=await buildPages(out);assert.equal(manifest.length,32);
+  const manifest=await buildPages(out);assert.equal(manifest.length,33);
   for(const path of manifest)assert.ok((await stat(join(out,path))).isFile());
   for(const key of DESTINATIONS){const l=LOCATIONS[key];assert.ok(manifest.includes(l.preview.slice(2)));assert.ok(manifest.includes('game/art/'+l.art+'.svg'));}
   const page=await readFile(join(out,'index.html'),'utf8');

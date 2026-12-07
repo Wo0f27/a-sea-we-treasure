@@ -120,3 +120,6 @@ The source root also serves the harbor directly but use the assembly to follow p
 
 ## v6.7.0 — Diving locations
 - Select Shallow Lagoon, Coral Garden or Moonlit Grotto, then Explore again. Locations differ in visual atmosphere and marine residents, not pearl odds; all use the shared basket and deterministic rewards. The selected area is saved with the dive. 99 tests passed.
+
+## v6.8.0 — Optional sea sounds
+- Settings → Gentle sea sounds. Opt-in, local preference, starts on interaction; regional underwater ambience and quiet tap effects. Background tabs mute; collections and backups are unchanged. 103 tests passed.

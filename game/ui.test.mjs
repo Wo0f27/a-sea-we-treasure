@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {fakeDb} from '../prototypes/prl-p04/test-db.mjs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const source=['world.mjs','icons.mjs','tutorial.mjs','pearl-catalog.mjs','pearl-generator.mjs','pearl-renderer.mjs','lagoon.mjs','lagoon-art.mjs','workshop.mjs','workshop-art.mjs','jewelry-geometry.mjs','jewelry-model.mjs','jewelry-render.mjs','jewelry-export.mjs','atelier-ui.mjs','collection.mjs','save-store.mjs','app.mjs'].map(p=>readFileSync(new URL(p,import.meta.url),'utf8').replace(/^import .*?;\n/gm,'').replace(/^export /gm,'')).join('\n');
+const source=['audio.mjs','world.mjs','icons.mjs','tutorial.mjs','pearl-catalog.mjs','pearl-generator.mjs','pearl-renderer.mjs','lagoon.mjs','lagoon-art.mjs','workshop.mjs','workshop-art.mjs','jewelry-geometry.mjs','jewelry-model.mjs','jewelry-render.mjs','jewelry-export.mjs','atelier-ui.mjs','collection.mjs','save-store.mjs','app.mjs'].map(p=>readFileSync(new URL(p,import.meta.url),'utf8').replace(/^import .*?;\n/gm,'').replace(/^export /gm,'')).join('\n');
 // Event wiring harness only. It does not perform CSS viewport or real browser rendering.
 function harness(hash='',saved=new Map(),blocked=false,db=null){
  const elements=new Map(),events={};let scrolls=0;
@@ -232,4 +232,12 @@ test('occasional visitor appears only on alternating dives and reacts without re
  assert.equal(h.n('lagoon-count').textContent,0);assert.equal(h.n('lagoon-remaining').textContent,'6 to find');
  h.go('#workshop');h.go('#dock');assert.ok(h.n('lagoon-spot-2-guest-turtle'));
  h.n('new-dive').fire();await h.settled();assert.doesNotMatch(h.n('scene').innerHTML,/lagoon-encounter/);
+});
+
+test('sound control defaults off, persists independently and is safe on unsupported browsers',()=>{
+ const h=harness('#dock');assert.equal(h.n('sound-pref').checked,false);
+ h.n('sound-pref').checked=true;h.n('sound-pref').fire('change');assert.match(h.n('sound-status').textContent,/unavailable/);
+ assert.equal(h.saved.get('a-sea-we-treasure-audio-v1'),'true');
+ const r=harness('#dock',h.saved);assert.equal(r.n('sound-pref').checked,true);
+ r.n('sound-pref').checked=false;r.n('sound-pref').fire('change');assert.equal(r.saved.get('a-sea-we-treasure-audio-v1'),'false');
 });
