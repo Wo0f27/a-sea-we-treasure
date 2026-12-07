@@ -166,3 +166,19 @@ main{padding-top:24px;padding-bottom:15px}.eyebrow{margin:0 0 7px;color:#57817d;
 @media(max-width:760px){.lagoon-motes i:nth-child(n+9){display:none}}
 @media(prefers-reduced-motion:reduce){.lagoon-atmosphere *{animation:none!important;transform:none!important}}
 :root[data-reduce-motion=true] .lagoon-atmosphere *{animation:none!important;transform:none!important}
+
+/* v6.6: occasional visitors have their own clear, shallow-water encounter nook. */
+.lagoon-encounter{position:relative;min-height:88px;border-radius:0 0 12px 12px;margin-top:5px;overflow:hidden;background:linear-gradient(160deg,#c5e8dc,#79bcc2);isolation:isolate}
+.encounter-caption{position:absolute;left:9px;top:8px;font-size:10px;font-weight:800;color:#285e67;pointer-events:none}
+.lagoon-encounter .lagoon-spot{width:72px;height:72px;touch-action:manipulation}
+.lagoon-encounter .lagoon-spot svg{animation:guest-float 4.5s ease-in-out infinite}
+@keyframes guest-float{50%{transform:translateY(-5px)}}
+.lagoon-spot.react.turtle .turtle-flippers{transform-origin:46px 50px;animation:guest-paddle .6s ease-in-out 2}
+@keyframes guest-paddle{50%{transform:scaleY(.75) rotate(7deg)}}
+.lagoon-spot.react.seahorse .seahorse-tail{transform-origin:49px 51px;animation:guest-tail .9s ease-in-out}
+@keyframes guest-tail{50%{transform:rotate(-25deg)}}
+.lagoon-spot.react.school .school-fish{animation:guest-school .8s ease-in-out calc(var(--fish-d)*.045s)}
+@keyframes guest-school{50%{transform:translateX(calc((var(--fish-d) - 2)*5px)) translateY(-5px)}}
+.lagoon-spot.react:is(.turtle,.seahorse,.school)::after{content:'✧';position:absolute;top:0;right:0;color:#fff5df;animation:visitor-sparkle 1s ease-out forwards;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.lagoon-spot.react:is(.turtle,.seahorse,.school)::after{opacity:1}}
+:root[data-reduce-motion=true] .lagoon-spot.react:is(.turtle,.seahorse,.school)::after{opacity:1}
