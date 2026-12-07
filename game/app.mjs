@@ -1,19 +1,19 @@
-import {LOCATIONS,DESTINATIONS,ROUTES,MAP_PINS,GUIDE,resolveRoute,routeHash,loadPreferences,savePreferences,validatePreferences} from './world.mjs?v=5.0.0';
-import {icon} from './icons.mjs?v=5.0.0';
-import {GUIDE_NAME,getTutorial,stepAt,mascot,syncSticker} from './tutorial.mjs?v=5.0.0';
-import {initialLagoon,remainingShells,tapSpot,startDive,spotLabel,basketLabel} from './lagoon.mjs?v=5.0.0';
-import {lagoonIcon} from './lagoon-art.mjs?v=5.0.0';
-import {activeShell,nextShell,selectNextShell,advanceShell,unopenedCount,pearlLabel,STAGE_COPY,trayPage} from './workshop.mjs?v=5.0.0';
-import {pearlSvg} from './pearl-renderer.mjs?v=5.0.0';
-import {OVERTONES,COLORS,SHAPES} from './pearl-catalog.mjs?v=5.0.0';
-import {workshopArt} from './workshop-art.mjs?v=5.0.0';
-import {createSave,snapshot,archiveView,discoveries,toggleFavorite,CATALOG_TOTAL,exportBackup,parseBackup,BACKUP_LIMIT} from './collection.mjs?v=5.0.0';
-import {RARITIES} from './pearl-generator.mjs?v=5.0.0';
-import {openDatabase,readRecord,commitRecord} from './save-store.mjs?v=5.0.0';
-import {changeJewelry,pearlOwnership,jewelryLayout} from './jewelry-model.mjs?v=5.0.0';
-import {jewelrySvg} from './jewelry-render.mjs?v=5.0.0';
-import {makeExport,svgBlob,pngBlob} from './jewelry-export.mjs?v=5.0.0';
-import {atelierSceneMarkup} from './atelier-ui.mjs?v=5.0.0';
+import {LOCATIONS,DESTINATIONS,ROUTES,MAP_PINS,GUIDE,resolveRoute,routeHash,loadPreferences,savePreferences,validatePreferences} from './world.mjs?v=6.0.0';
+import {icon} from './icons.mjs?v=6.0.0';
+import {GUIDE_NAME,getTutorial,stepAt,mascot,syncSticker} from './tutorial.mjs?v=6.0.0';
+import {initialLagoon,remainingShells,tapSpot,startDive,spotLabel,basketLabel} from './lagoon.mjs?v=6.0.0';
+import {lagoonIcon} from './lagoon-art.mjs?v=6.0.0';
+import {activeShell,nextShell,selectNextShell,advanceShell,unopenedCount,pearlLabel,STAGE_COPY,trayPage} from './workshop.mjs?v=6.0.0';
+import {pearlSvg} from './pearl-renderer.mjs?v=6.0.0';
+import {OVERTONES,COLORS,SHAPES} from './pearl-catalog.mjs?v=6.0.0';
+import {workshopArt} from './workshop-art.mjs?v=6.0.0';
+import {createSave,snapshot,archiveView,discoveries,toggleFavorite,CATALOG_TOTAL,exportBackup,parseBackup,BACKUP_LIMIT} from './collection.mjs?v=6.0.0';
+import {RARITIES} from './pearl-generator.mjs?v=6.0.0';
+import {openDatabase,readRecord,commitRecord} from './save-store.mjs?v=6.0.0';
+import {changeJewelry,pearlOwnership,jewelryLayout,JEWEL_TYPES,BASE_STYLES,canSaveDesign} from './jewelry-model.mjs?v=6.0.0';
+import {jewelrySvg} from './jewelry-render.mjs?v=6.0.0';
+import {makeExport,svgBlob,pngBlob} from './jewelry-export.mjs?v=6.0.0';
+import {atelierSceneMarkup} from './atelier-ui.mjs?v=6.0.0';
 const $=id=>document.getElementById(id);
 const storage=()=>{try{return window.localStorage;}catch{return null;}};
 let pref=loadPreferences(storage()),current=null,tutorialRoute='harbor',tutorialIndex=0,tutorialOrigin=null;
@@ -209,15 +209,22 @@ function renderAtelier(){
  const selectedIndex=cs.findIndex(c=>c.pearlId===jewelSelected);
  $('jewel-left').disabled=selectedIndex<=0;$('jewel-right').disabled=selectedIndex===cs.length-1;
  $('jewel-start').hidden=!!draft;$('jewel-editor').hidden=!draft;$('jewel-new').disabled=loading||restoring||jewelBusy;
- $('jewel-save').disabled=!draft||!cs.length||jewelBusy;$('jewel-svg').disabled=$('jewel-png').disabled=!cs.length;
+ $('jewel-save').disabled=!draft||!canSaveDesign(d)||jewelBusy;$('jewel-svg').disabled=$('jewel-png').disabled=!cs.length;
  if(draft){
-  for(const k of ['name','type','metal','length','gap','arrangement'])$('jewel-'+k).value=String(d[k]);
+  const t=JEWEL_TYPES[d.type],mounted=d.type==='ring'||d.type==='earrings',full=cs.length>=t.max;
+  $('jewel-baseStyle').innerHTML=t.styles.map(id=>'<option value="'+id+'">'+BASE_STYLES[id]+'</option>').join('');
+  for(const k of ['name','type','metal','baseStyle','length','gap','arrangement'])$('jewel-'+k).value=String(d[k]);
+  $('jewel-length-label').hidden=d.type==='earrings';$('jewel-length-text').textContent=d.type==='ring'?'Band circumference (mm)':'Length (mm)';
+  $('jewel-length').min=d.type==='ring'?45:100;$('jewel-length').max=d.type==='ring'?75:600;
+  $('jewel-gap-label').hidden=$('jewel-arrangement-label').hidden=mounted;
+  $('jewel-type-hint').textContent=d.type==='ring'?'A ring holds one pearl.':d.type==='earrings'?'Choose two separate pearls to make a pair. They may match or be different.':'Adjust the base length and spacing to fit your pearls.';
+  if($('jewel-metal-swatches').querySelectorAll)for(const b of $('jewel-metal-swatches').querySelectorAll('[data-jewel-metal]'))b.setAttribute('aria-pressed',String(b.dataset.jewelMetal===d.metal));
   const available=lagoon.pearls.filter(p=>!cs.some(c=>c.pearlId===p.id)&&(pearlOwnership(j,p.id).status==='available'||pearlOwnership(j,p.id).pieceId===draft.pieceId));
   const pages=Math.max(1,Math.ceil(available.length/12));jewelPage=Math.max(0,Math.min(jewelPage,pages-1));
   $('jewel-inventory').innerHTML=available.slice(jewelPage*12,jewelPage*12+12).map((p,i)=>'<button type="button" data-jewel-add="'+p.id+'">'+pearlSvg(p.spec,'pick-'+i)+'<strong>'+escapeText(p.name)+'</strong><span>'+p.spec.sizeMm+' mm · '+escapeText(p.rarity)+'</span><span>+ Add</span></button>').join('')||'<p>No available pearls. Find more in the lagoon and open your shells, or dismantle an old piece.</p>';
   $('jewel-page').textContent=(jewelPage+1)+' / '+pages;$('jewel-prev').disabled=jewelPage===0;$('jewel-next').disabled=jewelPage===pages-1;
  }
- $('jewel-saved').innerHTML=j.pieces.map(p=>'<article class="saved-jewel"><strong>'+escapeText(p.design.name)+'</strong><span>'+titleCase(p.design.type)+' · '+p.design.components.length+' pearls</span><div class="jewel-actions"><button data-jewel-view="'+p.id+'" '+(draft?'disabled':'')+'>View</button><button data-jewel-edit="'+p.id+'" '+(draft?'disabled':'')+'>Edit</button><button data-jewel-delete="'+p.id+'" '+(draft?.pieceId===p.id?'disabled':'')+'>Dismantle</button></div></article>').join('')||'<p>No saved jewelry yet.</p>';
+ $('jewel-saved').innerHTML=j.pieces.map(p=>'<article class="saved-jewel"><strong>'+escapeText(p.design.name)+'</strong><span>'+JEWEL_TYPES[p.design.type].label+' · '+p.design.components.length+' pearls</span><div class="jewel-actions"><button data-jewel-view="'+p.id+'" '+(draft?'disabled':'')+'>View</button><button data-jewel-edit="'+p.id+'" '+(draft?'disabled':'')+'>Edit</button><button data-jewel-delete="'+p.id+'" '+(draft?.pieceId===p.id?'disabled':'')+'>Dismantle</button></div></article>').join('')||'<p>No saved jewelry yet.</p>';
  $('jewel-confirm').hidden=$('jewel-confirm-delete').hidden=$('jewel-confirm-cancel').hidden=!jewelDeleteId;
  if(jewelDeleteId)$('jewel-confirm').textContent='Dismantle this piece? All its pearls will be available again.';
 }
@@ -237,7 +244,7 @@ async function atelierAction(action){
   clearJewelryExport();
   if(current==='atelier'){renderAtelier();jewelryMessage(action.kind==='save'?(failed?'Jewelry kept for this visit only. Export a backup.':'Your jewelry is saved!'):action.kind==='delete'?'Pearls returned to your collection.':action.kind==='cancel'?'Draft canceled. Your saved designs are unchanged.':'');}
  }catch(e){if(/another tab/.test(e.message)){failed=true;saveError=e.message;}if(current==='atelier'){renderAtelier();jewelryMessage(e.message);}}
- finally{jewelBusy=false;restoring=false;saveStatus();if(current==='atelier'){$('jewel-new').disabled=loading;$('jewel-save').disabled=!record.jewelry.draft?.design.components.length;}syncRoute();}
+ finally{jewelBusy=false;restoring=false;saveStatus();if(current==='atelier'){$('jewel-new').disabled=loading;$('jewel-save').disabled=!canSaveDesign(record.jewelry.draft?.design);}syncRoute();}
 }
 async function prepareJewelry(kind){
  const d=viewedDesign();if(!d?.components.length)return;clearJewelryExport();const seq=jewelExportSeq;
@@ -256,7 +263,8 @@ function bindAtelier(){
  on('new',()=>atelierAction({kind:'new'}));on('save',()=>atelierAction({kind:'save'}));on('cancel',()=>atelierAction({kind:'cancel'}));
  for(const kind of ['rotate','remove','pendant'])on(kind,()=>atelierAction({kind,id:jewelSelected}));
  on('left',()=>atelierAction({kind:'move',id:jewelSelected,direction:-1}));on('right',()=>atelierAction({kind:'move',id:jewelSelected,direction:1}));
- for(const field of ['name','type','metal','length','gap','arrangement'])$('jewel-'+field).addEventListener('change',e=>atelierAction({kind:'set',field,value:['length','gap'].includes(field)?Number(e.target.value):e.target.value}));
+ for(const field of ['name','type','metal','baseStyle','length','gap','arrangement'])$('jewel-'+field).addEventListener('change',e=>atelierAction({kind:'set',field,value:['length','gap'].includes(field)?Number(e.target.value):e.target.value}));
+ $('jewel-metal-swatches').addEventListener('click',e=>{const value=e.target.closest?.('[data-jewel-metal]')?.dataset.jewelMetal;if(value)atelierAction({kind:'set',field:'metal',value});});
  $('jewel-inventory').addEventListener('click',e=>{const id=e.target.closest?.('[data-jewel-add]')?.dataset.jewelAdd;if(id)atelierAction({kind:'add',id});});
  $('jewel-strip').addEventListener('click',e=>{const id=e.target.closest?.('[data-jewel-select]')?.dataset.jewelSelect;if(id){jewelSelected=id;renderAtelier();}});
  $('jewel-preview').addEventListener('click',e=>{const i=e.target.closest?.('[data-component]')?.dataset.component;if(i===undefined||!record.jewelry.draft)return;const d=viewedDesign(),ordered=[...d.components.filter(c=>c.attachment==='strand'),...d.components.filter(c=>c.attachment==='pendant')];jewelSelected=ordered[Number(i)]?.pearlId;renderAtelier();});

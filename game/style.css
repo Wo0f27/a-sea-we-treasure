@@ -71,3 +71,11 @@ main{padding-top:24px;padding-bottom:15px}.eyebrow{margin:0 0 7px;color:#57817d;
 .atelier-message{min-height:1.5em;color:#315c62}.saved-jewel{border-bottom:1px solid #d4e5df;padding:12px 0;display:grid;gap:4px;overflow-wrap:anywhere}.saved-jewel>span{font-size:.85rem}.atelier-save{padding-top:8px;border-top:1px solid #d4e5df}.atelier-panel img{max-width:100%;max-height:250px;object-fit:contain;background:#e7eeea;border-radius:12px}.atelier-layout [hidden]{display:none!important}
 @media(max-width:760px){.atelier-layout{grid-template-columns:minmax(0,1fr)}.jewel-preview{height:220px}.atelier-preview-card{position:sticky;top:0;z-index:2;box-shadow:0 4px 10px #345a5215}.jewel-actions button,.jewel-actions a{flex:1 1 auto}.jewel-strip button{flex:0 0 56px}.jewel-inventory{grid-template-columns:repeat(2,minmax(0,1fr))}.jewel-setting-grid{gap:8px}.atelier-layout h2{font-size:1.25rem}}
 @media(max-width:380px){.jewel-preview{height:175px}.atelier-preview-card{padding:8px}.jewel-actions{gap:5px}.jewel-actions button{padding:7px 8px;font-size:.85rem}}
+
+/* v6 materials cabinet: visual choices supplement the labelled native selector. */
+.jewel-metal-swatches{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.jewel-metal-swatches button{display:flex;align-items:center;gap:7px;border:1px solid #ccdfd8;border-radius:10px;padding:7px;background:#f8faf3;color:#315c62;min-height:48px;min-width:0;font:inherit;font-size:.78rem;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.jewel-metal-swatches button span{display:block;flex:0 0 23px;width:23px;height:23px;border-radius:50%;border:1px solid var(--edge);background:radial-gradient(circle at 30% 25%,var(--shine),var(--swatch) 58%,var(--edge))}
+.jewel-metal-swatches button[aria-pressed=true]{outline:2px solid #408b82;background:#dcece5}
+.jewel-inventory button:disabled{opacity:.5;cursor:default}
+@media(max-width:380px){.jewel-metal-swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}

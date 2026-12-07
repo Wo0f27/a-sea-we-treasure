@@ -11,10 +11,10 @@
 | 0.7 | Isolated technical experiments | P01–P05 implemented; real-device checks pending |
 | v1 | Application foundation + world navigation | v1.0.3 implemented; owner authorized v2 |
 | v2 | Interactive diving environment | v2.0.0 implemented; owner authorized v3 |
-| v3 | Shell opening and pearl generation | v3.0.0 implemented; owner review pending |
-| v4 | Inventory, discovery catalog, persistence + backups | Pending |
-| v5 | Bracelet/necklace editor foundation, early exports | Pending |
-| v6 | Additional jewelry types and materials | Pending |
+| v3 | Shell opening and pearl generation | v3.0.0 implemented; owner authorized v4 |
+| v4 | Inventory, discovery catalog, persistence + backups | v4.0.0 implemented; owner authorized v5 |
+| v5 | Bracelet/necklace editor foundation, early exports | v5.0.0 implemented; owner authorized v6 |
+| v6 | Additional jewelry types and materials | v6.0.0 implemented; owner review pending |
 | v7 | Advanced customization, Creative Mode, gallery/export | Pending |
 | v8 | Additional environments and fishing | Pending |
 | v9 | Accessibility, mobile/export reliability, polish, stable | Pending |

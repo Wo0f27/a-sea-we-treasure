@@ -65,6 +65,6 @@ test('production DB name separate from lab, missing or denied factory rejects no
 
 test('v4 migration retains exact specimens, preferences and revision; damaged legacy is rejected',()=>{
  const original=sample(),{jewelry,...legacy}=original;legacy.schemaVersion=1;legacy.revision=22;
- const migrated=validateSave(legacy);assert.equal(migrated.schemaVersion,2);assert.equal(migrated.revision,22);assert.deepEqual(migrated.state,legacy.state);assert.deepEqual(migrated.favorites,legacy.favorites);assert.deepEqual(migrated.jewelry,jewelry);
+ const migrated=validateSave(legacy);assert.equal(migrated.schemaVersion,3);assert.equal(migrated.revision,22);assert.deepEqual(migrated.state,legacy.state);assert.deepEqual(migrated.favorites,legacy.favorites);assert.deepEqual(migrated.jewelry,jewelry);
  legacy.state.pearls[0].spec.sizeMm=99;assert.throws(()=>validateSave(legacy));
 });

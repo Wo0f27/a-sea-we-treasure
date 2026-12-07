@@ -146,3 +146,18 @@ test('atelier UI adds actual collected pearls, persists draft, saves piece and r
  b.n('jewel-saved').fire('click',{target:{closest:()=>({dataset:{jewelDelete:'piece-1'}})}});assert.equal(b.n('jewel-confirm').hidden,false);
  b.n('jewel-confirm-delete').fire();await b.settled();assert.match(b.n('jewel-saved').innerHTML,/No saved jewelry/);b.go('#archive');assert.doesNotMatch(b.n('archive-grid').innerHTML,/Assigned|Reserved/);
 });
+
+test('expanded atelier type-specific controls and material swatch preserve two-earring draft through save',async()=>{
+ const db=fakeDb(),a=harness('#dock',new Map(),false,db);await a.settled();
+ a.n('lagoon-spot-1-oyster-a').fire();a.go('#workshop');for(let i=0;i<3;i++)a.n('shell-action').fire();await a.settled();
+ a.go('#atelier');a.n('jewel-new').fire();a.n('jewel-type').value='earrings';a.n('jewel-type').fire('change');
+ assert.equal(a.n('jewel-length-label').hidden,true);assert.equal(a.n('jewel-gap-label').hidden,true);assert.match(a.n('jewel-type-hint').textContent,/two separate/);
+ const add=id=>a.n('jewel-inventory').fire('click',{target:{closest:()=>({dataset:{jewelAdd:id}})}});
+ add('pearl-1-0-0');assert.equal(a.n('jewel-save').disabled,true);add('pearl-1-0-1');assert.equal(a.n('jewel-save').disabled,false);
+ a.n('jewel-baseStyle').value='drop';a.n('jewel-baseStyle').fire('change');
+ a.n('jewel-metal-swatches').fire('click',{target:{closest:()=>({dataset:{jewelMetal:'dark'}})}});
+ assert.equal(a.n('jewel-metal').value,'dark');assert.match(a.n('jewel-preview').innerHTML,/earrings preview/);
+ a.n('jewel-type').value='ring';a.n('jewel-type').fire('change');assert.equal(a.n('jewel-type').value,'earrings');assert.match(a.n('jewel-message').textContent,/Remove extras/);
+ await a.settled();a.n('jewel-save').fire();await a.settled();assert.match(a.n('jewel-saved').innerHTML,/Earrings \(pair\)/);
+ const b=harness('#atelier',new Map(),false,db);await b.settled();assert.match(b.n('jewel-preview').innerHTML,/earrings preview/);assert.match(b.n('jewel-preview').innerHTML,/#4c505f/);
+});

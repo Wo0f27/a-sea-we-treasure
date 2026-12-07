@@ -1,8 +1,8 @@
-// Production save schema v2 (legacy v1 migrates on read). Freeze generator v1 semantics for future migrations.
-import {initialLagoon,newDive} from './lagoon.mjs?v=5.0.0';
-import {generateShell,RARITIES,VARIANTS} from './pearl-generator.mjs?v=5.0.0';
-import {validatePreferences} from './world.mjs?v=5.0.0';
-import {emptyJewelry,validateJewelry} from './jewelry-model.mjs?v=5.0.0';
+// Production save schema v3 (legacy v1/v2 migrate on read). Freeze generator v1 semantics for future migrations.
+import {initialLagoon,newDive} from './lagoon.mjs?v=6.0.0';
+import {generateShell,RARITIES,VARIANTS} from './pearl-generator.mjs?v=6.0.0';
+import {validatePreferences} from './world.mjs?v=6.0.0';
+import {emptyJewelry,validateJewelry} from './jewelry-model.mjs?v=6.0.0';
 const guard=(ok,message)=>{if(!ok)throw Error(message);};
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const keys=(x,ks)=>object(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));
@@ -13,14 +13,14 @@ export const BACKUP_FORMAT='a-sea-we-treasure';
 export const BACKUP_LIMIT=24000000;
 export const discoveries=state=>[...new Set(state.pearls.map(p=>p.variantKey))].sort();
 export function createSave(state=initialLagoon(),preferences=validatePreferences(null)){
- return {schemaVersion:2,jewelry:emptyJewelry(),revision:0,state,favorites:[],discoveries:discoveries(state),preferences};
+ return {schemaVersion:3,jewelry:emptyJewelry(),revision:0,state,favorites:[],discoveries:discoveries(state),preferences};
 }
 export function snapshot(record,state,favorites,preferences){return {...record,state,favorites,discoveries:discoveries(state),preferences};}
 export function validateSave(raw){
- guard([1,2].includes(raw?.schemaVersion),'Unsupported save version.');
+ guard([1,2,3].includes(raw?.schemaVersion),'Unsupported save version.');
  if(raw.schemaVersion===1){
   guard(keys(raw,['schemaVersion','revision','state','favorites','discoveries','preferences']),'Invalid legacy record.');
-  raw={...raw,schemaVersion:2,jewelry:emptyJewelry()};
+  raw={...raw,schemaVersion:3,jewelry:emptyJewelry()};
  }
  guard(keys(raw,['schemaVersion','revision','state','favorites','discoveries','preferences','jewelry'])&&int(raw.revision,0,Number.MAX_SAFE_INTEGER-1),'Invalid save record.');
  const s=raw.state;
@@ -48,6 +48,11 @@ export function validateSave(raw){
   if(target.phase!=='ambient')guard(shellMap.has('shell-'+s.round+'-'+target.slot)===(phase==='collected'),'Basket and lagoon disagree.');
  }
  guard(equal(raw.preferences,validatePreferences(raw.preferences)),'Invalid preferences.');
+ if(raw.schemaVersion===2){
+  validateJewelry(raw.jewelry,s.pearls,{legacy:true});
+  const jewelry=structuredClone(raw.jewelry);for(const p of jewelry.pieces)p.design.baseStyle='fine';if(jewelry.draft)jewelry.draft.design.baseStyle='fine';
+  raw={...raw,schemaVersion:3,jewelry};
+ }
  validateJewelry(raw.jewelry,s.pearls);
  return structuredClone(raw);
 }
