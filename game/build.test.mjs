@@ -26,7 +26,7 @@ test('Pages runtime uses one release version for entry assets and every app modu
  const app=await readFile(new URL('./app.mjs',import.meta.url),'utf8');
  const version=page.match(/<meta name="app-version" content="([^"]+)">/)?.[1];
  assert.ok(version);
- assert.ok(page.includes('v'+version+' · Jewelry Atelier'));
+ assert.ok(page.includes('v'+version+' · Living Lagoon'));
  for(const file of ['style.css','app.mjs'])assert.ok(page.includes('./game/'+file+'?v='+version+'"'));
  const imports=[...app.matchAll(/from '(\.\/[^']+)'/g)];
  assert.ok(imports.some(([,path])=>path==='./tutorial.mjs?v='+version));

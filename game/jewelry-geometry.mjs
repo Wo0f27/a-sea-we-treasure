@@ -1,4 +1,4 @@
-import {validateSpec} from './pearl-renderer.mjs?v=6.0.0';
+import {validateSpec} from './pearl-renderer.mjs?v=6.1.0';
 
 // All model-space measurements are in mm. Radius includes the conservative
 // control-point hull of the source SVG silhouette at any rotation.

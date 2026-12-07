@@ -1,7 +1,7 @@
 // Exploration state; outcomes fixed at collection and persisted by the app.
-import {generateShell} from './pearl-generator.mjs?v=6.0.0';
+import {generateShell} from './pearl-generator.mjs?v=6.1.0';
 export const LAGOON='shallow-lagoon';
-// Six collectible positions deliberately separated for 320px portrait touch layouts.
+// Frozen pre-v6.1 layout for validating existing saves and backups.
 // The first visible oyster always uses slot 0 for the matched starter reward.
 export const SPOTS=Object.freeze([
  {id:'oyster-a',kind:'shell',x:18,y:61},{id:'sand-a',kind:'sand',x:50,y:61},{id:'oyster-b',kind:'shell',x:82,y:61},
@@ -10,12 +10,28 @@ export const SPOTS=Object.freeze([
  {id:'bubble-a',kind:'bubble',x:35,y:16},{id:'bubble-b',kind:'bubble',x:70,y:16}
 ].map(Object.freeze));
 const collectible=kind=>['shell','sand','weed'].includes(kind);
-export function newDive(round){
- // Keep targets well separated while changing their locations between dives.
+export function legacyDive(round){
+ // Preserve the exact historical layout, including the old mirrored dives.
  const mirror=round%2===0;
  return SPOTS.map((s,slot)=>({...s,slot,x:mirror?100-s.x:s.x,key:round+'-'+s.id,phase:collectible(s.kind)?(s.kind==='shell'?'visible':'hidden'):'ambient'}));
 }
-export function initialLagoon(seed=Math.floor(Math.random()*0x100000000)){return {version:1,seed:seed>>>0,round:1,spots:newDive(1),shells:[],pearls:[],active:null};}
+// Layout-only random stream: never changes the pearl generator or its rewards.
+function layoutRandom(seed,round){
+ let n=(seed^Math.imul(round,0x9e3779b1)^0x6f45a213)>>>0;
+ return ()=>{n=(n+0x6d2b79f5)>>>0;let z=n;z=Math.imul(z^z>>>15,z|1);z^=z+Math.imul(z^z>>>7,z|61);return ((z^z>>>14)>>>0)/4294967296;};
+}
+export function newDive(round,seed=0){
+ const random=layoutRandom(seed,round),range=(min,max)=>Math.round((min+(max-min)*random())*100)/100;
+ // Stratified, jittered zones stay clear of the ambient layer, edges and other
+ // touch targets. Shuffle which oyster/hiding place occupies each zone.
+ const cells=[];
+ for(const [minY,maxY] of [[59,64],[82,88]]){
+  for(const [minX,maxX] of [[13,24],[43,57],[76,87]])cells.push({x:range(minX,maxX),y:range(minY,maxY)});
+ }
+ for(let i=cells.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]];}
+ return SPOTS.map((s,slot)=>({...s,...(slot<6?cells[slot]:{}),slot,key:round+'-'+s.id,phase:collectible(s.kind)?(s.kind==='shell'?'visible':'hidden'):'ambient'}));
+}
+export function initialLagoon(seed=Math.floor(Math.random()*0x100000000)){return {version:1,seed:seed>>>0,round:1,spots:newDive(1,seed>>>0),shells:[],pearls:[],active:null};}
 export const remainingShells=state=>state.spots.filter(s=>s.phase==='visible'||s.phase==='hidden').length;
 const result=(state,message,kind)=>({state,message,kind});
 export function tapSpot(state,key){
@@ -31,7 +47,7 @@ export function tapSpot(state,key){
  const next={...state,spots,shells:[...state.shells,shell]};
  return result(next,remainingShells(next)===0?'You found every oyster here! Explore again whenever you like.':'A little oyster joins your basket!','collect');
 }
-export function startDive(state){return {...state,round:state.round+1,spots:newDive(state.round+1)};}
+export function startDive(state){return {...state,round:state.round+1,spots:newDive(state.round+1,state.seed)};}
 export function spotLabel(spot){
  if(spot.phase==='collected')return 'Collected oyster';
  if(spot.phase==='visible')return 'Collect oyster';

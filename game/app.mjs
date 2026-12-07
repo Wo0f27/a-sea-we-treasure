@@ -1,19 +1,19 @@
-import {LOCATIONS,DESTINATIONS,ROUTES,MAP_PINS,GUIDE,resolveRoute,routeHash,loadPreferences,savePreferences,validatePreferences} from './world.mjs?v=6.0.0';
-import {icon} from './icons.mjs?v=6.0.0';
-import {GUIDE_NAME,getTutorial,stepAt,mascot,syncSticker} from './tutorial.mjs?v=6.0.0';
-import {initialLagoon,remainingShells,tapSpot,startDive,spotLabel,basketLabel} from './lagoon.mjs?v=6.0.0';
-import {lagoonIcon} from './lagoon-art.mjs?v=6.0.0';
-import {activeShell,nextShell,selectNextShell,advanceShell,unopenedCount,pearlLabel,STAGE_COPY,trayPage} from './workshop.mjs?v=6.0.0';
-import {pearlSvg} from './pearl-renderer.mjs?v=6.0.0';
-import {OVERTONES,COLORS,SHAPES} from './pearl-catalog.mjs?v=6.0.0';
-import {workshopArt} from './workshop-art.mjs?v=6.0.0';
-import {createSave,snapshot,archiveView,discoveries,toggleFavorite,CATALOG_TOTAL,exportBackup,parseBackup,BACKUP_LIMIT} from './collection.mjs?v=6.0.0';
-import {RARITIES} from './pearl-generator.mjs?v=6.0.0';
-import {openDatabase,readRecord,commitRecord} from './save-store.mjs?v=6.0.0';
-import {changeJewelry,pearlOwnership,jewelryLayout,JEWEL_TYPES,BASE_STYLES,canSaveDesign} from './jewelry-model.mjs?v=6.0.0';
-import {jewelrySvg} from './jewelry-render.mjs?v=6.0.0';
-import {makeExport,svgBlob,pngBlob} from './jewelry-export.mjs?v=6.0.0';
-import {atelierSceneMarkup} from './atelier-ui.mjs?v=6.0.0';
+import {LOCATIONS,DESTINATIONS,ROUTES,MAP_PINS,GUIDE,resolveRoute,routeHash,loadPreferences,savePreferences,validatePreferences} from './world.mjs?v=6.1.0';
+import {icon} from './icons.mjs?v=6.1.0';
+import {GUIDE_NAME,getTutorial,stepAt,mascot,syncSticker} from './tutorial.mjs?v=6.1.0';
+import {initialLagoon,remainingShells,tapSpot,startDive,spotLabel,basketLabel} from './lagoon.mjs?v=6.1.0';
+import {lagoonIcon} from './lagoon-art.mjs?v=6.1.0';
+import {activeShell,nextShell,selectNextShell,advanceShell,unopenedCount,pearlLabel,STAGE_COPY,trayPage} from './workshop.mjs?v=6.1.0';
+import {pearlSvg} from './pearl-renderer.mjs?v=6.1.0';
+import {OVERTONES,COLORS,SHAPES} from './pearl-catalog.mjs?v=6.1.0';
+import {workshopArt} from './workshop-art.mjs?v=6.1.0';
+import {createSave,snapshot,archiveView,discoveries,toggleFavorite,CATALOG_TOTAL,exportBackup,parseBackup,BACKUP_LIMIT} from './collection.mjs?v=6.1.0';
+import {RARITIES} from './pearl-generator.mjs?v=6.1.0';
+import {openDatabase,readRecord,commitRecord} from './save-store.mjs?v=6.1.0';
+import {changeJewelry,pearlOwnership,jewelryLayout,JEWEL_TYPES,BASE_STYLES,canSaveDesign} from './jewelry-model.mjs?v=6.1.0';
+import {jewelrySvg} from './jewelry-render.mjs?v=6.1.0';
+import {makeExport,svgBlob,pngBlob} from './jewelry-export.mjs?v=6.1.0';
+import {atelierSceneMarkup} from './atelier-ui.mjs?v=6.1.0';
 const $=id=>document.getElementById(id);
 const storage=()=>{try{return window.localStorage;}catch{return null;}};
 let pref=loadPreferences(storage()),current=null,tutorialRoute='harbor',tutorialIndex=0,tutorialOrigin=null;
@@ -74,7 +74,7 @@ function spotMarkup(s){
 }
 function lagoonScene(){
  const l=LOCATIONS.dock,n=unopenedCount(lagoon);
- return '<div class="location-top">'+link('harbor',icon('back')+' Back to harbor','back-link')+'<span class="phase-pill"><span class="phase-dot"></span> Lagoon open</span></div><div class="hero lagoon-hero"><div><p class="eyebrow">DIVE INTO SOMETHING LITTLE AND LOVELY</p><h1 id="scene-title" tabindex="-1">Shallow Lagoon</h1><p class="hero-copy">Tap the shells, uncover sandy spots, or say hello to the fish. There’s no rush.</p></div></div><div class="lagoon-layout"><section class="lagoon-card" aria-label="Interactive lagoon"><div class="lagoon-stats"><span class="lagoon-counter">'+icon('shell')+' <strong id="lagoon-count">'+n+'</strong> in basket</span><span id="lagoon-remaining">'+remainingShells(lagoon)+' to find</span><span id="lagoon-dive">Dive '+lagoon.round+'</span></div><div class="lagoon-water" aria-label="Underwater exploration"><img src="./game/art/lagoon.svg" alt="" width="480" height="460"><div class="lagoon-surface-label" aria-hidden="true">SHALLOW LAGOON · TAP TO EXPLORE</div><div id="lagoon-spots" class="lagoon-spots">'+lagoon.spots.map(spotMarkup).join('')+'</div></div><p class="lagoon-message" id="lagoon-message" role="status">'+escapeText(lagoonMessage)+'</p><div class="lagoon-actions"><button type="button" id="new-dive" class="button-secondary">Explore again ↺</button>'+link('workshop','Visit workshop '+icon('arrow'),'button-primary')+'</div></section><aside class="lagoon-side"><section class="lagoon-basket-card"><p class="eyebrow">YOUR LITTLE BASKET</p><div class="lagoon-basket-icon">'+lagoonIcon('shell')+'</div><h2 id="lagoon-basket-title">'+basketLabel(n)+'</h2><p>Visit the Shell Workshop to open your oysters and discover what lies inside.</p><p class="session-notice">Your shells and pearls are saved on this browser when saving is available. Make a backup in the Archive.</p></section><section class="location-guide lagoon-guide" id="location-guide"'+(pref.guideDismissed?' hidden':'')+'>'+guideBubble('dock')+'</section><a class="lab-link" href="'+l.preview+'">Separate diving lab '+icon('arrow')+'</a></aside></div>';
+ return '<div class="location-top">'+link('harbor',icon('back')+' Back to harbor','back-link')+'<span class="phase-pill"><span class="phase-dot"></span> Lagoon open</span></div><div class="hero lagoon-hero"><div><p class="eyebrow">DIVE INTO SOMETHING LITTLE AND LOVELY</p><h1 id="scene-title" tabindex="-1">Shallow Lagoon</h1><p class="hero-copy">Tap the shells, uncover sandy spots, or say hello to the fish. Each new dive brings a different arrangement.</p></div></div><div class="lagoon-layout"><section class="lagoon-card" aria-label="Interactive lagoon"><div class="lagoon-stats"><span class="lagoon-counter">'+icon('shell')+' <strong id="lagoon-count">'+n+'</strong> in basket</span><span id="lagoon-remaining">'+remainingShells(lagoon)+' to find</span><span id="lagoon-dive">Dive '+lagoon.round+'</span></div><div class="lagoon-water" aria-label="Underwater exploration"><img src="./game/art/lagoon.svg" alt="" width="480" height="460"><div class="lagoon-surface-label" aria-hidden="true">SHALLOW LAGOON · TAP TO EXPLORE</div><div id="lagoon-spots" class="lagoon-spots">'+lagoon.spots.map(spotMarkup).join('')+'</div></div><p class="lagoon-message" id="lagoon-message" role="status">'+escapeText(lagoonMessage)+'</p><div class="lagoon-actions"><button type="button" id="new-dive" class="button-secondary">Explore again ↺</button>'+link('workshop','Visit workshop '+icon('arrow'),'button-primary')+'</div></section><aside class="lagoon-side"><section class="lagoon-basket-card"><p class="eyebrow">YOUR LITTLE BASKET</p><div class="lagoon-basket-icon">'+lagoonIcon('shell')+'</div><h2 id="lagoon-basket-title">'+basketLabel(n)+'</h2><p>Visit the Shell Workshop to open your oysters and discover what lies inside.</p><p class="session-notice">Your shells and pearls are saved on this browser when saving is available. Make a backup in the Archive.</p></section><section class="location-guide lagoon-guide" id="location-guide"'+(pref.guideDismissed?' hidden':'')+'>'+guideBubble('dock')+'</section><a class="lab-link" href="'+l.preview+'">Separate diving lab '+icon('arrow')+'</a></aside></div>';
 }
 function updateLagoonStats(){
  $('lagoon-count').textContent=unopenedCount(lagoon);
@@ -96,7 +96,7 @@ function bindLagoon(){
    else if(r.kind==='ambient'){button.classList.remove('react');void button.offsetWidth;button.classList.add('react');}
   });
  }
- $('new-dive').addEventListener('click',()=>{if(restoring)return;lagoon=startDive(lagoon);persist();lagoonMessage='A fresh little stretch of the lagoon awaits. Your basket is safe.';render('dock');$('new-dive').focus({preventScroll:true});});
+ $('new-dive').addEventListener('click',()=>{if(restoring)return;lagoon=startDive(lagoon);persist();lagoonMessage='A fresh stretch of the lagoon awaits, with oysters in new places. Your basket is safe.';render('dock');$('new-dive').focus({preventScroll:true});});
 }
 function titleCase(s){return s[0].toUpperCase()+s.slice(1);}
 function pearlCards(items,prefix){

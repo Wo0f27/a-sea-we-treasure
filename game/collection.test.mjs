@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initialLagoon,tapSpot,startDive} from './lagoon.mjs';
+import {initialLagoon,tapSpot,startDive,legacyDive,newDive} from './lagoon.mjs';
 import {advanceShell,selectNextShell} from './workshop.mjs';
 import {createSave,snapshot,validateSave,exportBackup,parseBackup,toggleFavorite,archiveView,discoveries,CATALOG_TOTAL} from './collection.mjs';
 import {commitRecord,readRecord,openDatabase,DB_NAME} from './save-store.mjs';
@@ -67,4 +67,29 @@ test('v4 migration retains exact specimens, preferences and revision; damaged le
  const original=sample(),{jewelry,...legacy}=original;legacy.schemaVersion=1;legacy.revision=22;
  const migrated=validateSave(legacy);assert.equal(migrated.schemaVersion,3);assert.equal(migrated.revision,22);assert.deepEqual(migrated.state,legacy.state);assert.deepEqual(migrated.favorites,legacy.favorites);assert.deepEqual(migrated.jewelry,jewelry);
  legacy.state.pearls[0].spec.sizeMm=99;assert.throws(()=>validateSave(legacy));
+});
+
+test('pre-v6.1 in-progress dives retain positions, collection phases and rewards until a new dive',()=>{
+ let s=initialLagoon(27);s={...s,spots:legacyDive(1)};
+ s=stage(collect(s),2);s=tapSpot(s,s.spots[1].key).state;
+ const old=createSave(s),decoded=parseBackup(exportBackup(old));
+ assert.deepEqual(decoded,old);assert.equal(decoded.state.spots[1].phase,'visible');
+ const newRecord=snapshot(decoded,startDive(decoded.state),[],decoded.preferences);
+ assert.deepEqual(validateSave(newRecord),newRecord);
+ assert.deepEqual(newRecord.state.spots,newDive(2,27));
+ assert.deepEqual(newRecord.state.shells,old.state.shells);
+ assert.equal(newRecord.state.active,old.state.active);
+});
+test('procedural backups accept only the complete seeded or legacy layout, not mixed or tampered coordinates',()=>{
+ const fresh=createSave(initialLagoon(27));
+ assert.deepEqual(parseBackup(exportBackup(fresh)),fresh);
+ for(const mutate of [
+  r=>r.state.spots[0].x+=.01,
+  r=>r.state.spots[0]={...legacyDive(1)[0]},
+  r=>r.state.spots.reverse(),
+  r=>r.state.spots[0].phase='collected',
+  r=>r.state.spots[1].phase='ambient'
+ ]){
+  const tampered=structuredClone(fresh);mutate(tampered);assert.throws(()=>validateSave(tampered));
+ }
 });

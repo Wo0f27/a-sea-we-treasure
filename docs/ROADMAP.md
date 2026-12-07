@@ -14,9 +14,18 @@
 | v3 | Shell opening and pearl generation | v3.0.0 implemented; owner authorized v4 |
 | v4 | Inventory, discovery catalog, persistence + backups | v4.0.0 implemented; owner authorized v5 |
 | v5 | Bracelet/necklace editor foundation, early exports | v5.0.0 implemented; owner authorized v6 |
-| v6 | Additional jewelry types and materials | v6.0.0 implemented; owner review pending |
+| v6 | Additional jewelry types and materials | v6.0.0 implemented |
+| v6.1 | Procedural clam positioning | Owner authorized; implemented |
+| v6.2 | Independent fish movement and behavior | Next; pending owner review |
+| v6.3 | Interactive marine creatures | Proposed |
+| v6.4 | Interactive vegetation and seabed objects | Proposed |
+| v6.5 | Underwater lighting, particles and parallax | Proposed |
+| v6.6 | Occasional visitors and environmental events | Proposed |
+| v6.7 | Additional diving locations | Proposed |
+| v6.8 | Optional ambient audio and effects | Proposed |
+| v6.9 | Mobile performance and polish | Proposed |
 | v7 | Advanced customization, Creative Mode, gallery/export | Pending |
-| v8 | Additional environments and fishing | Pending |
+| v8 | Fishing and further environments, if needed | Pending |
 | v9 | Accessibility, mobile/export reliability, polish, stable | Pending |
 | v10+ | Optional Space/Void or other fantasy expansions | Deferred |
 
@@ -27,6 +36,9 @@
 4. P04: seed-based discovery, matched clusters, persistence and ownership transaction spike, backup validation.
 5. P05: early SVG/PNG pipeline and mobile layout; undo/redo and constrained placement.
 Each prototype lives on an isolated development branch or clearly isolated prototype directory, with tests and limitations. Use synthetic specimens; no production saves or deployment. Failing assumptions trigger spec revision before v1. Prototype review before integrating.
+
+## Living Lagoon sequence
+The owner requested more varied clam locations and a more lively, interactive underwater environment after v6.0; v6.1 is authorized independently of subsequent proposed phases. Defer v7 until the underwater phase has been reviewed. No oxygen meter, countdown, damage, rapid tapping, forced progression, pearl loss or penalties for inactivity. Preserve all saves, Goma guidance and accessibility. Future regions and audio are proposals only; Space/Void remain final separate add-ons.
 
 ## Release discipline
 Scope a version; implement incrementally; run acceptance tests; inspect mobile and desktop; commit with clear messages; independently read GitHub commit/files. Keep known limitations and deferred items in changelog. User review/approval before moving significant versions. Publish only a tested and explicitly scoped stable build; use relative paths and preserve schema migration compatibility. A green build does not imply real-device testing.

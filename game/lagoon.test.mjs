@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initialLagoon,newDive,tapSpot,startDive,remainingShells,spotLabel,basketLabel,SPOTS,LAGOON} from './lagoon.mjs';
+import {initialLagoon,newDive,legacyDive,tapSpot,startDive,remainingShells,spotLabel,basketLabel,SPOTS,LAGOON} from './lagoon.mjs';
 import {lagoonIcon} from './lagoon-art.mjs';
 
 test('lagoon contains six collectible spots and five environmental reactions',()=>{
@@ -41,14 +41,29 @@ test('renewable dives preserve shells, reject stale keys and never duplicate rew
  assert.equal(basketLabel(1),'1 unopened shell');assert.equal(basketLabel(2),'2 unopened shells');
 });
 test('all targets fit and remain separate in narrow portrait and typical desktop playfields',()=>{
- for(const round of [1,2])for(const [w,h] of [[278,280],[333,366],[560,500],[728,520]]){
+ for(const seed of [0,1,27,4294967295])for(let round=1;round<=100;round++)for(const [w,h] of [[278,280],[333,366],[450,450],[560,500],[728,520],[718,450]]){
   const bw=w<=300?44:Math.max(44,Math.min(w*.16,w<600?72:78));
   const bh=w<=300?44:Math.max(44,Math.min(h*.16,w<600?72:78));
-  const centers=newDive(round).map(s=>[s.x*w/100,s.y*h/100]);
+  const centers=newDive(round,seed).map(s=>[s.x*w/100,s.y*h/100]);
   for(const [i,[x,y]] of centers.entries()){
    assert.ok(x-bw/2>=0&&x+bw/2<=w&&y-bh/2>=0&&y+bh/2<=h);
    for(const [a,b] of centers.slice(i+1))assert.ok(Math.abs(x-a)>=bw||Math.abs(y-b)>=bh,'overlap at '+w+'x'+h);
   }
  }
  assert.equal(SPOTS[0].kind,'shell');
+});
+
+test('seed and dive number generate repeatable varied layouts without changing spot identities',()=>{
+ const positions=spots=>spots.slice(0,6).map(({x,y})=>[x,y]);
+ const signatures=new Set();
+ for(let round=1;round<=150;round++){
+  const a=newDive(round,27),b=newDive(round,27);
+  assert.deepEqual(a,b);assert.notDeepEqual(positions(a),positions(legacyDive(round)));
+  assert.notDeepEqual(positions(a),positions(newDive(round,28)));
+  assert.deepEqual(a.map(({id,kind,slot,key,phase})=>({id,kind,slot,key,phase})),legacyDive(round).map(({id,kind,slot,key,phase})=>({id,kind,slot,key,phase})));
+  signatures.add(JSON.stringify(positions(a)));
+ }
+ assert.equal(signatures.size,150);
+ assert.deepEqual(initialLagoon(27).spots,newDive(1,27));
+ assert.deepEqual(startDive(initialLagoon(27)).spots,newDive(2,27));
 });
