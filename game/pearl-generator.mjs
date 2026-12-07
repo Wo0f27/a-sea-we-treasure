@@ -1,4 +1,4 @@
-import {COLORS,SHAPES} from './pearl-catalog.mjs?v=5.0.0';
+import {COLORS,SHAPES} from './pearl-catalog.mjs?v=6.0.0';
 export const RARITIES=['common','uncommon','rare','exceptional','legendary'];
 export const VARIANTS=[
  [['freshwater','ivory','rose','round'],['freshwater','blush','silver','oval'],['akoya','snow_white','silver','round']],

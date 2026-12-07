@@ -1,4 +1,4 @@
-import {validateSpec} from './pearl-renderer.mjs?v=5.0.0';
+import {validateSpec} from './pearl-renderer.mjs?v=6.0.0';
 
 // All model-space measurements are in mm. Radius includes the conservative
 // control-point hull of the source SVG silhouette at any rotation.
@@ -6,8 +6,8 @@ const bounds={round:.46,semi_round:.56,oval:.53,button:.51,drop:.56,pear:.60,bar
 export const radius=spec=>{validateSpec(spec);return bounds[spec.shape]*spec.sizeMm;};
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 export function makePath(type,length){
-  if(!['bracelet','necklace'].includes(type)||!Number.isFinite(length)||length<80||length>600)throw new RangeError('Invalid base');
-  const closed=type==='bracelet', n=1024, raw=[];
+  if(!['bracelet','necklace','anklet'].includes(type)||!Number.isFinite(length)||length<80||length>600)throw new RangeError('Invalid base');
+  const closed=type!=='necklace', n=1024, raw=[];
   for(let i=0;i<=n;i++){
     const t=i/n, a=closed?-Math.PI/2+2*Math.PI*t:Math.PI*1.17-Math.PI*1.34*t;
     raw.push({x:Math.cos(a),y:Math.sin(a)*(closed?1:1.15)});
@@ -27,11 +27,32 @@ export function collisions(placed,gap){
    const a=placed[i],b=placed[j];if(distance(a,b)+.00001<a.radius+b.radius+gap)conflicts.push([a.id,b.id]);
  }return conflicts;
 }
-export function layoutJewelry({type,length,gap=1,arrangement='spread',beads,pendant=null}){
+// Mounted jewelry has explicit independent anchors, not a strand. A pair always
+// displays both fittings (even before both specimens have been selected).
+function mountedLayout(type,length,beads,baseStyle){
+ const rs=beads.map(b=>radius(b.spec));
+ if(type==='ring'){
+  if(!Number.isInteger(length)||length<45||length>75||length%5)throw Error('Invalid ring circumference.');
+  if(beads.length>1)return {ok:false,reason:'A ring holds one pearl.'};
+  const r=length/(2*Math.PI),pearl=beads[0],points=Array.from({length:129},(_,i)=>({x:r*Math.cos(i*Math.PI/64),y:r*.82*Math.sin(i*Math.PI/64)}));
+  const anchor={x:0,y:-r*.82};const placed=pearl?[{...pearl,...anchor,y:anchor.y-rs[0]*.78-1,radius:rs[0],angle:0}]:[];
+  return {ok:true,path:{type,length,closed:true,points},placed,attachment:null,closure:null,baseStyle:baseStyle||'slim',mounts:[anchor]};
+ }
+ if(length!==30)throw Error('Invalid earring base.');
+ if(beads.length>2)return {ok:false,reason:'An earring pair holds two separate pearls.'};
+ const half=Math.max(11,(Math.max(0,rs[0]||0)+Math.max(0,rs[1]||0)+8)/2),drop=baseStyle==='drop';
+ const mounts=[{x:-half,y:0},{x:half,y:0}];
+ const placed=beads.map((b,i)=>({...b,x:mounts[i].x,y:drop?12+rs[i]:0,radius:rs[i],angle:0}));
+ const points=mounts.flatMap(m=>[{x:m.x-5,y:drop?-7:-3},{x:m.x+5,y:drop?13:3}]);
+ return {ok:true,path:{type,length,closed:false,points},placed,attachment:null,closure:null,baseStyle:baseStyle||'stud',mounts};
+}
+export function layoutJewelry({type,length,gap=1,arrangement='spread',beads,pendant=null,baseStyle='fine'}){
  if(!Array.isArray(beads)||beads.length>80||!['spread','cluster'].includes(arrangement)||!Number.isFinite(gap)||gap<0||gap>8)throw new RangeError('Invalid arrangement');
- const path=makePath(type,length), ids=new Set();
+ const ids=new Set();
  const rs=beads.map(b=>{if(typeof b.id!=='string'||ids.has(b.id))throw new Error('Duplicate or missing component');ids.add(b.id);if(!Number.isFinite(b.rotation??0))throw new RangeError('Invalid rotation');return radius(b.spec);});
  if(pendant){if(ids.has(pendant.id)||typeof pendant.id!=='string')throw new Error('Duplicate pendant');radius(pendant.spec);}
+ if(['ring','earrings'].includes(type)){if(pendant)throw Error('Mounted jewelry cannot have a pendant.');return mountedLayout(type,length,beads,baseStyle);}
+ const path=makePath(type,length);
  const margin=path.closed?5:4, n=beads.length, maxR=Math.max(0,...rs);
  const fail=()=>({ok:false,reason:'This base is too short for the selected pearls and spacing. Increase length, reduce the gap, or remove a pearl.',path,placed:[]});
  let placed=[];
@@ -61,5 +82,5 @@ export function layoutJewelry({type,length,gap=1,arrangement='spread',beads,pend
   attachment={...pendant,anchor:p,x:p.x,y,radius:r,angle:0};
   if(collisions([...placed,attachment],gap).length)return fail();
  }
- return {ok:true,path,placed,attachment,closure:path.closed?path.at(0):null,maxRadius:maxR};
+ return {ok:true,path,placed,attachment,closure:path.closed?path.at(0):null,maxRadius:maxR,baseStyle};
 }
