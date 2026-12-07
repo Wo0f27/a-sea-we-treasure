@@ -1,8 +1,8 @@
 // Production save schema v3 (legacy v1/v2 migrate on read). Freeze generator v1 semantics for future migrations.
-import {initialLagoon,newDive,legacyDive} from './lagoon.mjs?v=6.3.0';
-import {generateShell,RARITIES,VARIANTS} from './pearl-generator.mjs?v=6.3.0';
-import {validatePreferences} from './world.mjs?v=6.3.0';
-import {emptyJewelry,validateJewelry} from './jewelry-model.mjs?v=6.3.0';
+import {initialLagoon,newDive,legacyDive} from './lagoon.mjs?v=6.4.0';
+import {generateShell,RARITIES,VARIANTS} from './pearl-generator.mjs?v=6.4.0';
+import {validatePreferences} from './world.mjs?v=6.4.0';
+import {emptyJewelry,validateJewelry} from './jewelry-model.mjs?v=6.4.0';
 const guard=(ok,message)=>{if(!ok)throw Error(message);};
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const keys=(x,ks)=>object(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));

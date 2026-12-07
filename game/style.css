@@ -131,3 +131,19 @@ main{padding-top:24px;padding-bottom:15px}.eyebrow{margin:0 0 7px;color:#57817d;
 @media(prefers-reduced-motion:reduce){.lagoon-spot.react:is(.crab,.jelly)::after{opacity:1}}
 :root[data-reduce-motion=true] .lagoon-spot.react:is(.crab,.jelly)::after{opacity:1}
 @media(max-width:760px){.lagoon-seabed{height:68px;border-radius:0 0 12px 12px}.lagoon-water{border-radius:12px 12px 0 0}.lagoon-seabed .lagoon-spot{width:60px;height:60px}}
+
+/* v6.4: five independent seabed targets; decorations never affect rewards. */
+.lagoon-seabed .lagoon-spot{width:clamp(44px,16%,72px);height:clamp(44px,16%,72px)}
+.lagoon-seabed .lagoon-spot:not(.crab){height:clamp(44px,16%,72px);aspect-ratio:1}
+.lagoon-seabed .kelp-fronds{transform-origin:50px 85px;animation:kelp-sway 4s ease-in-out infinite alternate}
+@keyframes kelp-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.lagoon-spot.react.kelp .kelp-fronds{animation:kelp-brush .8s ease-in-out}
+@keyframes kelp-brush{35%{transform:rotate(16deg)}70%{transform:rotate(-10deg)}}
+.lagoon-spot.react.anemone .anemone-tips{transform-origin:50px 67px;animation:anemone-curl .9s ease-in-out}
+@keyframes anemone-curl{45%{transform:scale(.62,.38)}}
+.lagoon-spot.react:is(.coral,.pebbles,.kelp,.anemone)::after{content:'✧ · ○';position:absolute;top:0;right:0;color:#fff8e6;text-shadow:0 0 3px #75675e;font-size:17px;pointer-events:none;animation:seabed-release 1s ease-out forwards}
+.lagoon-spot.react.pebbles::after{content:'· ⁘ ·';color:#fff0cd}
+@keyframes seabed-release{0%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+@media(prefers-reduced-motion:reduce){.lagoon-spot.react:is(.coral,.pebbles,.kelp,.anemone)::after{opacity:1}}
+:root[data-reduce-motion=true] .lagoon-spot.react:is(.coral,.pebbles,.kelp,.anemone)::after{opacity:1}
+@media(max-width:760px){.lagoon-seabed .lagoon-spot{width:clamp(44px,16%,60px);height:clamp(44px,16%,60px)}}
