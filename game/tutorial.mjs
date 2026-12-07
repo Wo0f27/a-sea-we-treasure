@@ -10,7 +10,7 @@ export const TUTORIALS=Object.freeze({
  dock:{greeting:'The sea is calling! Let’s look for oysters and see what’s hiding under the waves.',title:'Let’s go diving!',intro:'The lagoon is ready! Let’s find some little treasures together.',steps:[
   ['Enter the lagoon','You’re already in the lagoon. Look for the little pink oysters and curious hiding places under the water.'],
   ['Look for oysters','Tap a visible oyster to add it to your basket. Sandy mounds and seaweed might hide one too; tap once to uncover, then tap the oyster.'],
-  ['Say hello to sea life','Tap fish, bubbles or the starfish for a little reaction. You don’t have to tap quickly.'],
+  ['Say hello to sea life','The little fish swim on their own. Tap one for a playful dart and bubbles, or tap bubbles and the starfish. Use Reduce motion in Settings if you prefer still fish.'],
   ['Bring your shells back','Tap Explore again for a new arrangement of oysters and hiding places without losing your basket, or Visit workshop to open your shells. Your shells and pearls save on this browser when storage is available.']
  ]},
  workshop:{greeting:'Ooh, a shell! A few gentle taps might reveal something lovely.',title:'Let’s open a shell!',intro:'Your game basket is here! Let’s see what’s inside.',steps:[
