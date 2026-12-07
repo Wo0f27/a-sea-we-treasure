@@ -1,8 +1,8 @@
 // Production save schema v3 (legacy v1/v2 migrate on read). Freeze generator v1 semantics for future migrations.
-import {initialLagoon,newDive} from './lagoon.mjs?v=6.0.0';
-import {generateShell,RARITIES,VARIANTS} from './pearl-generator.mjs?v=6.0.0';
-import {validatePreferences} from './world.mjs?v=6.0.0';
-import {emptyJewelry,validateJewelry} from './jewelry-model.mjs?v=6.0.0';
+import {initialLagoon,newDive,legacyDive} from './lagoon.mjs?v=6.1.0';
+import {generateShell,RARITIES,VARIANTS} from './pearl-generator.mjs?v=6.1.0';
+import {validatePreferences} from './world.mjs?v=6.1.0';
+import {emptyJewelry,validateJewelry} from './jewelry-model.mjs?v=6.1.0';
 const guard=(ok,message)=>{if(!ok)throw Error(message);};
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const keys=(x,ks)=>object(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));
@@ -39,8 +39,11 @@ export function validateSave(raw){
  guard(unique(raw.favorites)&&raw.favorites.every(id=>expectedPearls.has(id)),'Invalid favorites.');
  guard(s.active===null||shellMap.has(s.active),'Invalid active shell.');
  guard(s.shells.filter(sh=>sh.stage==='cracked'||sh.stage==='revealed').every(sh=>sh.id===s.active),'Invalid partial opening.');
- const spots=newDive(s.round);
- guard(s.spots.length===spots.length,'Invalid lagoon.');
+ // Accept a whole historical layout or a whole seeded layout, never a mixture.
+ // Existing in-progress dives stay exactly as saved until Explore again.
+ const matchesLayout=layout=>s.spots.length===layout.length&&layout.every((target,i)=>equal(s.spots[i],{...target,phase:s.spots[i]?.phase}));
+ const spots=[newDive(s.round,s.seed),legacyDive(s.round)].find(matchesLayout);
+ guard(spots,'Invalid lagoon layout.');
  for(let i=0;i<spots.length;i++){
   const target=spots[i],actual=s.spots[i],phase=actual?.phase;
   guard(phase===target.phase||target.phase==='hidden'&&phase==='visible'||target.phase!=='ambient'&&phase==='collected','Invalid spot phase.');
