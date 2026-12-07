@@ -72,3 +72,8 @@
 ## v6.1.0 — Procedural lagoon layouts (2026-12-07)
 - Owner authorized procedural positioning as the first Living Lagoon milestone, deferring advanced jewelry to after the underwater sequence.
 - Seeded, shuffled and jittered six-spot layout; exact old-layout backup and in-progress save compatibility. Rewards, inventory, jewelry and practice labs unchanged. 87 automated tests passed; narrow-screen geometry tested, physical-phone review pending. Full release notes in game/README.md.
+
+
+## v6.2.0 — Living fish (2026-12-07)
+- Independent swimming paths and speeds, direction changes, tail motion, and tap-triggered dart/bubbles; respects reduced motion and keyboard focus. No reward, save-schema or jewelry changes.
+- 89 automated tests passed, including swim envelope geometry and tap isolation. Real-device checks pending; see game/README.md.

@@ -79,3 +79,31 @@ main{padding-top:24px;padding-bottom:15px}.eyebrow{margin:0 0 7px;color:#57817d;
 .jewel-metal-swatches button[aria-pressed=true]{outline:2px solid #408b82;background:#dcece5}
 .jewel-inventory button:disabled{opacity:.5;cursor:default}
 @media(max-width:380px){.jewel-metal-swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* v6.2: Two autonomous fish use independent, gently curved side lanes.
+   The full tap target travels with the artwork; shell positions never move. */
+.lagoon-spot.fish-a{--swim-left:12%;--swim-right:32%;--swim-middle:22%;--swim-duration:10s;--swim-delay:-1.7s}
+.lagoon-spot.fish-b{--swim-left:68%;--swim-right:88%;--swim-middle:78%;--swim-duration:13s;--swim-delay:-7.2s}
+.lagoon-spot.fish{animation:lagoon-swim var(--swim-duration) ease-in-out var(--swim-delay) infinite;touch-action:manipulation}
+.lagoon-spot.fish .fish-facing{position:relative;display:block;width:100%;height:100%;animation:lagoon-facing var(--swim-duration) steps(1,end) var(--swim-delay) infinite}
+.lagoon-spot.fish svg{animation:none}
+.fish-tail{transform-origin:72px 47px;animation:lagoon-tail .48s ease-in-out infinite alternate}
+.lagoon-spot.fish-b .fish-tail{animation-duration:.65s}
+@keyframes lagoon-swim{
+ 0%,100%{left:var(--swim-left);top:35%}
+ 25%{left:var(--swim-middle);top:40%}
+ 50%{left:var(--swim-right);top:34%}
+ 75%{left:var(--swim-middle);top:38%}
+}
+@keyframes lagoon-facing{0%{transform:scaleX(-1)}50%,100%{transform:scaleX(1)}}
+@keyframes lagoon-tail{to{transform:scaleX(.65) rotate(5deg)}}
+.lagoon-spot.react.fish svg{animation:lagoon-fish-dart .65s ease-out}
+@keyframes lagoon-fish-dart{25%{transform:translateX(-9%) rotate(-8deg) scale(.91)}65%{transform:translateX(-3%) rotate(5deg)}}
+.lagoon-spot.fish .fish-facing::after{content:'';position:absolute;top:27%;left:69%;width:7px;height:7px;border-radius:50%;border:1px solid #f2ffff;background:#c4f7ff55;box-shadow:8px 11px 0 -1px #e1fcff,14px 1px 0 -2px #e1fcff;opacity:0;pointer-events:none}
+.lagoon-spot.react.fish .fish-facing::after{animation:lagoon-fish-bubbles .85s ease-out}
+@keyframes lagoon-fish-bubbles{12%{opacity:1}100%{opacity:0;transform:translate(9px,-13px) scale(1.3)}}
+.lagoon-spot.fish:focus-visible,.lagoon-spot.fish:focus-visible .fish-facing,.lagoon-spot.fish:active,.lagoon-spot.fish:active .fish-facing{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.lagoon-spot.fish:hover,.lagoon-spot.fish:hover .fish-facing{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){.lagoon-spot.react.fish .fish-facing::after{opacity:1}}
+:root[data-reduce-motion=true] .lagoon-spot.react.fish .fish-facing::after{opacity:1}

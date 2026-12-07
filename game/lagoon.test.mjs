@@ -67,3 +67,23 @@ test('seed and dive number generate repeatable varied layouts without changing s
  assert.deepEqual(initialLagoon(27).spots,newDive(1,27));
  assert.deepEqual(startDive(initialLagoon(27)).spots,newDive(2,27));
 });
+
+test('autonomous swim lanes keep full tap targets separate from pearls and ambient objects',()=>{
+ // Bounding boxes include every point of the interpolated CSS swim paths.
+ const lanes=[{id:'fish-a',xmin:12,xmax:32,ymin:34,ymax:40},{id:'fish-b',xmin:68,xmax:88,ymin:34,ymax:40}];
+ const dims=[[278,280,44,44],[333,366,53.28,58.56],[450,450,72,72],[560,500,78,78],[656,520,78,78],[718,450,72,72]];
+ const dives=[legacyDive(1),legacyDive(2)];
+ for(const seed of [0,27,4294967295])for(let round=1;round<=100;round++)dives.push(newDive(round,seed));
+ for(const spots of dives)for(const [w,h,bw,bh] of dims){
+  for(const lane of lanes){
+   assert.ok(lane.xmin*w/100>=bw/2&&lane.xmax*w/100+bw/2<=w);
+   assert.ok(lane.ymin*h/100>=bh/2&&lane.ymax*h/100+bh/2<=h);
+   for(const spot of spots.filter(p=>p.kind!=='fish')){
+    const dx=Math.max(lane.xmin-spot.x,spot.x-lane.xmax,0)*w/100;
+    const dy=Math.max(lane.ymin-spot.y,spot.y-lane.ymax,0)*h/100;
+    assert.ok(dx>=bw||dy>=bh, lane.id+' crosses '+spot.id+' at '+w+'x'+h);
+   }
+  }
+  assert.ok((lanes[1].xmin-lanes[0].xmax)*w/100>=bw);
+ }
+});

@@ -1,4 +1,4 @@
-import {layoutJewelry} from './jewelry-geometry.mjs?v=6.1.0';
+import {layoutJewelry} from './jewelry-geometry.mjs?v=6.2.0';
 export const MATERIALS={gold:['Yellow gold','#bc995d','#fff1b8','#8a6a37'],silver:['Silver','#a9b8c2','#f6f8fa','#75838e'],rose:['Rose gold','#c48e82','#ffe1d5','#8b625a'],white:['White gold','#b8b6b0','#fffaf2','#777d85'],antique:['Antique gold','#92713f','#e0c28a','#5d472e'],dark:['Dark metal','#4c505f','#b0b2c0','#292e3a']};
 export const JEWEL_TYPES={bracelet:{label:'Bracelet',length:180,styles:['fine','cable','rope','silk','ribbon'],max:80,min:1},necklace:{label:'Necklace',length:420,styles:['fine','cable','rope','silk','ribbon'],max:80,min:1},anklet:{label:'Anklet',length:240,styles:['fine','cable','rope','silk','ribbon'],max:80,min:1},ring:{label:'Ring',length:55,styles:['slim','classic'],max:1,min:1},earrings:{label:'Earrings (pair)',length:30,styles:['stud','drop'],max:2,min:2}};
 export const BASE_STYLES={fine:'Fine chain',cable:'Cable chain',rope:'Rope chain',silk:'Silk thread',ribbon:'Ribbon',slim:'Slim band',classic:'Classic band',stud:'Stud pair',drop:'Drop pair'};

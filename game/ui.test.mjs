@@ -161,3 +161,23 @@ test('expanded atelier type-specific controls and material swatch preserve two-e
  await a.settled();a.n('jewel-save').fire();await a.settled();assert.match(a.n('jewel-saved').innerHTML,/Earrings \(pair\)/);
  const b=harness('#atelier',new Map(),false,db);await b.settled();assert.match(b.n('jewel-preview').innerHTML,/earrings preview/);assert.match(b.n('jewel-preview').innerHTML,/#4c505f/);
 });
+
+test('living fish use separate art and routes; repeated taps and motion preference do not change the basket',async()=>{
+ const h=harness('#dock',new Map(),false,fakeDb());await h.settled();
+ const {n,go,document}=h,markup=n('scene').innerHTML;
+ assert.match(markup,/class="lagoon-spot fish fish-a"/);
+ assert.match(markup,/class="lagoon-spot fish fish-b"/);
+ assert.equal((markup.match(/class="fish-facing"/g)||[]).length,2);
+ assert.match(markup,/#b5dcd9/);
+ for(let i=0;i<10;i++){n('lagoon-spot-1-fish-a').fire();n('lagoon-spot-1-fish-b').fire();}
+ assert.equal(n('lagoon-count').textContent,0);assert.equal(n('lagoon-remaining').textContent,'6 to find');
+ assert.match(n('lagoon-message').textContent,/fish.*bubbles/);
+ assert.equal(n('lagoon-spot-1-fish-a').attrs.react,true);
+ n('motion-pref').checked=true;n('motion-pref').fire('change');await h.settled();
+ assert.equal(document.documentElement.dataset.reduceMotion,'true');
+ n('lagoon-spot-1-fish-a').fire();assert.equal(n('lagoon-count').textContent,0);
+ n('lagoon-spot-1-oyster-a').fire();await h.settled();assert.equal(n('lagoon-count').textContent,1);
+ go('#workshop');assert.equal(n('lagoon-spot-1-fish-a'),undefined);go('#dock');
+ assert.match(n('scene').innerHTML,/lagoon-count">1/);
+ n('new-dive').fire();await h.settled();assert.match(n('scene').innerHTML,/lagoon-spot-2-fish-b/);
+});
