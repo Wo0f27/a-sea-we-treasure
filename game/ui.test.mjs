@@ -138,7 +138,7 @@ test('atelier UI adds actual collected pearls, persists draft, saves piece and r
  a.n('lagoon-spot-1-oyster-a').fire();a.go('#workshop');for(let i=0;i<3;i++)a.n('shell-action').fire();await a.settled();
  a.go('#atelier');a.n('jewel-new').fire();const add=id=>a.n('jewel-inventory').fire('click',{target:{closest:()=>({dataset:{jewelAdd:id}})}});
  add('pearl-1-0-0');add('pearl-1-0-1');assert.equal(a.n('jewel-count').textContent,'2 pearls');assert.match(a.n('jewel-preview').innerHTML,/bracelet preview/);
- a.n('jewel-type').value='necklace';a.n('jewel-type').fire('change');a.n('jewel-pendant').fire();await a.settled();
+ a.n('jewel-type-cards').fire('click',{target:{closest:()=>({dataset:{jewelChoice:'necklace'}})}});a.n('jewel-pendant').fire();await a.settled();
  a.go('#archive');assert.match(a.n('archive-grid').innerHTML,/Reserved/);
  const b=harness('#atelier',new Map(),false,db);await b.settled();assert.equal(b.n('jewel-count').textContent,'2 pearls');assert.match(b.n('jewel-preview').innerHTML,/necklace preview/);
  b.n('jewel-save').fire();await b.settled();assert.match(b.n('jewel-message').textContent,/saved/);assert.match(b.n('jewel-saved').innerHTML,/My little treasure/);
@@ -150,14 +150,14 @@ test('atelier UI adds actual collected pearls, persists draft, saves piece and r
 test('expanded atelier type-specific controls and material swatch preserve two-earring draft through save',async()=>{
  const db=fakeDb(),a=harness('#dock',new Map(),false,db);await a.settled();
  a.n('lagoon-spot-1-oyster-a').fire();a.go('#workshop');for(let i=0;i<3;i++)a.n('shell-action').fire();await a.settled();
- a.go('#atelier');a.n('jewel-new').fire();a.n('jewel-type').value='earrings';a.n('jewel-type').fire('change');
- assert.equal(a.n('jewel-length-label').hidden,true);assert.equal(a.n('jewel-gap-label').hidden,true);assert.match(a.n('jewel-type-hint').textContent,/two separate/);
+ a.go('#atelier');a.n('jewel-new').fire();a.n('jewel-type-cards').fire('click',{target:{closest:()=>({dataset:{jewelChoice:'earrings'}})}});
+ assert.equal(a.n('jewel-arrangement-label').hidden,true);assert.match(a.n('jewel-type-hint').textContent,/two separate/);
  const add=id=>a.n('jewel-inventory').fire('click',{target:{closest:()=>({dataset:{jewelAdd:id}})}});
  add('pearl-1-0-0');assert.equal(a.n('jewel-save').disabled,true);add('pearl-1-0-1');assert.equal(a.n('jewel-save').disabled,false);
- a.n('jewel-baseStyle').value='drop';a.n('jewel-baseStyle').fire('change');
+ a.n('jewel-style-cards').fire('click',{target:{closest:()=>({dataset:{jewelChoice:'drop'}})}});
  a.n('jewel-metal-swatches').fire('click',{target:{closest:()=>({dataset:{jewelMetal:'dark'}})}});
- assert.equal(a.n('jewel-metal').value,'dark');assert.match(a.n('jewel-preview').innerHTML,/earrings preview/);
- a.n('jewel-type').value='ring';a.n('jewel-type').fire('change');assert.equal(a.n('jewel-type').value,'earrings');assert.match(a.n('jewel-message').textContent,/Remove extras/);
+ assert.match(a.n('jewel-preview').innerHTML,/earrings preview/);
+ a.n('jewel-type-cards').fire('click',{target:{closest:()=>({dataset:{jewelChoice:'ring'}})}});assert.match(a.n('jewel-preview').innerHTML,/earrings preview/);assert.match(a.n('jewel-message').textContent,/Remove extras/);
  await a.settled();a.n('jewel-save').fire();await a.settled();assert.match(a.n('jewel-saved').innerHTML,/Earrings \(pair\)/);
  const b=harness('#atelier',new Map(),false,db);await b.settled();assert.match(b.n('jewel-preview').innerHTML,/earrings preview/);assert.match(b.n('jewel-preview').innerHTML,/#4c505f/);
 });
@@ -248,4 +248,12 @@ test('page lifecycle pauses decorative motion and resumes without changing the b
  h.visibility(false);assert.equal(h.document.documentElement.dataset.pageHidden,'true');
  h.visibility(true);assert.equal(h.document.documentElement.dataset.pageHidden,'false');
  assert.equal(h.n('lagoon-count').textContent,before);
+});
+test('atelier uses visual tap choices without numerical or gradient editors',async()=>{
+ const a=harness('#atelier');await a.settled();a.n('jewel-new').fire();
+ assert.match(a.n('scene').innerHTML,/jewel-type-cards/);
+ assert.doesNotMatch(a.n('scene').innerHTML,/type="number"|type="range"|jewel-gap-label|jewel-length-label/);
+ assert.match(a.n('jewel-type-cards').innerHTML,/aria-pressed="true"/);
+ a.n('jewel-presentation').fire('click',{target:{closest:()=>({dataset:{presentation:'ivory'}})}});
+ assert.equal(a.n('jewel-preview').dataset.presentation,'ivory');
 });

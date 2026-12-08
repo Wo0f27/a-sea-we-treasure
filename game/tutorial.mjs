@@ -27,8 +27,8 @@ export const TUTORIALS=Object.freeze({
  ]},
  atelier:{greeting:'My favorite part! Let’s turn those lovely pearls into something you can keep.',title:'Let’s make jewelry!',intro:'Your collected pearls are yours to turn into jewelry.',steps:[
   ['Pick your base','Start a new design, then choose a bracelet, necklace, anklet, ring or earring pair, a base style and metal finish.'],
-  ['Add and arrange pearls','Tap an available collected pearl to add it. Select a pearl on the preview or strip to move, rotate or remove it.'],
-  ['Fine-tune your design','Change the length, gap and arrangement where available. Rings hold one pearl; earrings need two. Save jewelry to keep the piece; canceling a draft leaves any saved piece unchanged.'],
+  ['Add and arrange pearls','Tap an available collected pearl to add it. Select a pearl on the preview or strip to move or remove it.'],
+  ['Choose a layout','Tap an arrangement card for a different look. Rings hold one pearl; earrings need two. Save jewelry to keep the piece; canceling a draft leaves any saved piece unchanged.'],
   ['Keep your creation','Prepare a PNG or SVG, then choose Download image or Open image. Saved pieces can be edited; the Archive backup includes your jewelry.']
  ]}
 });

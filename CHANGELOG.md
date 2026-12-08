@@ -105,3 +105,9 @@
 - Increased mobile action and preference targets, improved narrow header and dive picker, landscape tutorial scrolling, safe-area navigation and form text sizing.
 - Fish use transform motion on supporting browsers with legacy CSS fallback; hidden pages pause decorative animation; mobile removes expensive spot shadows and reduces animated particles. Cached the synthesized ambient noise buffer across dives.
 - 104 automated tests passed; static Pages build succeeded. Local Chromium executable missing; physical-phone performance and battery measurements remain pending. No save schema or gameplay changes.
+
+## v7.0.0 — Tap-first Jewelry Atelier (2026-12-08)
+- Replaced technical length/gap fields and dropdowns with illustrated jewelry/style cards, metal swatches and two tap-based arrangements.
+- Larger preview, simplified pearl selection and move/remove/pendant controls; automatically fit strand length on addition where feasible.
+- Saved jewelry thumbnails and three tap-based image backgrounds; Goma instructions updated.
+- Preserves save schema, existing jewelry and ownership. Separate charm inventory and creative mode deferred to avoid overly complex customization.
