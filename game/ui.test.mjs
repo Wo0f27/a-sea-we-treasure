@@ -257,3 +257,24 @@ test('atelier uses visual tap choices without numerical or gradient editors',asy
  a.n('jewel-presentation').fire('click',{target:{closest:()=>({dataset:{presentation:'ivory'}})}});
  assert.equal(a.n('jewel-preview').dataset.presentation,'ivory');
 });
+
+
+test('fishing casts, checks bobber and reels once without changing dive progress',async()=>{
+ const a=harness('#dock');await a.settled();const n=a.n;
+ const count=n('lagoon-count').textContent,remaining=n('lagoon-remaining').textContent;
+ n('mode-fish').fire();assert.equal(n('dive-layout').hidden,true);
+ n('fishing-action').fire();assert.equal(n('fishing-action').textContent,'Check bobber');
+ n('fishing-action').fire();assert.equal(n('fishing-action').textContent,'Reel in');
+ n('fishing-action').fire();assert.equal(n('fishing-action').textContent,'Cast again');assert.equal(n('fishing-basket').textContent,'1 unopened shell');
+ n('mode-dive').fire();assert.equal(n('dive-layout').hidden,false);assert.equal(n('lagoon-remaining').textContent,'6 to find');
+ a.go('#workshop');assert.match(n('workshop-count').textContent,/1 unopened shell/);
+});
+test('fished shell survives browser reload and opens exactly once',async()=>{
+ const db=fakeDb(),a=harness('#dock',new Map(),false,db);await a.settled();
+ a.n('mode-fish').fire();for(let i=0;i<3;i++)a.n('fishing-action').fire();await a.settled();
+ const b=harness('#workshop',new Map(),false,db);await b.settled();
+ assert.match(b.n('workshop-count').textContent,/1 unopened shell/);
+ for(let i=0;i<3;i++)b.n('shell-action').fire();await b.settled();
+ assert.match(b.n('workshop-count').textContent,/0 unopened shells/);
+ const c=harness('#workshop',new Map(),false,db);await c.settled();assert.match(c.n('workshop-count').textContent,/0 unopened shells/);
+});

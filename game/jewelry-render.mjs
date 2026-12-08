@@ -1,5 +1,5 @@
-import {pearlSvg} from './pearl-renderer.mjs?v=7.0.0';
-import {MATERIALS} from './jewelry-model.mjs?v=7.0.0';
+import {pearlSvg} from './pearl-renderer.mjs?v=8.0.0';
+import {MATERIALS} from './jewelry-model.mjs?v=8.0.0';
 const jewelNum=x=>Number(x.toFixed(3));
 const jewelCoords=p=>jewelNum(p.x)+' '+jewelNum(p.y);
 export function jewelrySvg(result,metal,selected=null){
@@ -49,3 +49,4 @@ export function jewelrySvg(result,metal,selected=null){
  }
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+bounds+'" role="img" aria-label="'+path.type+' preview"><defs><linearGradient id="metal-p02" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+m[3]+'"/><stop offset=".36" stop-color="'+m[2]+'"/><stop offset=".64" stop-color="'+m[1]+'"/><stop offset="1" stop-color="'+m[3]+'"/></linearGradient></defs>'+base+parts.join('')+'</svg>';
 }
+

@@ -111,3 +111,10 @@
 - Larger preview, simplified pearl selection and move/remove/pendant controls; automatically fit strand length on addition where feasible.
 - Saved jewelry thumbnails and three tap-based image backgrounds; Goma instructions updated.
 - Preserves save schema, existing jewelry and ownership. Separate charm inventory and creative mode deferred to avoid overly complex customization.
+
+
+## v8.0.0 — Harbor Fishing (2026-12-08)
+- Switch between diving and fishing at the dock. Cast, check bobber, reel in at any pace; each completed catch adds a shell to the shared workshop basket.
+- Original surface-water illustration, animated bobber and ripple, reward reveal and Goma guidance; reduced motion respected.
+- Fishing uses a distinct deterministic slot namespace and lagoon state version 3; older saves remain valid unchanged, with the new version introduced only on first catch. Diving positions and rewards are preserved.
+- No timer, missed catches, penalties or new upgrade systems. Physical-phone testing remains pending.

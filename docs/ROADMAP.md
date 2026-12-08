@@ -25,7 +25,7 @@
 | v6.8 | Optional ambient audio and effects | Owner authorized; implemented |
 | v6.9 | Mobile performance and polish | Owner authorized; implemented |
 | v7 | Tap-first jewelry presets, gallery and export presentation | Owner authorized; implemented |
-| v8 | Fishing and further environments, if needed | Pending |
+| v8 | Relaxed harbor fishing with shared basket | Owner authorized; implemented |
 | v9 | Accessibility, mobile/export reliability, polish, stable | Pending |
 | v10+ | Optional Space/Void or other fantasy expansions | Deferred |
 
@@ -42,3 +42,4 @@ The owner requested more varied clam locations and a more lively, interactive un
 
 ## Release discipline
 Scope a version; implement incrementally; run acceptance tests; inspect mobile and desktop; commit with clear messages; independently read GitHub commit/files. Keep known limitations and deferred items in changelog. User review/approval before moving significant versions. Publish only a tested and explicitly scoped stable build; use relative paths and preserve schema migration compatibility. A green build does not imply real-device testing.
+

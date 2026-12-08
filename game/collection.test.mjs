@@ -110,3 +110,18 @@ test('regional dives preserve legacy rewards and round-trip new location data',(
  assert.throws(()=>startDive(next,'unknown'));
  assert.equal(startDive(next,'shallow-lagoon').region,'shallow-lagoon');
 });
+
+
+test('fishing rewards use separate slots, preserve dive progress and round-trip backup',async()=>{
+ const {catchFishingShell,startDive,tapSpot}=await import('./lagoon.mjs');
+ const {advanceShell,selectNextShell}=await import('./workshop.mjs');
+ let s=initialLagoon(42);const before=structuredClone(s.spots);
+ s=catchFishingShell(s);s=catchFishingShell(s);
+ assert.deepEqual(s.spots,before);assert.equal(s.shells[0].origin,'harbor-fishing');assert.deepEqual(s.shells.map(x=>x.slot),[6,7]);
+ s=selectNextShell(s);for(const stage of ['closed','cracked','revealed'])s=advanceShell(s,s.active,stage).state;
+ assert.ok(s.pearls.length);assert.equal(s.pearls[0].origin,'harbor-fishing');
+ s=tapSpot(s,s.spots.find(p=>p.phase==='visible').key).state;
+ let r=createSave(s);assert.deepEqual(parseBackup(exportBackup(r)),r);
+ const bad=structuredClone(r);bad.state.shells.reverse();assert.throws(()=>validateSave(bad),/fishing sequence/);
+ s=startDive(s,'coral-garden');assert.equal(s.version,3);s=catchFishingShell(s);r=createSave(s);assert.deepEqual(parseBackup(exportBackup(r)),r);
+});

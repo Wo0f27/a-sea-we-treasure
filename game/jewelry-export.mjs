@@ -1,5 +1,5 @@
-import {jewelrySvg} from './jewelry-render.mjs?v=7.0.0';
-import {jewelryLayout} from './jewelry-model.mjs?v=7.0.0';
+import {jewelrySvg} from './jewelry-render.mjs?v=8.0.0';
+import {jewelryLayout} from './jewelry-model.mjs?v=8.0.0';
 const jewelExportCheck=(ok,msg)=>{if(!ok)throw Error(msg);};
 const decimal=x=>Number(x.toFixed(6));
 export function makeExport(d,pearls,{background='transparent',frame='fitted',resolution=1600}={}){
@@ -29,3 +29,4 @@ export async function pngBlob(image,env=globalThis){
   return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG encoding failed. Try SVG instead.')),'image/png'));
  }finally{env.URL.revokeObjectURL(url);if(canvas){canvas.width=0;canvas.height=0;}}
 }
+

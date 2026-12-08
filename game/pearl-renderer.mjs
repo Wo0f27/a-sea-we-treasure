@@ -1,4 +1,4 @@
-import {COLORS, OVERTONES, SHAPES, SURFACES, SIZE_RANGE} from './pearl-catalog.mjs?v=7.0.0';
+import {COLORS, OVERTONES, SHAPES, SURFACES, SIZE_RANGE} from './pearl-catalog.mjs?v=8.0.0';
 
 const own=(obj,key)=>Object.hasOwn(obj,key);
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
@@ -72,3 +72,4 @@ export function pearlSvg(input,instance='pearl'){
     '<ellipse cx="'+fmt(glintX-1)+'" cy="'+fmt(glintY-1)+'" rx="'+fmt(5+4*s.luster)+'" ry="'+fmt(2+2*s.luster)+'" fill="#fff" opacity="'+fmt(.04+.68*s.luster*s.luster)+'" transform="rotate(-26 '+fmt(glintX)+' '+fmt(glintY)+')"/>'+
     '<path d="M19 70 Q44 94 75 73" stroke="#fff" fill="none" stroke-width="1.1" opacity="'+fmt(.08+.15*s.luster)+'" stroke-linecap="round"/></g></svg>';
 }
+

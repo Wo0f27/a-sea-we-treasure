@@ -1,20 +1,20 @@
-import {createSeaAudio,loadAudio,saveAudio} from './audio.mjs?v=7.0.0';
-import {LOCATIONS,DESTINATIONS,ROUTES,MAP_PINS,GUIDE,resolveRoute,routeHash,loadPreferences,savePreferences,validatePreferences} from './world.mjs?v=7.0.0';
-import {icon} from './icons.mjs?v=7.0.0';
-import {GUIDE_NAME,getTutorial,stepAt,mascot,syncSticker} from './tutorial.mjs?v=7.0.0';
-import {initialLagoon,marineVisitors,occasionalVisitor,DIVE_REGIONS,diveRegion,remainingShells,tapSpot,startDive,spotLabel,basketLabel} from './lagoon.mjs?v=7.0.0';
-import {lagoonIcon} from './lagoon-art.mjs?v=7.0.0';
-import {activeShell,nextShell,selectNextShell,advanceShell,unopenedCount,pearlLabel,STAGE_COPY,trayPage} from './workshop.mjs?v=7.0.0';
-import {pearlSvg} from './pearl-renderer.mjs?v=7.0.0';
-import {OVERTONES,COLORS,SHAPES} from './pearl-catalog.mjs?v=7.0.0';
-import {workshopArt} from './workshop-art.mjs?v=7.0.0';
-import {createSave,snapshot,archiveView,discoveries,toggleFavorite,CATALOG_TOTAL,exportBackup,parseBackup,BACKUP_LIMIT} from './collection.mjs?v=7.0.0';
-import {RARITIES} from './pearl-generator.mjs?v=7.0.0';
-import {openDatabase,readRecord,commitRecord} from './save-store.mjs?v=7.0.0';
-import {changeJewelry,pearlOwnership,jewelryLayout,JEWEL_TYPES,BASE_STYLES,canSaveDesign} from './jewelry-model.mjs?v=7.0.0';
-import {jewelrySvg} from './jewelry-render.mjs?v=7.0.0';
-import {makeExport,svgBlob,pngBlob} from './jewelry-export.mjs?v=7.0.0';
-import {atelierSceneMarkup} from './atelier-ui.mjs?v=7.0.0';
+import {createSeaAudio,loadAudio,saveAudio} from './audio.mjs?v=8.0.0';
+import {LOCATIONS,DESTINATIONS,ROUTES,MAP_PINS,GUIDE,resolveRoute,routeHash,loadPreferences,savePreferences,validatePreferences} from './world.mjs?v=8.0.0';
+import {icon} from './icons.mjs?v=8.0.0';
+import {GUIDE_NAME,getTutorial,stepAt,mascot,syncSticker} from './tutorial.mjs?v=8.0.0';
+import {initialLagoon,marineVisitors,occasionalVisitor,DIVE_REGIONS,diveRegion,remainingShells,tapSpot,startDive,catchFishingShell,spotLabel,basketLabel} from './lagoon.mjs?v=8.0.0';
+import {lagoonIcon} from './lagoon-art.mjs?v=8.0.0';
+import {activeShell,nextShell,selectNextShell,advanceShell,unopenedCount,pearlLabel,STAGE_COPY,trayPage} from './workshop.mjs?v=8.0.0';
+import {pearlSvg} from './pearl-renderer.mjs?v=8.0.0';
+import {OVERTONES,COLORS,SHAPES} from './pearl-catalog.mjs?v=8.0.0';
+import {workshopArt} from './workshop-art.mjs?v=8.0.0';
+import {createSave,snapshot,archiveView,discoveries,toggleFavorite,CATALOG_TOTAL,exportBackup,parseBackup,BACKUP_LIMIT} from './collection.mjs?v=8.0.0';
+import {RARITIES} from './pearl-generator.mjs?v=8.0.0';
+import {openDatabase,readRecord,commitRecord} from './save-store.mjs?v=8.0.0';
+import {changeJewelry,pearlOwnership,jewelryLayout,JEWEL_TYPES,BASE_STYLES,canSaveDesign} from './jewelry-model.mjs?v=8.0.0';
+import {jewelrySvg} from './jewelry-render.mjs?v=8.0.0';
+import {makeExport,svgBlob,pngBlob} from './jewelry-export.mjs?v=8.0.0';
+import {atelierSceneMarkup} from './atelier-ui.mjs?v=8.0.0';
 const $=id=>document.getElementById(id);
 const storage=()=>{try{return window.localStorage;}catch{return null;}};
 const seaAudio=createSeaAudio(window.AudioContext||window.webkitAudioContext);
@@ -23,6 +23,7 @@ let pref=loadPreferences(storage()),current=null,tutorialRoute='harbor',tutorial
 let jewelBackground='transparent';
 let lagoon=initialLagoon(),lagoonMessage='Tap the oysters, sand and seaweed to see what you find.';
 let workshopMessage='',trayIndex=0;
+let fishingPhase='idle',fishingMode=false;
 let record=createSave(lagoon,pref),db=null,revision=null,pending=0,failed=false,loading=true,restoring=false,queue=Promise.resolve(),saveError='';
 let archiveFilters={mode:'collection',rarity:'',shape:'',color:'',favorite:false,sort:'newest',page:0},restoreCandidate=null,backupReadSeq=0;
 const dbFactory=()=>{try{return window.indexedDB;}catch{return null;}};
@@ -32,7 +33,7 @@ function saveStatus(){
  el.dataset.state=failed?'warning':loading||pending||restoring?'busy':'saved';
  if($('restore-confirm'))$('restore-confirm').disabled=!restoreCandidate||loading||restoring||pending>0;
 }
-function adopt(saved){record=saved;lagoon=saved.state;pref=saved.preferences;revision=saved.revision;trayIndex=0;workshopMessage='';lagoonMessage='Tap the oysters, sand and seaweed to see what you find.';}
+function adopt(saved){fishingPhase='idle';record=saved;lagoon=saved.state;pref=saved.preferences;revision=saved.revision;trayIndex=0;workshopMessage='';lagoonMessage='Tap the oysters, sand and seaweed to see what you find.';}
 function persist(){
  record=snapshot(record,lagoon,record.favorites,pref);
  if(!db||failed){saveStatus();return;}
@@ -77,9 +78,17 @@ function spotMarkup(s){
  const fish=kind==='fish',art=fish?'<span class="fish-facing">'+lagoonIcon(kind,s.id)+'</span>':lagoonIcon(kind);
  return '<button type="button" id="lagoon-spot-'+s.key+'" class="lagoon-spot '+kind+(fish?' '+s.id:'')+(collected?' collected':'')+'" style="--x:'+s.x+'%;--y:'+s.y+'%" aria-label="'+spotLabel(s)+'"'+(collected?' disabled':'')+'>'+art+(collected?'<span class="lagoon-collected-mark" aria-hidden="true">✓</span>':'')+'</button>';
 }
+function fishingScene(){
+ return '<section class="fishing-card" id="fishing-card" aria-label="Harbor fishing"'+(fishingMode?'':' hidden')+'><div class="fishing-top"><div><p class="eyebrow">A QUIET MOMENT ON THE WATER</p><h2>Fishing at the harbor</h2><button type="button" id="fishing-help" class="quiet">Goma’s guide</button></div><span id="fishing-basket" class="phase-pill"></span></div><div class="fishing-water" id="fishing-water" data-phase="idle"><svg viewBox="0 0 640 270" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="640" height="270" fill="#9ed6d8"/><path d="M0 100 Q80 75 160 100 T320 100 T480 100 T640 100 V270 H0Z" fill="#65b6bd"/><path d="M0 154 Q80 136 160 154 T320 154 T480 154 T640 154 M0 210 Q100 190 200 210 T400 210 T600 210" fill="none" stroke="#d2eeea" stroke-width="4" opacity=".7"/><path d="M0 120 H145 L195 190 H0Z" fill="#b78c68" stroke="#88664e" stroke-width="3"/><path d="M0 139 H158 M0 158 H173 M40 120 V190" stroke="#88664e" stroke-width="3"/><path d="M86 133 Q120 5 310 44" fill="none" stroke="#785d4c" stroke-width="7" stroke-linecap="round"/><path class="fishing-line" d="M310 44 Q330 73 350 150" fill="none" stroke="#f8f4e8" stroke-width="2"/><g class="fishing-bobber"><ellipse cx="350" cy="172" rx="28" ry="7" fill="none" stroke="#e6f6ef" stroke-width="3" class="fishing-ripple"/><path d="M337 152 A13 13 0 0 1 363 152 L363 160 A13 13 0 0 1 337 160Z" fill="#faf3e5" stroke="#a5676b" stroke-width="2"/><path d="M337 153 H363 V160 A13 13 0 0 1 337 160Z" fill="#d9828d"/><path d="M350 139 V129" stroke="#805967" stroke-width="3"/></g></svg><div id="fishing-reward" class="fishing-reward" hidden>'+lagoonIcon('shell')+'</div></div><p id="fishing-message" role="status"></p><div class="lagoon-actions"><button type="button" id="fishing-action" class="button-primary">Cast line</button>'+link('workshop','Visit workshop','button-secondary')+'</div></section>';
+}
+function updateFishing(){
+ const copy={idle:['Cast line','Tap to cast your line into the calm water.'],waiting:['Check bobber','Your bobber drifts gently. Tap whenever you are ready.'],bite:['Reel in','Splash! Something is on your line. It will wait for you.'],caught:['Cast again','A little oyster joins your basket!']};
+ $('fishing-water').dataset.phase=fishingPhase;$('fishing-action').textContent=copy[fishingPhase][0];$('fishing-action').disabled=loading||restoring;
+ $('fishing-message').textContent=copy[fishingPhase][1];$('fishing-basket').textContent=basketLabel(unopenedCount(lagoon));$('fishing-reward').hidden=fishingPhase!=='caught';
+}
 function lagoonScene(){
  const l=LOCATIONS.dock,n=unopenedCount(lagoon),region=diveRegion(lagoon),[jelly,...seabed]=marineVisitors(lagoon.round,region),area=DIVE_REGIONS[region],guest=occasionalVisitor(lagoon.round,region);
- return '<div class="location-top">'+link('harbor',icon('back')+' Back to harbor','back-link')+'<span class="phase-pill"><span class="phase-dot"></span> Lagoon open</span></div><div class="hero lagoon-hero"><div><p class="eyebrow">DIVE INTO SOMETHING LITTLE AND LOVELY</p><h1 id="scene-title" tabindex="-1">'+area.name+'</h1><p class="hero-copy">'+area.description+' Tap oysters or greet the local marine life.</p></div></div><div class="dive-picker"><label for="dive-region">Choose your next dive</label><select id="dive-region">'+Object.entries(DIVE_REGIONS).map(([id,r])=>'<option value="'+id+'"'+(id===region?' selected':'')+'>'+r.name+'</option>').join('')+'</select><small>Explore again starts a fresh dive in your chosen area. Your basket is shared.</small></div><div class="lagoon-layout region-'+region+'"><section class="lagoon-card" aria-label="Interactive lagoon"><div class="lagoon-stats"><span class="lagoon-counter">'+icon('shell')+' <strong id="lagoon-count">'+n+'</strong> in basket</span><span id="lagoon-remaining">'+remainingShells(lagoon)+' to find</span><span id="lagoon-dive">Dive '+lagoon.round+'</span></div><div class="lagoon-water" aria-label="Underwater exploration"><img src="./game/art/lagoon.svg" alt="" width="480" height="460"><div class="lagoon-atmosphere" aria-hidden="true"><div class="lagoon-light"></div><div class="lagoon-current far"></div><div class="lagoon-current near"></div><div class="lagoon-motes"><i style="--mx:12%;--my:18%;--md:0s;--mt:12s"></i><i style="--mx:36%;--my:27%;--md:-2s;--mt:15s"></i><i style="--mx:67%;--my:15%;--md:-4s;--mt:18s"></i><i style="--mx:83%;--my:48%;--md:-6s;--mt:21s"></i><i style="--mx:19%;--my:55%;--md:-8s;--mt:24s"></i><i style="--mx:48%;--my:43%;--md:-10s;--mt:12s"></i><i style="--mx:73%;--my:65%;--md:-12s;--mt:15s"></i><i style="--mx:9%;--my:74%;--md:-14s;--mt:18s"></i><i style="--mx:31%;--my:82%;--md:-16s;--mt:21s"></i><i style="--mx:56%;--my:72%;--md:-18s;--mt:24s"></i><i style="--mx:91%;--my:29%;--md:-20s;--mt:12s"></i><i style="--mx:62%;--my:34%;--md:-22s;--mt:15s"></i></div></div><div class="lagoon-surface-label" aria-hidden="true">'+area.name.toUpperCase()+' · TAP TO EXPLORE</div><div id="lagoon-spots" class="lagoon-spots">'+lagoon.spots.map(spotMarkup).join('')+spotMarkup(jelly)+'</div></div><div class="lagoon-seabed" aria-label="Sandy seabed">'+seabed.map(spotMarkup).join('')+'</div>'+(guest?'<div class="lagoon-encounter" aria-label="Occasional marine encounter"><span class="encounter-caption">A little visitor!</span>'+spotMarkup(guest)+'</div>':'')+'<p class="lagoon-message" id="lagoon-message" role="status">'+escapeText(lagoonMessage)+'</p><div class="lagoon-actions"><button type="button" id="new-dive" class="button-secondary">Explore again ↺</button>'+link('workshop','Visit workshop '+icon('arrow'),'button-primary')+'</div></section><aside class="lagoon-side"><section class="lagoon-basket-card"><p class="eyebrow">YOUR LITTLE BASKET</p><div class="lagoon-basket-icon">'+lagoonIcon('shell')+'</div><h2 id="lagoon-basket-title">'+basketLabel(n)+'</h2><p>Visit the Shell Workshop to open your oysters and discover what lies inside.</p><p class="session-notice">Your shells and pearls are saved on this browser when saving is available. Make a backup in the Archive.</p></section><section class="location-guide lagoon-guide" id="location-guide"'+(pref.guideDismissed?' hidden':'')+'>'+guideBubble('dock')+'</section><a class="lab-link" href="'+l.preview+'">Separate diving lab '+icon('arrow')+'</a></aside></div>';
+ return '<div class="location-top">'+link('harbor',icon('back')+' Back to harbor','back-link')+'<span class="phase-pill"><span class="phase-dot"></span> Lagoon open</span></div><div class="hero lagoon-hero"><div><p class="eyebrow">DIVE INTO SOMETHING LITTLE AND LOVELY</p><h1 id="scene-title" tabindex="-1">'+area.name+'</h1><p class="hero-copy">'+area.description+' Tap oysters or greet the local marine life.</p></div></div><div class="fishing-switch" role="group" aria-label="Gather shells"><button id="mode-dive" type="button" aria-pressed="'+(!fishingMode)+'">Dive for shells</button><button id="mode-fish" type="button" aria-pressed="'+fishingMode+'">Fish for shells</button></div>'+fishingScene()+'<div id="dive-picker" class="dive-picker"><label for="dive-region">Choose your next dive</label><select id="dive-region">'+Object.entries(DIVE_REGIONS).map(([id,r])=>'<option value="'+id+'"'+(id===region?' selected':'')+'>'+r.name+'</option>').join('')+'</select><small>Explore again starts a fresh dive in your chosen area. Your basket is shared.</small></div><div id="dive-layout" class="lagoon-layout region-'+region+'"><section class="lagoon-card" aria-label="Interactive lagoon"><div class="lagoon-stats"><span class="lagoon-counter">'+icon('shell')+' <strong id="lagoon-count">'+n+'</strong> in basket</span><span id="lagoon-remaining">'+remainingShells(lagoon)+' to find</span><span id="lagoon-dive">Dive '+lagoon.round+'</span></div><div class="lagoon-water" aria-label="Underwater exploration"><img src="./game/art/lagoon.svg" alt="" width="480" height="460"><div class="lagoon-atmosphere" aria-hidden="true"><div class="lagoon-light"></div><div class="lagoon-current far"></div><div class="lagoon-current near"></div><div class="lagoon-motes"><i style="--mx:12%;--my:18%;--md:0s;--mt:12s"></i><i style="--mx:36%;--my:27%;--md:-2s;--mt:15s"></i><i style="--mx:67%;--my:15%;--md:-4s;--mt:18s"></i><i style="--mx:83%;--my:48%;--md:-6s;--mt:21s"></i><i style="--mx:19%;--my:55%;--md:-8s;--mt:24s"></i><i style="--mx:48%;--my:43%;--md:-10s;--mt:12s"></i><i style="--mx:73%;--my:65%;--md:-12s;--mt:15s"></i><i style="--mx:9%;--my:74%;--md:-14s;--mt:18s"></i><i style="--mx:31%;--my:82%;--md:-16s;--mt:21s"></i><i style="--mx:56%;--my:72%;--md:-18s;--mt:24s"></i><i style="--mx:91%;--my:29%;--md:-20s;--mt:12s"></i><i style="--mx:62%;--my:34%;--md:-22s;--mt:15s"></i></div></div><div class="lagoon-surface-label" aria-hidden="true">'+area.name.toUpperCase()+' · TAP TO EXPLORE</div><div id="lagoon-spots" class="lagoon-spots">'+lagoon.spots.map(spotMarkup).join('')+spotMarkup(jelly)+'</div></div><div class="lagoon-seabed" aria-label="Sandy seabed">'+seabed.map(spotMarkup).join('')+'</div>'+(guest?'<div class="lagoon-encounter" aria-label="Occasional marine encounter"><span class="encounter-caption">A little visitor!</span>'+spotMarkup(guest)+'</div>':'')+'<p class="lagoon-message" id="lagoon-message" role="status">'+escapeText(lagoonMessage)+'</p><div class="lagoon-actions"><button type="button" id="new-dive" class="button-secondary">Explore again ↺</button>'+link('workshop','Visit workshop '+icon('arrow'),'button-primary')+'</div></section><aside class="lagoon-side"><section class="lagoon-basket-card"><p class="eyebrow">YOUR LITTLE BASKET</p><div class="lagoon-basket-icon">'+lagoonIcon('shell')+'</div><h2 id="lagoon-basket-title">'+basketLabel(n)+'</h2><p>Visit the Shell Workshop to open your oysters and discover what lies inside.</p><p class="session-notice">Your shells and pearls are saved on this browser when saving is available. Make a backup in the Archive.</p></section><section class="location-guide lagoon-guide" id="location-guide"'+(pref.guideDismissed?' hidden':'')+'>'+guideBubble('dock')+'</section><a class="lab-link" href="'+l.preview+'">Separate diving lab '+icon('arrow')+'</a></aside></div>';
 }
 function updateLagoonStats(){
  $('lagoon-count').textContent=unopenedCount(lagoon);
@@ -89,6 +98,17 @@ function updateLagoonStats(){
  $('lagoon-message').textContent=lagoonMessage;
 }
 function bindLagoon(){
+ const switchMode=fish=>{fishingMode=fish;$('scene-title').textContent=fish?'Fishing Dock':DIVE_REGIONS[diveRegion(lagoon)].name;$('fishing-card').hidden=!fish;$('dive-picker').hidden=fish;$('dive-layout').hidden=fish;$('mode-fish').setAttribute('aria-pressed',String(fish));$('mode-dive').setAttribute('aria-pressed',String(!fish));updateFishing();};
+ $('fishing-help').addEventListener('click',()=>openTutorial('dock',$('fishing-help')));
+ $('mode-dive').addEventListener('click',()=>switchMode(false));$('mode-fish').addEventListener('click',()=>switchMode(true));switchMode(fishingMode);
+ $('fishing-action').addEventListener('click',()=>{
+  if(loading||restoring||current!=='dock'||!fishingMode)return;
+  if(fishingPhase==='idle'||fishingPhase==='caught'){fishingPhase='waiting';seaAudio.effect('bubble');}
+  else if(fishingPhase==='waiting'){fishingPhase='bite';seaAudio.effect('bubble');}
+  else {try{lagoon=catchFishingShell(lagoon);persist();fishingPhase='caught';seaAudio.effect('collect');updateLagoonStats();}catch(e){$('fishing-message').textContent=e.message;return;}}
+  updateFishing();
+ });
+
  for(const s of [...lagoon.spots,...marineVisitors(lagoon.round,diveRegion(lagoon)),occasionalVisitor(lagoon.round,diveRegion(lagoon))].filter(Boolean)){
   if(s.phase==='collected')continue;
   const button=$('lagoon-spot-'+s.key);
@@ -352,3 +372,4 @@ navigation();window.addEventListener('hashchange',()=>syncRoute());window.addEve
 const factory=dbFactory();
 if(factory){$('scene').innerHTML='<p class="tray-empty">Opening your treasure book…</p>';saveStatus();initialize(factory);}
 else{failed=true;saveError='Browser storage is unavailable. Your treasures last for this visit only.';loading=false;saveStatus();syncRoute(true);}
+

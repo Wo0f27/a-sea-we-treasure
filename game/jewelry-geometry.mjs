@@ -1,4 +1,4 @@
-import {validateSpec} from './pearl-renderer.mjs?v=7.0.0';
+import {validateSpec} from './pearl-renderer.mjs?v=8.0.0';
 
 // All model-space measurements are in mm. Radius includes the conservative
 // control-point hull of the source SVG silhouette at any rotation.
@@ -84,3 +84,4 @@ export function layoutJewelry({type,length,gap=1,arrangement='spread',beads,pend
  }
  return {ok:true,path,placed,attachment,closure:path.closed?path.at(0):null,maxRadius:maxR,baseStyle};
 }
+

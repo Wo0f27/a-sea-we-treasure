@@ -1,4 +1,4 @@
-import {validateSave} from './collection.mjs?v=7.0.0';
+import {validateSave} from './collection.mjs?v=8.0.0';
 export const DB_NAME='a-sea-we-treasure-production';
 export function openDatabase(factory){
  return new Promise((resolve,reject)=>{
@@ -38,3 +38,4 @@ export function commitRecord(db,expected,proposed,{archive=false}={}){
   tx.onabort=tx.onerror=()=>reject(reason||tx.error||Error('Write failed; previous save retained.'));
  });
 }
+

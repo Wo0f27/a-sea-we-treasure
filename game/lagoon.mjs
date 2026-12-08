@@ -1,5 +1,5 @@
 // Exploration state; outcomes fixed at collection and persisted by the app.
-import {generateShell} from './pearl-generator.mjs?v=7.0.0';
+import {generateShell} from './pearl-generator.mjs?v=8.0.0';
 export const LAGOON='shallow-lagoon';
 export const DIVE_REGIONS=Object.freeze({
  'shallow-lagoon':{name:'Shallow Lagoon',description:'Sunlit sands and familiar little marine friends.'},
@@ -72,7 +72,7 @@ export function tapSpot(state,key){
 }
 export function startDive(state,region=diveRegion(state)){
  if(!Object.hasOwn(DIVE_REGIONS,region))throw Error('Unknown diving location.');
- const location=state.version===2||region!==LAGOON?{version:2,region}:{};
+ const location=state.version===3?{version:3,region}:state.version===2||region!==LAGOON?{version:2,region}:{};
  return {...state,...location,round:state.round+1,spots:newDive(state.round+1,state.seed)};
 }
 export function spotLabel(spot){
@@ -82,3 +82,12 @@ export function spotLabel(spot){
  return {fish:'Say hello to fish',bubble:'Pop bubbles',star:'Tap starfish',jelly:'Say hello to jellyfish',crab:'Say hello to crab',kelp:'Brush the seaweed',coral:'Tap coral',pebbles:'Brush the pebbles',anemone:'Tap anemone',turtle:'Greet the visiting sea turtle',seahorse:'Greet the visiting seahorse',school:'Greet the passing school of fish'}[spot.kind];
 }
 export function basketLabel(n){return n+' unopened shell'+(n===1?'':'s');}
+
+
+// Fishing uses a separate slot namespace, preserving every diving reward and layout.
+export function catchFishingShell(state){
+ const slots=state.shells.filter(s=>s.round===state.round&&s.slot>=6).map(s=>s.slot);
+ const slot=6+slots.length;
+ if(slot>1000000)throw Error('That is a very full basket! Explore a fresh dive to continue.');
+ return {...state,version:3,region:diveRegion(state),shells:[...state.shells,generateShell(state.seed,state.round,slot)]};
+}
