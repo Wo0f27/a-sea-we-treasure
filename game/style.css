@@ -239,3 +239,19 @@ main{padding-top:24px;padding-bottom:15px}.eyebrow{margin:0 0 7px;color:#57817d;
  .atelier-preview-card{position:static}
  .tutorial-dialog{max-height:calc(100dvh - 20px);overflow:auto}
 }
+
+/* v7: illustrated tap-first choices, not technical controls. */
+.jewel-setting-grid{display:flex;flex-direction:column;gap:14px}
+.jewel-choice-section h3{margin:0 0 8px}
+.jewel-choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+.jewel-choice-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:8px;border:1px solid #c9dfd7;border-radius:12px;background:#fffdf7;color:#28595b;font:inherit;font-size:.85rem;touch-action:manipulation}
+.jewel-choice-grid button[aria-pressed="true"]{border:2px solid #367d7e;background:#e1f1e8;box-shadow:0 0 0 1px #367d7e}
+.jewel-choice-grid svg{width:100%;height:64px;pointer-events:none}
+.jewel-preview{height:clamp(240px,42vw,420px)}
+.jewel-preview[data-presentation="ivory"]{background:#f6eee4}
+.jewel-preview[data-presentation="white"]{background:#fff}
+.saved-jewel-art{height:100px;background:#f9f7ed;border-radius:10px;padding:8px}
+.saved-jewel-art>svg{width:100%;height:100%}
+@media(max-width:760px){.jewel-preview{height:230px}.jewel-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.jewel-choice-grid button{padding:6px;font-size:.8rem}.jewel-choice-grid svg{height:48px}}
+@media(max-width:380px){.jewel-preview{height:190px}}
+@media(max-height:560px) and (orientation:landscape){.jewel-preview{height:190px}}
