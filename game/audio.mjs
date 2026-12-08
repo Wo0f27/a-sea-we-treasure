@@ -5,7 +5,7 @@ export function loadAudio(storage){
 }
 export function saveAudio(storage,on){try{storage.setItem(AUDIO_KEY,JSON.stringify(on===true));return true;}catch{return false;}}
 export function createSeaAudio(Context){
- let ctx=null,master=null,bed=null,enabled=false,visible=true,region=null,last=-Infinity;
+ let ctx=null,master=null,bed=null,noiseBuffer=null,enabled=false,visible=true,region=null,last=-Infinity;
  const stopBed=()=>{if(!bed)return;try{bed.stop();bed.disconnect();}catch{}bed=null;};
  function sync(){
   if(!ctx)return;
@@ -13,12 +13,15 @@ export function createSeaAudio(Context){
   master.gain.setTargetAtTime(active?.32:0,ctx.currentTime,.045);
   if(!active||!region){stopBed();return;}
   if(bed)return;
+  if(!noiseBuffer){
   const buffer=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate),data=buffer.getChannelData(0);
   let x=0;
   for(let i=0;i<data.length;i++){x=.97*x+.03*(Math.random()*2-1);data[i]=x*(.72+.28*Math.sin(2*Math.PI*i/data.length));}
   // Fade loop edges to prevent a click.
   for(let i=0;i<256;i++){data[i]*=i/256;data[data.length-1-i]*=i/256;}
-  bed=ctx.createBufferSource();bed.buffer=buffer;bed.loop=true;
+  noiseBuffer=buffer;
+  }
+  bed=ctx.createBufferSource();bed.buffer=noiseBuffer;bed.loop=true;
   const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=region==='moonlit-grotto'?260:region==='coral-garden'?520:380;
   const gain=ctx.createGain();gain.gain.value=.42;bed.connect(filter);filter.connect(gain);gain.connect(master);bed.start();
   bed.onended=()=>{filter.disconnect();gain.disconnect();};

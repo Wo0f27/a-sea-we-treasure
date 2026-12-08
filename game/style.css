@@ -196,3 +196,46 @@ main{padding-top:24px;padding-bottom:15px}.eyebrow{margin:0 0 7px;color:#57817d;
 .region-moonlit-grotto .lagoon-seabed{background:linear-gradient(#a9a7bc,#c4b9c2)}
 .region-moonlit-grotto .lagoon-light{opacity:.45}
 .region-moonlit-grotto .lagoon-encounter{background:linear-gradient(150deg,#d3c6e0,#849fc6)}
+
+/* v6.9: touch-first layout and lower-cost decorative motion. */
+.lagoon-spot,.lagoon-actions button,.lagoon-actions a,.nav-item,.jewel-actions button{touch-action:manipulation}
+:root[data-page-hidden=true] .lagoon-card *,:root[data-page-hidden=true] .lagoon-card *::before,:root[data-page-hidden=true] .lagoon-card *::after{animation-play-state:paused!important}
+@supports (width:1cqw) and (height:1cqh){
+ .lagoon-spots{container-type:size}
+ .lagoon-spot.fish{left:0;top:0;animation-name:lagoon-swim-composite}
+ .lagoon-spot.fish-a{--lane-left:12cqw;--lane-mid:22cqw;--lane-right:32cqw}
+ .lagoon-spot.fish-b{--lane-left:68cqw;--lane-mid:78cqw;--lane-right:88cqw}
+ @keyframes lagoon-swim-composite{
+  0%,100%{transform:translate(calc(var(--lane-left) - 50%),calc(35cqh - 50%))}
+  25%{transform:translate(calc(var(--lane-mid) - 50%),calc(40cqh - 50%))}
+  50%{transform:translate(calc(var(--lane-right) - 50%),calc(34cqh - 50%))}
+  75%{transform:translate(calc(var(--lane-mid) - 50%),calc(38cqh - 50%))}
+ }
+ @media(prefers-reduced-motion:reduce){.lagoon-spot.fish{left:var(--x);top:var(--y);transform:translate(-50%,-50%)}}
+ :root[data-reduce-motion=true] .lagoon-spot.fish{left:var(--x);top:var(--y);transform:translate(-50%,-50%)}
+}
+@media(max-width:760px){
+ .dive-picker{padding:9px 10px;gap:5px;margin-bottom:8px}
+ .dive-picker select{font-size:16px;min-width:0}
+ .lagoon-current.near{animation:none}
+ .lagoon-motes i:nth-child(n+5){display:none}
+ .lagoon-spot{filter:none}
+ .lagoon-actions>*{min-height:48px}
+ .settings-button{min-height:44px}
+ .settings-panel label{min-height:48px}
+ .world-nav{padding-left:max(7px,env(safe-area-inset-left));padding-right:max(7px,env(safe-area-inset-right))}
+ .archive-filters select,.archive-filters input,.jewel-setting-grid input,.jewel-setting-grid select{font-size:16px;min-width:0;max-width:100%}
+ .jewel-actions button,.jewel-actions a{min-height:44px}
+ .lagoon-message{font-size:13px}
+}
+@media(max-width:360px){
+ .header-actions{gap:4px}
+ .brand{min-width:0}
+ .brand strong{font-size:18px}
+ .lagoon-stats{flex-wrap:wrap}
+ .dive-picker select{flex-basis:100%}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .atelier-preview-card{position:static}
+ .tutorial-dialog{max-height:calc(100dvh - 20px);overflow:auto}
+}
