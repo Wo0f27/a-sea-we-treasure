@@ -123,3 +123,6 @@ The source root also serves the harbor directly but use the assembly to follow p
 
 ## v6.8.0 — Optional sea sounds
 - Settings → Gentle sea sounds. Opt-in, local preference, starts on interaction; regional underwater ambience and quiet tap effects. Background tabs mute; collections and backups are unchanged. 103 tests passed.
+
+## v6.9.0 — Mobile polish
+- Touch-first controls, narrow/landscape layout refinements, reduced mobile decoration cost, transform swim paths with fallback, hidden-page animation pause, reused audio buffer. 104 automated tests passed. No measured device performance claims.

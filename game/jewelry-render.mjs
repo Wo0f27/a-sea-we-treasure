@@ -1,5 +1,5 @@
-import {pearlSvg} from './pearl-renderer.mjs?v=6.8.0';
-import {MATERIALS} from './jewelry-model.mjs?v=6.8.0';
+import {pearlSvg} from './pearl-renderer.mjs?v=6.9.0';
+import {MATERIALS} from './jewelry-model.mjs?v=6.9.0';
 const jewelNum=x=>Number(x.toFixed(3));
 const jewelCoords=p=>jewelNum(p.x)+' '+jewelNum(p.y);
 export function jewelrySvg(result,metal,selected=null){

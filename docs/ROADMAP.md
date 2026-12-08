@@ -23,8 +23,8 @@
 | v6.6 | Occasional visitors and environmental events | Owner authorized; implemented |
 | v6.7 | Additional diving locations | Owner authorized; implemented |
 | v6.8 | Optional ambient audio and effects | Owner authorized; implemented |
-| v6.9 | Mobile performance and polish | Next; pending owner review |
-| v7 | Advanced customization, Creative Mode, gallery/export | Pending |
+| v6.9 | Mobile performance and polish | Owner authorized; implemented |
+| v7 | Advanced customization, Creative Mode, gallery/export | Next; pending owner review |
 | v8 | Fishing and further environments, if needed | Pending |
 | v9 | Accessibility, mobile/export reliability, polish, stable | Pending |
 | v10+ | Optional Space/Void or other fantasy expansions | Deferred |

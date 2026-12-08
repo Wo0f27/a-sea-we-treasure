@@ -100,3 +100,8 @@
 - Original synthesized underwater ambience with regional filtering, gentle bubble, creature, shell, pearl, dive and harbor bell effects. Sound defaults off; Settings enables it after a gesture, with a separate local preference.
 - Ambient loop stops outside diving or when hidden; all audio mutes when disabled. No remote audio assets, new gameplay rewards or save schema changes.
 - 103 automated tests passed, including four new audio and settings tests. Static Pages build succeeded. Actual listening and physical-phone testing pending.
+
+## v6.9.0 — Mobile polish
+- Increased mobile action and preference targets, improved narrow header and dive picker, landscape tutorial scrolling, safe-area navigation and form text sizing.
+- Fish use transform motion on supporting browsers with legacy CSS fallback; hidden pages pause decorative animation; mobile removes expensive spot shadows and reduces animated particles. Cached the synthesized ambient noise buffer across dives.
+- 104 automated tests passed; static Pages build succeeded. Local Chromium executable missing; physical-phone performance and battery measurements remain pending. No save schema or gameplay changes.

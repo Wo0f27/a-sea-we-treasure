@@ -24,7 +24,7 @@ function harness(hash='',saved=new Map(),blocked=false,db=null){
  const document={getElementById:n,documentElement:new El(),querySelector:()=>new El(),querySelectorAll:()=>[],title:''};
  const location={hash},window={indexedDB:db?{open(){const request={result:db};queueMicrotask(()=>request.onsuccess());return request;}}:undefined,location,history:{replaceState(_a,_b,h){location.hash=h;}},scrollTo(){scrolls++;},addEventListener(k,fn){events[k]=fn;},get localStorage(){if(blocked)throw Error('blocked');return {getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)};}};
  vm.runInNewContext(source,{document,window,console,structuredClone});
- return {n,document,window,saved,settled:async()=>{for(let i=0;i<100&&n('save-status').dataset.state==='busy';i++)await new Promise(r=>setImmediate(r));assert.notEqual(n('save-status').dataset.state,'busy');},scrolls:()=>scrolls,go:h=>{location.hash=h;events.hashchange();}};
+ return {n,document,window,saved,settled:async()=>{for(let i=0;i<100&&n('save-status').dataset.state==='busy';i++)await new Promise(r=>setImmediate(r));assert.notEqual(n('save-status').dataset.state,'busy');},scrolls:()=>scrolls,visibility:v=>events[v?'pageshow':'pagehide'](),go:h=>{location.hash=h;events.hashchange();}};
 }
 test('harbor map, cards and guide navigate all five routes and canonicalize invalid hashes',()=>{
  const {n,document,window,go,scrolls}=harness('#typo');assert.equal(window.location.hash,'#harbor');assert.equal(document.title,'A Sea We Treasure');assert.match(n('scene').innerHTML,/harbor\.svg/);
@@ -240,4 +240,12 @@ test('sound control defaults off, persists independently and is safe on unsuppor
  assert.equal(h.saved.get('a-sea-we-treasure-audio-v1'),'true');
  const r=harness('#dock',h.saved);assert.equal(r.n('sound-pref').checked,true);
  r.n('sound-pref').checked=false;r.n('sound-pref').fire('change');assert.equal(r.saved.get('a-sea-we-treasure-audio-v1'),'false');
+});
+
+test('page lifecycle pauses decorative motion and resumes without changing the basket',()=>{
+ const h=harness('#dock'),before=h.n('lagoon-count').textContent;
+ assert.equal(h.document.documentElement.dataset.pageHidden,'false');
+ h.visibility(false);assert.equal(h.document.documentElement.dataset.pageHidden,'true');
+ h.visibility(true);assert.equal(h.document.documentElement.dataset.pageHidden,'false');
+ assert.equal(h.n('lagoon-count').textContent,before);
 });
