@@ -255,3 +255,24 @@ main{padding-top:24px;padding-bottom:15px}.eyebrow{margin:0 0 7px;color:#57817d;
 @media(max-width:760px){.jewel-preview{height:230px}.jewel-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.jewel-choice-grid button{padding:6px;font-size:.8rem}.jewel-choice-grid svg{height:48px}}
 @media(max-width:380px){.jewel-preview{height:190px}}
 @media(max-height:560px) and (orientation:landscape){.jewel-preview{height:190px}}
+
+/* Harbor fishing: three relaxed taps, no timing window. */
+.fishing-switch{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.fishing-switch button{flex:1;min-height:48px;border:1px solid #a5ccc5;border-radius:14px;background:#fffdf7;color:#315c62;font:inherit;padding:10px;touch-action:manipulation}
+.fishing-switch button[aria-pressed="true"]{background:#337d80;color:white;border-color:#337d80}
+.fishing-card{max-width:760px;margin:0 auto 20px;background:#fffdf7;border:1px solid #c7e0d8;padding:16px;border-radius:20px}
+.fishing-card[hidden],#dive-layout[hidden],#dive-picker[hidden],.fishing-reward[hidden]{display:none!important}
+.fishing-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.fishing-top h2{margin:.3em 0}
+.fishing-water{position:relative;overflow:hidden;border-radius:16px;aspect-ratio: 640 / 300;background:#65b6bd;margin-top:12px}
+.fishing-water>svg{width:100%;height:100%;display:block}
+.fishing-water[data-phase="idle"] .fishing-bobber,.fishing-water[data-phase="caught"] .fishing-bobber,.fishing-water[data-phase="idle"] .fishing-line,.fishing-water[data-phase="caught"] .fishing-line{opacity:0}
+.fishing-water[data-phase="waiting"] .fishing-bobber{animation:fishing-bob 2.8s ease-in-out infinite}
+.fishing-water[data-phase="bite"] .fishing-bobber{animation:fishing-bob .65s ease-in-out infinite}
+.fishing-water[data-phase="bite"] .fishing-ripple{stroke-width:6}
+@keyframes fishing-bob{50%{transform:translateY(6px)}}
+.fishing-reward{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:100px;padding:12px;background:#fff9e9;border-radius:50%;box-shadow:0 0 25px #fffae7}
+.fishing-reward svg{width:100%;display:block}
+.fishing-card .lagoon-actions button,.fishing-card .lagoon-actions a{min-height:48px}
+@media(prefers-reduced-motion:reduce){.fishing-bobber{animation:none!important}}
+[data-reduce-motion="true"] .fishing-bobber,[data-page-hidden="true"] .fishing-bobber{animation:none!important}

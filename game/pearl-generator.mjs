@@ -1,4 +1,4 @@
-import {COLORS,SHAPES} from './pearl-catalog.mjs?v=7.0.0';
+import {COLORS,SHAPES} from './pearl-catalog.mjs?v=8.0.0';
 export const RARITIES=['common','uncommon','rare','exceptional','legendary'];
 export const VARIANTS=[
  [['freshwater','ivory','rose','round'],['freshwater','blush','silver','oval'],['akoya','snow_white','silver','round']],
@@ -16,11 +16,12 @@ export function generateShell(seed,round,slot){
  const matched=starter||count>1&&roll()<.65;
  const choose=()=>{const r=roll(),level=r<.45?0:r<.75?1:r<.92?2:r<.99?3:4;return {rarity:RARITIES[level],variant:VARIANTS[level][Math.floor(roll()*VARIANTS[level].length)],size:5+Math.floor(roll()*8)};};
  const shared=starter?{rarity:'common',variant:VARIANTS[0][0],size:7}:choose();
- const batchId='shell-'+round+'-'+slot;
+ const batchId='shell-'+round+'-'+slot,origin=slot>=6?'harbor-fishing':'shallow-lagoon';
  const rewards=Array.from({length:count},(_,i)=>{
   const {rarity,variant,size}=matched?shared:choose(),[family,bodyColor,overtone,shape]=variant;
   const spec={bodyColor,overtone,shape,sizeMm:size,luster:Number((.55+roll()*.43).toFixed(3)),surface:shape==='baroque'?'organic':shape==='circled'?'circled':'smooth',visualSeed:Math.floor(roll()*4294967296)};
-  return {id:'pearl-'+round+'-'+slot+'-'+i,schemaVersion:1,family,rarity,origin:'shallow-lagoon',batchId,variantKey:variant.join(':'),name:COLORS[bodyColor][0]+' '+SHAPES[shape].toLowerCase()+' pearl',spec};
+  return {id:'pearl-'+round+'-'+slot+'-'+i,schemaVersion:1,family,rarity,origin,batchId,variantKey:variant.join(':'),name:COLORS[bodyColor][0]+' '+SHAPES[shape].toLowerCase()+' pearl',spec};
  });
- return {id:batchId,origin:'shallow-lagoon',round,slot,shellType,matched,rewards,stage:'closed'};
+ return {id:batchId,origin,round,slot,shellType,matched,rewards,stage:'closed'};
 }
+

@@ -11,7 +11,7 @@ export const TUTORIALS=Object.freeze({
   ['Enter the lagoon','You’re already in the lagoon. Look for the little pink oysters and curious hiding places under the water.'],
   ['Look for oysters','Tap a visible oyster to add it to your basket. Sandy mounds and seaweed might hide one too; tap once to uncover, then tap the oyster.'],
   ['Say hello to sea life','Tap a fish for a dart and bubbles, the jellyfish for a gentle glow, or the crab on the seabed for a little wave. Brush seaweed, coral, pebbles and anemones for little surprises. Choose a diving area before tapping Explore again. Occasionally a friendly visitor appears on a new dive; tap it to say hello. Starfish and bubbles still react, too! Use Reduce motion in Settings for still creatures.'],
-  ['Bring your shells back','Tap Explore again for a new arrangement of oysters and hiding places without losing your basket, or Visit workshop to open your shells. Your shells and pearls save on this browser when storage is available.']
+  ['Bring your shells back','Tap Fish for shells at the dock to cast, check your bobber, then reel in a shell. No hurry! Switch back to diving whenever you like, or Visit workshop to open your shells. Your shells and pearls save on this browser when storage is available.']
  ]},
  workshop:{greeting:'Ooh, a shell! A few gentle taps might reveal something lovely.',title:'Let’s open a shell!',intro:'Your game basket is here! Let’s see what’s inside.',steps:[
   ['Collect a shell first','Collect oysters in Shallow Lagoon, then visit the workshop. The next unopened shell will be waiting for you.'],
@@ -50,3 +50,4 @@ export function syncSticker(img,enabled){
  if(img.dataset.state==='loading'||img.dataset.state==='loaded'||img.dataset.state==='failed')return;
  hide();img.dataset.state='loading';img.setAttribute('src',GOMA_GIF);
 }
+
